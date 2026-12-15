@@ -1,34 +1,26 @@
-# Deployment Guide
+# Deploying
 
 ## Vercel
 
-1. Push this folder to GitHub.
-2. Import the repo into Vercel.
-3. Set the framework to Node.js.
-4. Add environment variables from `.env.example`.
-5. Deploy.
+1. Import the repo into Vercel (Node.js). `vercel-build` runs `npm run build`.
+2. Add the variables from `.env.example`.
+3. Deploy. `vercel.json` sends every route to `api/index.js` and bundles
+   `public/`, `views/` and `build/` with it.
 
 ## Supabase
 
-Used for:
-- `shopify_sessions` table — offline access tokens per shop (auto-created on first use, see `lib/sessionStore.js`)
-- future: metadata storage, app settings, auth or user records
+Holds one table, `shopify_sessions`, with an offline access token per shop.
+It is created on first use and the row is deleted on `app/uninstalled`.
+Use `SUPABASE_POOLER_URL` on serverless.
 
-Set `SUPABASE_POOLER_URL` (preferred for serverless) or `SUPABASE_DIRECT_URL` in env vars.
+## Shopify
 
-## Cloudflare R2
-
-Use R2 for:
-- theme assets
-- uploaded section previews
-- downloadable media files
-
-## Shopify app config
-
-After deploying, update `shopify.app.toml`'s `application_url` and `[auth].redirect_urls` to the real Vercel URL, run `shopify app deploy` to push config, and set `SHOPIFY_APP_URL` in Vercel env vars to match.
-
-## Suggested next real app changes
-
-- Replace the demo section catalog with Supabase-backed data.
-- Store uploaded section images in R2.
-- Register an `app/uninstalled` webhook to delete the shop's row from `shopify_sessions`.
+1. Keep `application_url`, `[auth].redirect_urls` and the webhook URIs in
+   `shopify.app.toml` pointing at the deployed URL, and set
+   `SHOPIFY_APP_URL` to match.
+2. Run `npm run build`, then `shopify app deploy` to push the app config and
+   the theme app extension (the app blocks).
+3. Request the theme files exemption (see README) and set
+   `THEME_FILE_WRITES=enabled` once it is granted.
+4. Before going live: set real prices, `BILLING_TEST=false`, and prepare the
+   App Store listing.

@@ -5,1222 +5,428 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="shopify-api-key" content="%%SHOPIFY_API_KEY%%" />
   <script src="https://cdn.shopify.com/shopifycloud/app-bridge.js"></script>
-  <title>Section Factory Admin</title>
+  <title>Sections</title>
   <style>
-    :root {
-      --bg: #f1f2f4;
-      --surface: #ffffff;
-      --border: #e3e4e6;
-      --text: #1a1c1d;
-      --text-subdued: #6d7175;
-      --green: #008060;
-      --green-dark: #006e52;
-      --green-tint: #e3f6ef;
-      --gold-tint: #fdf3d4;
-      --gold-text: #8a6116;
-      --red-tint: #fbeae5;
-      --red-text: #b91c1c;
-      --radius: 12px;
-      --shadow: 0 1px 2px rgba(26,28,29,.06), 0 1px 6px rgba(26,28,29,.04);
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      -webkit-font-smoothing: antialiased;
-    }
-    .shell {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 24px 20px 56px;
-    }
-
-    /* Topbar */
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-    .topbar .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .topbar .brand-mark {
-      width: 26px;
-      height: 26px;
-      border-radius: 7px;
-      background: var(--text);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 14px;
-      flex-shrink: 0;
-    }
-    .topbar h1 {
-      margin: 0;
-      font-size: 19px;
-      font-weight: 650;
-      letter-spacing: -.01em;
-    }
-    .topbar p {
-      margin: 2px 0 0;
-      color: var(--text-subdued);
-      font-size: 12.5px;
-    }
-    .shop-chip {
-      display: none;
-      align-items: center;
-      gap: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 14px 6px 8px;
-      font-size: 13px;
-      box-shadow: var(--shadow);
-    }
-    .shop-chip .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: var(--green);
-      flex-shrink: 0;
-    }
-    .shop-chip strong { font-weight: 600; }
-    .shop-chip .muted { color: var(--text-subdued); }
-
-    /* Toolbar */
-    .toolbar {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-    .search-box {
-      position: relative;
-      flex: 1 1 260px;
-    }
-    .search-box svg {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-subdued);
-      pointer-events: none;
-    }
-    .search-box input {
-      width: 100%;
-      padding: 11px 12px 11px 36px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      font-size: 14px;
-      color: var(--text);
-      outline: none;
-      transition: border-color .12s, box-shadow .12s;
-    }
-    .search-box input:focus {
-      border-color: var(--green);
-      box-shadow: 0 0 0 3px var(--green-tint);
-    }
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      border-radius: 9px;
-      padding: 0 14px;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background .12s, border-color .12s;
-    }
-    .btn-secondary:hover { background: var(--bg); }
-    .btn-secondary.active {
-      background: var(--text);
-      border-color: var(--text);
-      color: #fff;
-    }
-
-    /* Category dropdown panel */
-    .category-panel {
-      display: none;
-      flex-wrap: wrap;
-      gap: 6px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
-    }
-    .category-panel.open { display: flex; }
-    .chip {
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background .12s, border-color .12s, color .12s;
-      white-space: nowrap;
-    }
-    .chip:hover { border-color: #c9cccf; }
-    .chip.active {
-      background: var(--text);
-      border-color: var(--text);
-      color: #fff;
-    }
-
-    /* Icon strip */
-    .icon-strip-wrap {
-      position: relative;
-      margin-bottom: 24px;
-    }
-    .icon-strip {
-      display: flex;
-      gap: 22px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      padding: 4px 36px 4px 2px;
-    }
-    .icon-strip::-webkit-scrollbar { display: none; }
-    .icon-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 7px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      flex-shrink: 0;
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 500;
-      padding: 2px;
-    }
-    .icon-item .icon-circle {
-      width: 40px;
-      height: 40px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-subdued);
-      transition: border-color .12s, background .12s, color .12s;
-    }
-    .icon-item:hover .icon-circle { border-color: #c9cccf; }
-    .icon-item.active .icon-circle {
-      background: var(--text);
-      border-color: var(--text);
-      color: #fff;
-    }
-    .icon-item.active { color: var(--text); font-weight: 650; }
-    .icon-scroll-btn {
-      position: absolute;
-      right: 0;
-      top: 2px;
-      width: 30px;
-      height: 40px;
-      border: none;
-      background: linear-gradient(90deg, transparent, var(--bg) 40%);
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      cursor: pointer;
-      color: var(--text-subdued);
-    }
-
-    /* Section rows */
-    .row-section { margin-bottom: 30px; }
-    .row-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-    .row-head h2 {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 650;
-    }
-    .row-head button {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      width: 30px;
-      height: 30px;
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      color: var(--text);
-    }
-    .row-head button:hover { background: var(--bg); }
-    .card-row {
-      display: flex;
-      gap: 14px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      padding-bottom: 4px;
-    }
-    .card-row::-webkit-scrollbar { display: none; }
-    .card-row .card { flex: 0 0 240px; }
-
-    /* Grid (used for filtered / search results) */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 14px;
-    }
-
-    /* Cards */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      transition: box-shadow .15s, transform .15s;
-    }
-    .card:hover {
-      box-shadow: 0 2px 4px rgba(26,28,29,.08), 0 4px 14px rgba(26,28,29,.08);
-      transform: translateY(-1px);
-    }
-    .card-preview {
-      position: relative;
-      height: 128px;
-      display: flex;
-      align-items: flex-end;
-      padding: 12px;
-      overflow: hidden;
-    }
-    .card-preview .pill {
-      position: relative;
-      z-index: 1;
-      display: inline-block;
-      background: rgba(255,255,255,.9);
-      color: #2a2c2e;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 650;
-      letter-spacing: .01em;
-    }
-    .card-preview--live {
-      background: #eceef0;
-    }
-    .card-preview--live iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 1200px;
-      height: 720px;
-      border: 0;
-      pointer-events: none;
-      transform-origin: top left;
-      background: #fff;
-      z-index: 0;
-    }
-    .card-preview--live::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(15,17,18,.45), rgba(15,17,18,0) 55%);
-      z-index: 0;
-    }
-
-    .card-body {
-      padding: 12px 14px 14px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-    .card-title-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 2px;
-    }
-    .card h3 {
-      margin: 0;
-      font-size: 14.5px;
-      font-weight: 650;
-    }
-    .price-tag {
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 6px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .price-tag.free { background: var(--green-tint); color: var(--green-dark); }
-    .price-tag.pro { background: var(--gold-tint); color: var(--gold-text); }
-
-    .card p.desc {
-      margin: 4px 0 0;
-      color: var(--text-subdued);
-      font-size: 12.5px;
-      line-height: 1.5;
-      flex-grow: 1;
-    }
-
-    .card-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px;
-    }
-    .preview-btn {
-      flex-shrink: 0;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background .12s;
-    }
-    .preview-btn:hover { background: var(--bg); }
-
-    .install-btn {
-      margin-top: 12px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      border: none;
-      background: var(--green);
-      color: white;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background .12s;
-    }
-    .card-actions .install-btn { margin-top: 0; flex: 1; }
-    .install-btn:hover:not(:disabled) { background: var(--green-dark); }
-    .install-btn:disabled {
-      opacity: 0.65;
-      cursor: default;
-    }
-    .install-btn .spinner {
-      width: 13px;
-      height: 13px;
-      border: 2px solid rgba(255,255,255,.4);
-      border-top-color: #fff;
-      border-radius: 999px;
-      animation: spin .7s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    .coming-soon {
-      margin-top: 12px;
-      font-size: 12px;
-      color: var(--text-subdued);
-      font-style: italic;
-    }
-
-    .install-status {
-      display: block;
-      margin-top: 8px;
-      font-size: 12px;
-      line-height: 1.4;
-    }
-    .install-status.error { color: var(--red-text); }
-    .install-status.ok { color: var(--green-dark); }
-    .install-status a { color: inherit; }
-
-    /* Skeleton loading */
-    .skel-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 0;
-      box-shadow: var(--shadow);
-      overflow: hidden;
-      flex: 0 0 240px;
-    }
-    .skel-card .skel-preview {
-      height: 128px;
-      background: linear-gradient(90deg, #eef0f1 25%, #e4e6e8 37%, #eef0f1 63%);
-      background-size: 400% 100%;
-      animation: shimmer 1.4s ease infinite;
-    }
-    .skel-card .skel-body { padding: 12px 14px 14px; }
-    .skel-line {
-      background: linear-gradient(90deg, #eef0f1 25%, #e4e6e8 37%, #eef0f1 63%);
-      background-size: 400% 100%;
-      animation: shimmer 1.4s ease infinite;
-      border-radius: 6px;
-    }
-    @keyframes shimmer { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
-
-    .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 56px 20px;
-      color: var(--text-subdued);
-    }
-    .empty-state svg { margin-bottom: 12px; opacity: .5; }
-    .empty-state p { margin: 0; font-size: 14px; }
-
-    /* Theme picker modal */
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(26,28,29,.45);
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 100;
-    }
-    .modal-overlay.open { display: flex; }
-    .modal {
-      background: var(--surface);
-      border-radius: 14px;
-      width: 100%;
-      max-width: 420px;
-      max-height: 80vh;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 12px 40px rgba(0,0,0,.25);
-    }
-    .modal-close {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      width: 28px;
-      height: 28px;
-      border: none;
-      background: transparent;
-      color: var(--text-subdued);
-      font-size: 18px;
-      line-height: 1;
-      cursor: pointer;
-      border-radius: 999px;
-    }
-    .modal-close:hover { background: var(--bg); color: var(--text); }
-    .modal-header {
-      padding: 22px 40px 4px 22px;
-    }
-    .modal-header h2 {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 650;
-    }
-    .modal-header p {
-      margin: 6px 0 0;
-      font-size: 13.5px;
-      color: var(--text-subdued);
-    }
-    .modal-body {
-      padding: 16px 22px 4px;
-      overflow: visible;
-      flex: 1;
-    }
-    .modal--preview { max-width: 95vw; }
-    .modal-body--preview {
-      padding: 0;
-      overflow: hidden;
-      flex: 1;
-      background: var(--bg);
-    }
-    .modal-body--preview iframe {
-      display: block;
-      width: 100%;
-      height: 75vh;
-      border: 0;
-      background: #fff;
-    }
-
-    /* Split button theme picker */
-    .theme-picker { position: relative; }
-    .split-btn {
-      display: flex;
-      border-radius: 8px;
-      overflow: hidden;
-      width: 100%;
-    }
-    .split-main {
-      margin-top: 0;
-      flex: 1;
-      border-radius: 8px 0 0 8px;
-      text-align: left;
-      justify-content: flex-start;
-      padding-left: 16px;
-    }
-    .split-toggle {
-      flex-shrink: 0;
-      width: 40px;
-      border: none;
-      border-left: 1px solid rgba(255,255,255,.25);
-      background: var(--green);
-      color: #fff;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 0 8px 8px 0;
-      transition: background .12s;
-    }
-    .split-toggle:hover { background: var(--green-dark); }
-    .split-toggle svg { transition: transform .12s; }
-    .theme-picker.open .split-toggle svg { transform: rotate(180deg); }
-
-    .theme-dropdown {
-      display: none;
-      position: absolute;
-      top: calc(100% + 6px);
-      left: 0;
-      right: 0;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      box-shadow: 0 8px 24px rgba(26,28,29,.14);
-      z-index: 5;
-      max-height: 220px;
-      overflow-y: auto;
-      padding: 6px;
-    }
-    .theme-picker.open .theme-dropdown { display: block; }
-    .theme-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 9px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    .theme-row:hover { background: var(--bg); }
-    .theme-row.selected { background: var(--green-tint); }
-    .theme-row .check {
-      width: 15px;
-      height: 15px;
-      flex-shrink: 0;
-      color: var(--green);
-      visibility: hidden;
-    }
-    .theme-row.selected .check { visibility: visible; }
-    .theme-row .theme-name {
-      font-size: 13.5px;
-      font-weight: 550;
-      flex: 1;
-    }
-    .theme-row .live-badge {
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--green-dark);
-      background: var(--green-tint);
-      padding: 3px 7px;
-      border-radius: 999px;
-      text-transform: uppercase;
-    }
-    .modal-guidance {
-      margin: 12px 0 0;
-      padding: 10px 12px;
-      border-radius: 8px;
-      background: var(--gold-tint);
-      color: var(--gold-text);
-      font-size: 12.5px;
-      line-height: 1.5;
-    }
-    .modal-guidance strong { font-weight: 700; }
-
-    .modal-caption {
-      margin: 10px 0 0;
-      font-size: 12.5px;
-      color: var(--text-subdued);
-    }
-    .modal-caption strong { color: var(--text); font-weight: 600; }
-
-    .modal-footer {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      padding: 18px 22px 20px;
-    }
-    .btn-cancel {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 9px 14px;
-      border-radius: 8px;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .modal-msg {
-      padding: 20px 0;
-      font-size: 13.5px;
-      color: var(--text-subdued);
-    }
-    .modal-msg.error { color: var(--red-text); }
+    :root{--bg:#f1f1f1;--surface:#fff;--border:#e3e3e3;--text:#303030;--sub:#616161;--brand:#1a1a1a;--green:#047b5d;--green-bg:#cdfee1;--gold:#8a6116;--gold-bg:#ffeaaa;--blue:#005bd3;--blue-bg:#eaf4ff;--red:#8e1f0b;--radius:12px;--shadow:0 1px 0 rgba(26,26,26,.07),0 1px 2px rgba(26,26,26,.1)}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,"San Francisco","Segoe UI",Roboto,"Helvetica Neue",sans-serif}
+    button,input,select{font:inherit;color:inherit}
+    .page{max-width:1240px;margin:0 auto;padding:20px 20px 60px}
+    .top{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:16px}
+    .top h1{font-size:20px;margin:0;font-weight:700;flex:1;display:flex;align-items:center;gap:10px}
+    .logo{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#1a1a1a,#4a4a4a);display:grid;place-items:center;color:#fff;font-size:15px}
+    .field{display:flex;align-items:center;gap:8px;color:var(--sub)}
+    select,input[type=search]{background:var(--surface);border:1px solid #8a8a8a;border-radius:8px;padding:7px 10px;min-height:34px}
+    input[type=search]{width:100%;max-width:320px}
+    .btn{border:0;border-radius:8px;padding:7px 14px;min-height:32px;font-weight:600;cursor:pointer;background:var(--surface);box-shadow:var(--shadow),inset 0 -1px 0 #b5b5b5;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+    .btn:hover{background:#f7f7f7}
+    .btn[disabled]{opacity:.5;cursor:default}
+    .btn--primary{background:var(--brand);color:#fff;box-shadow:inset 0 -1px 0 #000,0 1px 2px rgba(0,0,0,.3)}
+    .btn--primary:hover{background:#333}
+    .btn--plain{background:none;box-shadow:none;color:var(--blue);padding:4px 6px}
+    .btn--plain:hover{background:none;text-decoration:underline}
+    .btn--danger{color:var(--red)}
+    .tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:18px}
+    .tabs button{background:none;border:0;padding:10px 14px;font-weight:600;color:var(--sub);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+    .tabs button[aria-selected=true]{color:var(--text);border-color:var(--text)}
+    .tabs .count{background:#e3e3e3;border-radius:10px;padding:0 7px;font-size:12px;margin-left:4px}
+    .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+    .chips{display:flex;flex-wrap:wrap;gap:6px}
+    .chip{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:5px 12px;cursor:pointer;font-weight:500}
+    .chip[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+    .card{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s ease,box-shadow .15s ease}
+    .card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.08),var(--shadow)}
+    .thumb{position:relative;height:190px;overflow:hidden;background:#fafafa;border-bottom:1px solid var(--border);cursor:pointer}
+    .thumb iframe{position:absolute;top:0;left:0;width:1280px;height:900px;border:0;transform:scale(.234);transform-origin:0 0;pointer-events:none;background:#fff}
+    .thumb::after{content:"Preview";position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.45);color:#fff;font-weight:600;opacity:0;transition:opacity .15s}
+    .thumb:hover::after{opacity:1}
+    .card__body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .card__title{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+    .card__title h3{font-size:15px;margin:0;font-weight:650}
+    .card__desc{color:var(--sub);margin:0;font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .card__meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+    .card__actions{display:flex;gap:8px;margin-top:auto;padding-top:6px}
+    .card__actions .btn{flex:1;justify-content:center}
+    .badge{display:inline-flex;align-items:center;border-radius:8px;padding:1px 8px;font-size:12px;font-weight:600;background:#e3e3e3;white-space:nowrap}
+    .badge--free{background:var(--green-bg);color:var(--green)}
+    .badge--pro{background:var(--gold-bg);color:var(--gold)}
+    .badge--owned{background:var(--blue-bg);color:var(--blue)}
+    .badge--muted{background:#f1f1f1;color:var(--sub);font-weight:500}
+    .empty{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:48px 24px;text-align:center;color:var(--sub)}
+    .empty h2{color:var(--text);font-size:16px;margin:0 0 6px}
+    .panel{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+    .row{display:flex;align-items:center;gap:14px;padding:14px 16px;border-top:1px solid var(--border)}
+    .row:first-child{border-top:0}
+    .row__name{flex:1;min-width:0}
+    .row__name strong{display:block}
+    .row__name span{color:var(--sub);font-size:13px}
+    .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;max-width:820px}
+    .plan{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;display:flex;flex-direction:column;gap:12px}
+    .plan--pro{outline:2px solid var(--brand)}
+    .plan h2{margin:0;font-size:18px}
+    .plan .price{font-size:30px;font-weight:700}.plan .price small{font-size:14px;color:var(--sub);font-weight:500}
+    .plan ul{margin:0;padding:0 0 0 18px;color:var(--sub)}
+    .plan li{margin:4px 0}
+    .plan .btn{justify-content:center;margin-top:auto}
+    dialog{border:0;border-radius:16px;padding:0;box-shadow:0 20px 60px rgba(0,0,0,.3);max-width:min(1180px,96vw);width:100%}
+    dialog::backdrop{background:rgba(0,0,0,.5)}
+    dialog.small{max-width:min(560px,94vw)}
+    .dlg__head{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--border)}
+    .dlg__head h2{margin:0;font-size:16px;flex:1}
+    .dlg__body{padding:18px}
+    .dlg__foot{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid var(--border);background:#fafafa}
+    .seg{display:inline-flex;background:#f1f1f1;border-radius:8px;padding:2px}
+    .seg button{border:0;background:none;padding:5px 12px;border-radius:6px;cursor:pointer;font-weight:600;color:var(--sub)}
+    .seg button[aria-pressed=true]{background:#fff;color:var(--text);box-shadow:var(--shadow)}
+    .stage{background:#e9e9e9;border-radius:10px;display:flex;justify-content:center;overflow:hidden;height:min(62vh,640px)}
+    .stage iframe{border:0;background:#fff;width:100%;height:100%;transition:width .25s ease}
+    .stage.mobile iframe{width:390px;border-left:1px solid #ccc;border-right:1px solid #ccc}
+    .pv-info{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:14px;align-items:center}
+    .pv-info p{margin:0;color:var(--sub);max-width:640px}
+    .steps{margin:0 0 14px;padding-left:20px}.steps li{margin:6px 0}
+    code{background:#f1f1f1;border-radius:4px;padding:1px 5px;font-size:12.5px}
+    .option{border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:12px}
+    .option h3{margin:0 0 4px;font-size:14px}.option p{margin:0 0 10px;color:var(--sub)}
+    .unlock{display:grid;gap:12px}
+    .note{font-size:12px;color:var(--sub)}
+    .spinner{width:22px;height:22px;border:3px solid #ddd;border-top-color:#555;border-radius:50%;animation:spin .8s linear infinite;margin:40px auto}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @media (max-width:640px){.top h1{flex-basis:100%}.thumb{height:170px}}
   </style>
 </head>
 <body>
-  <div class="shell">
-    <div class="topbar">
-      <div class="brand">
-        <span class="brand-mark">S</span>
-        <div>
-          <h1>Section Factory</h1>
-          <p>Browse section templates and add them to your theme.</p>
-        </div>
-      </div>
-      <div class="shop-chip" id="shopInfo">
-        <span class="dot"></span>
-        <span id="shopInfoText"></span>
-      </div>
+  <div class="page">
+    <div class="top">
+      <h1><span class="logo" aria-hidden="true">&#9638;</span> Sections <span id="planBadge"></span></h1>
+      <label class="field">Theme <select id="theme" aria-label="Theme"></select></label>
+      <button class="btn btn--primary" id="upgradeTop" hidden>Upgrade to Pro</button>
     </div>
 
-    <div class="toolbar">
-      <div class="search-box">
-        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="9" cy="9" r="6.5" stroke="currentColor" stroke-width="1.6"/>
-          <path d="M18 18L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-        </svg>
-        <input type="text" id="searchInput" placeholder="Search sections…" autocomplete="off" />
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="library">Library <span class="count" id="libCount"></span></button>
+      <button role="tab" aria-selected="false" data-tab="installed">In your theme <span class="count" id="instCount"></span></button>
+      <button role="tab" aria-selected="false" data-tab="plans">Plans</button>
+    </div>
+
+    <section id="tab-library">
+      <div class="toolbar">
+        <input type="search" id="search" placeholder="Search sections" aria-label="Search sections" />
+        <div class="chips" id="cats"></div>
+        <select id="tier" aria-label="Price">
+          <option value="all">All sections</option>
+          <option value="free">Free</option>
+          <option value="pro">Premium</option>
+          <option value="mine">Unlocked for me</option>
+        </select>
       </div>
-      <button class="btn-secondary" id="requestBtn" type="button">
-        <svg width="15" height="15" viewBox="0 0 20 20" fill="none"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        Request a section
-      </button>
-      <button class="btn-secondary" id="categoriesBtn" type="button">
-        <svg width="15" height="15" viewBox="0 0 20 20" fill="none"><path d="M3 5h14M6 10h8M8.5 15h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        Categories
-      </button>
-    </div>
+      <div class="grid" id="grid"><div class="spinner"></div></div>
+    </section>
 
-    <div class="category-panel" id="categoryPanel"></div>
+    <section id="tab-installed" hidden>
+      <div id="installed"></div>
+    </section>
 
-    <div class="icon-strip-wrap">
-      <div class="icon-strip" id="iconStrip"></div>
-      <button class="icon-scroll-btn" id="iconScrollBtn" aria-label="Scroll categories">
-        <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M7.5 4.5l5.5 5.5-5.5 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-    </div>
-
-    <div id="content">
-      <div class="row-section">
-        <div class="skel-card" style="flex:0 0 100%;"><div class="skel-preview"></div></div>
-      </div>
-    </div>
+    <section id="tab-plans" hidden>
+      <div class="plans" id="plans"></div>
+      <p class="note" id="billingNote"></p>
+    </section>
   </div>
 
-  <div class="modal-overlay" id="themeModalOverlay">
-    <div class="modal">
-      <button class="modal-close" id="themeModalClose" aria-label="Close" type="button">&times;</button>
-      <div class="modal-header">
-        <h2 id="themeModalTitle">It's yours 🎉</h2>
-        <p>Let's add it to your theme so you can start using it.</p>
+  <dialog id="preview">
+    <div class="dlg__head">
+      <h2 id="pvTitle"></h2>
+      <div class="seg" role="group" aria-label="Device">
+        <button aria-pressed="true" data-device="desktop">Desktop</button>
+        <button aria-pressed="false" data-device="mobile">Mobile</button>
       </div>
-      <div class="modal-body" id="themeModalBody"></div>
-      <div class="modal-footer">
-        <button class="btn-cancel" id="themeModalCancel">I'll do this later</button>
-      </div>
+      <button class="btn" data-close>Close</button>
     </div>
-  </div>
-
-  <div class="modal-overlay" id="previewModalOverlay">
-    <div class="modal modal--preview">
-      <button class="modal-close" id="previewModalClose" aria-label="Close" type="button">&times;</button>
-      <div class="modal-header">
-        <h2 id="previewModalTitle">Preview</h2>
-        <p>Live render with default settings — every color, size and text is editable once it's on your theme.</p>
-      </div>
-      <div class="modal-body modal-body--preview">
-        <iframe id="previewFrame" title="Section preview" src="about:blank"></iframe>
-      </div>
-      <div class="modal-footer">
-        <button class="btn-cancel" id="previewModalCancel">Close</button>
-        <button class="install-btn" id="previewToInstallBtn" type="button">Add to theme</button>
-      </div>
+    <div class="dlg__body">
+      <div class="stage" id="stage"><iframe id="pvFrame" title="Section preview"></iframe></div>
+      <div class="pv-info"><p id="pvDesc"></p><div id="pvActions" style="display:flex;gap:8px"></div></div>
     </div>
-  </div>
+  </dialog>
 
-  <script>
-    let allTemplates = [];
-    let activeCategory = 'All';
-    let activeTag = null;
-    let searchTerm = '';
+  <dialog id="modal" class="small">
+    <div class="dlg__head"><h2 id="mTitle"></h2><button class="btn" data-close>Close</button></div>
+    <div class="dlg__body" id="mBody"></div>
+  </dialog>
 
-    const GRADIENTS = {
-      Hero: ['#1f6f5c', '#0b3d33'],
-      Features: ['#2f5c8a', '#16324f'],
-      Testimonial: ['#caa23a', '#8a6d1f'],
-      Video: ['#7a3fae', '#3f1f66'],
-      Countdown: ['#b8433c', '#732622'],
-      Scrolling: ['#3a7d7d', '#1f4a4a'],
-      Images: ['#c25b8e', '#732e54'],
-      Snippet: ['#4b4f54', '#232527'],
-      Text: ['#2c2f33', '#101214'],
-      Cart: ['#1f5c3f', '#0e3324'],
-      Slider: ['#2f6f4f', '#12331f']
-    };
-    function gradientFor(category) {
-      const g = GRADIENTS[category] || ['#5c6066', '#2c2f33'];
-      return `linear-gradient(135deg, ${g[0]}, ${g[1]})`;
-    }
+<script>
+(function () {
+  'use strict';
+  var state = { sections: [], plan: null, ent: { pro: false, owned: [] }, themes: [], themeId: null, installed: [], themeWrites: false, cat: 'All', tier: 'all', q: '', shop: '' };
+  var $ = function (s) { return document.querySelector(s); };
+  var esc = function (v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var money = function (n) { return '$' + Number(n).toFixed(Number(n) % 1 ? 2 : 0); };
 
-    const ICON_STRIP = [
-      { key: 'popular', label: 'Popular', icon: '<path d="M10 3l1.9 4.6 5 .4-3.8 3.3 1.2 4.9L10 13.8 5.7 16.2l1.2-4.9L3.1 8l5-.4L10 3z" fill="currentColor"/>' },
-      { key: 'trending', label: 'Trending', icon: '<path d="M4 13l4-4 3 3 5-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M12 6h4v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' },
-      { key: 'newest', label: 'Newest', icon: '<path d="M10 3v3M10 14v3M3 10h3M14 10h3M5.5 5.5l2 2M12.5 12.5l2 2M5.5 14.5l2-2M12.5 7.5l2-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>' },
-      { key: 'free', label: 'Free', icon: '<rect x="3" y="8" width="14" height="8" rx="1.5" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M10 8V6a2 2 0 10-3.5-1.3" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/>' },
-      { key: 'features', label: 'Features', icon: '<circle cx="10" cy="10" r="6.5" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M10 6.5v4l2.5 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>' },
-      { key: 'testimonial', label: 'Testimonial', icon: '<path d="M4 5h12v7H8l-3 3v-3H4V5z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round"/>' },
-      { key: 'scrolling', label: 'Scrolling', icon: '<path d="M6 8l-3 2 3 2M14 8l3 2-3 2M9 5l2 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' },
-      { key: 'hero', label: 'Hero', icon: '<rect x="3" y="4" width="14" height="12" rx="1.5" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M3 13l4-3 3 2 4-4 3 2" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' },
-      { key: 'video', label: 'Video', icon: '<rect x="3" y="5" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M13 9l4-2.5v7L13 11" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round"/>' },
-      { key: 'countdown', label: 'Countdown', icon: '<circle cx="10" cy="11" r="6" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M10 8v3l2 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8 3h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>' },
-      { key: 'images', label: 'Images', icon: '<rect x="3" y="4" width="14" height="12" rx="1.5" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="7.5" cy="8.5" r="1.3" fill="currentColor"/><path d="M4 14l4-3.5 3 2.5 3-3 3 2.5" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linejoin="round"/>' },
-      { key: 'snippet', label: 'Snippet', icon: '<path d="M7 5L3 10l4 5M13 5l4 5-4 5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' },
-      { key: 'text', label: 'Text', icon: '<path d="M4 5h12M10 5v10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>' },
-      { key: 'cart', label: 'Cart', icon: '<path d="M3 4h2l1.6 9.2a1.6 1.6 0 001.6 1.3h6.6a1.6 1.6 0 001.6-1.3L18 7H5.3" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8.5" cy="17" r="1.1" fill="currentColor"/><circle cx="14.5" cy="17" r="1.1" fill="currentColor"/>' }
-    ];
+  function toast(msg, isError) {
+    if (window.shopify && shopify.toast) shopify.toast.show(msg, { isError: !!isError, duration: 4000 });
+    else alert(msg);
+  }
 
-    async function getSessionToken() {
-      const host = new URLSearchParams(window.location.search).get('host');
-      if (!host || !window.shopify) return null;
-      return window.shopify.idToken();
-    }
+  async function api(path, opts) {
+    opts = opts || {};
+    var headers = Object.assign({}, opts.headers || {});
+    if (window.shopify && shopify.idToken) headers.Authorization = 'Bearer ' + (await shopify.idToken());
+    if (opts.body && typeof opts.body !== 'string') { headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(opts.body); }
+    var res = await fetch(path, Object.assign({}, opts, { headers: headers }));
+    var type = res.headers.get('Content-Type') || '';
+    var data = type.indexOf('json') > -1 ? await res.json() : await res.text();
+    if (!res.ok) { var err = new Error((data && data.error) || 'Something went wrong'); err.status = res.status; err.data = data; throw err; }
+    return data;
+  }
 
-    function escapeHtml(str) {
-      const div = document.createElement('div');
-      div.textContent = str;
-      return div.innerHTML;
-    }
+  function busy(on) { if (window.shopify && shopify.loading) shopify.loading(!!on); }
+  var unlocked = function (item) { return item.tier === 'free' || state.ent.pro || state.ent.owned.indexOf(item.id) > -1; };
+  var installedVersion = function (id) { var f = state.installed.find(function (i) { return i.id === id; }); return f ? f : null; };
+  var themeName = function () { var t = state.themes.find(function (t) { return t.id === state.themeId; }); return t ? t.name : 'your theme'; };
+  var topOpen = function (url) { window.open(url, '_top'); };
 
-    function renderIconStrip() {
-      const wrap = document.getElementById('iconStrip');
-      wrap.innerHTML = ICON_STRIP.map((item) => `
-        <button class="icon-item ${activeTag === item.key ? 'active' : ''}" data-tag="${item.key}" type="button">
-          <span class="icon-circle"><svg width="17" height="17" viewBox="0 0 20 20">${item.icon}</svg></span>
-          ${escapeHtml(item.label)}
-        </button>
-      `).join('');
-      wrap.querySelectorAll('.icon-item').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const key = btn.dataset.tag;
-          activeTag = activeTag === key ? null : key;
-          renderIconStrip();
-          renderContent();
-        });
-      });
-    }
+  function tierBadge(item) {
+    if (item.tier === 'free') return '<span class="badge badge--free">Free</span>';
+    if (state.ent.pro) return '<span class="badge badge--owned">Included in Pro</span>';
+    if (state.ent.owned.indexOf(item.id) > -1) return '<span class="badge badge--owned">Owned</span>';
+    return '<span class="badge badge--pro">Premium &middot; ' + money(item.price) + '</span>';
+  }
 
-    document.getElementById('iconScrollBtn').addEventListener('click', () => {
-      document.getElementById('iconStrip').scrollBy({ left: 220, behavior: 'smooth' });
+  // ---- Library ----
+  function renderCats() {
+    var cats = ['All'].concat(Array.from(new Set(state.sections.map(function (s) { return s.category; }))).sort());
+    $('#cats').innerHTML = cats.map(function (c) { return '<button class="chip" aria-pressed="' + (c === state.cat) + '" data-cat="' + esc(c) + '">' + esc(c) + '</button>'; }).join('');
+  }
+
+  function filtered() {
+    var q = state.q.trim().toLowerCase();
+    return state.sections.filter(function (s) {
+      if (state.cat !== 'All' && s.category !== state.cat) return false;
+      if (state.tier === 'free' && s.tier !== 'free') return false;
+      if (state.tier === 'pro' && s.tier !== 'pro') return false;
+      if (state.tier === 'mine' && !unlocked(s)) return false;
+      if (!q) return true;
+      return (s.name + ' ' + s.description + ' ' + s.category + ' ' + (s.tags || []).join(' ')).toLowerCase().indexOf(q) > -1;
+    }).sort(function (a, b) {
+      var pa = (a.tags || []).indexOf('popular') > -1 ? 0 : 1, pb = (b.tags || []).indexOf('popular') > -1 ? 0 : 1;
+      return pa - pb || a.name.localeCompare(b.name);
     });
+  }
 
-    function renderCategoryPanel() {
-      const categories = ['All', ...new Set(allTemplates.map((t) => t.category))];
-      const panel = document.getElementById('categoryPanel');
-      panel.innerHTML = categories.map((c) => `
-        <button class="chip ${c === activeCategory ? 'active' : ''}" data-cat="${escapeHtml(c)}" type="button">${escapeHtml(c)}</button>
-      `).join('');
-      panel.querySelectorAll('.chip').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activeCategory = btn.dataset.cat;
-          renderCategoryPanel();
-          renderContent();
-        });
-      });
+  function actionLabel(item) {
+    if (!unlocked(item)) return 'Unlock';
+    var inst = installedVersion(item.id);
+    if (inst && inst.updateAvailable) return 'Update';
+    if (inst) return 'Added';
+    return 'Add to theme';
+  }
+
+  function renderGrid() {
+    var list = filtered();
+    $('#libCount').textContent = state.sections.length;
+    if (!list.length) { $('#grid').innerHTML = '<div class="empty" style="grid-column:1/-1"><h2>No sections match</h2>Try another word or category.</div>'; return; }
+    $('#grid').innerHTML = list.map(function (s) {
+      var label = actionLabel(s);
+      return '<article class="card">' +
+        '<div class="thumb" data-preview="' + esc(s.id) + '" role="button" tabindex="0" aria-label="Preview ' + esc(s.name) + '"><iframe loading="lazy" tabindex="-1" aria-hidden="true" src="/preview/' + esc(s.id) + '"></iframe></div>' +
+        '<div class="card__body">' +
+          '<div class="card__title"><h3>' + esc(s.name) + '</h3></div>' +
+          '<div class="card__meta">' + tierBadge(s) + '<span class="badge badge--muted">' + esc(s.category) + '</span>' + (s.appBlock ? '<span class="badge badge--muted">App block too</span>' : '') + '</div>' +
+          '<p class="card__desc">' + esc(s.description) + '</p>' +
+          '<div class="card__actions"><button class="btn" data-preview="' + esc(s.id) + '">Preview</button>' +
+          '<button class="btn' + (label === 'Added' ? '' : ' btn--primary') + '" data-act="' + esc(s.id) + '"' + (label === 'Added' ? ' disabled' : '') + '>' + label + '</button></div>' +
+        '</div></article>';
+    }).join('');
+  }
+
+  // ---- Preview ----
+  function openPreview(id) {
+    var item = state.sections.find(function (s) { return s.id === id; }); if (!item) return;
+    $('#pvTitle').textContent = item.name;
+    $('#pvDesc').textContent = item.description + ' ' + item.settingCount + ' settings to adjust, including spacing, colors, fonts and animation.';
+    $('#pvFrame').src = '/preview/' + item.id;
+    setDevice('desktop');
+    var label = actionLabel(item);
+    $('#pvActions').innerHTML = tierBadge(item) + ' <button class="btn btn--primary" data-act="' + esc(item.id) + '"' + (label === 'Added' ? ' disabled' : '') + '>' + label + '</button>';
+    $('#preview').showModal();
+  }
+  function setDevice(d) {
+    $('#stage').classList.toggle('mobile', d === 'mobile');
+    document.querySelectorAll('[data-device]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.device === d); });
+  }
+
+  // ---- Modal helper ----
+  function modal(title, html) { $('#mTitle').textContent = title; $('#mBody').innerHTML = html; if (!$('#modal').open) $('#modal').showModal(); }
+  function closeAll() { ['#modal', '#preview'].forEach(function (s) { if ($(s).open) $(s).close(); }); }
+
+  // ---- Unlock ----
+  function showUnlock(item) {
+    var p = state.plan;
+    modal('Unlock ' + item.name,
+      '<div class="unlock">' +
+        '<div class="option"><h3>Get Pro</h3><p>Every premium section, now and as new ones arrive, for ' + money(p.amount) + ' a month' + (p.trialDays ? ' after a ' + p.trialDays + '-day free trial' : '') + '.</p><button class="btn btn--primary" data-subscribe>Start Pro</button></div>' +
+        '<div class="option"><h3>Buy just this section</h3><p>A one-time payment of ' + money(item.price) + '. It stays yours for good.</p><button class="btn" data-buy="' + esc(item.id) + '">Buy for ' + money(item.price) + '</button></div>' +
+        '<p class="note">Charges appear on your Shopify bill.</p>' +
+      '</div>');
+  }
+
+  async function subscribe() {
+    try { busy(true); var r = await api('/api/billing/subscribe', { method: 'POST' }); topOpen(r.confirmationUrl); }
+    catch (e) { toast(e.message, true); } finally { busy(false); }
+  }
+  async function buy(id) {
+    try { busy(true); var r = await api('/api/billing/buy/' + encodeURIComponent(id), { method: 'POST' }); topOpen(r.confirmationUrl); }
+    catch (e) { toast(e.message, true); } finally { busy(false); }
+  }
+
+  // ---- Add to theme ----
+  async function addToTheme(id) {
+    var item = state.sections.find(function (s) { return s.id === id; }); if (!item) return;
+    if (!unlocked(item)) return showUnlock(item);
+    if (!state.themeId) return toast('Choose a theme first', true);
+    try {
+      busy(true);
+      var r = await api('/api/sections/' + encodeURIComponent(id) + '/install', { method: 'POST', body: { themeId: state.themeId } });
+      closeAll();
+      await loadInstalled();
+      modal('Added to ' + themeName(),
+        '<p>' + esc(item.name) + ' is now in your theme. Open the theme editor, choose <strong>Add section</strong> and pick <strong>' + esc(item.name.split(' — ')[0]) + '</strong>.</p>' +
+        '<div class="dlg__foot" style="margin:0 -18px -18px"><button class="btn" data-close>Done</button><a class="btn btn--primary" href="' + esc(r.editorUrl) + '" target="_top">Open theme editor</a></div>');
+    } catch (e) {
+      if (e.status === 402) return showUnlock(item);
+      if (e.status === 409 && e.data && e.data.code === 'theme_writes_unavailable') return showManual(item, e.data);
+      toast(e.message, true);
+    } finally { busy(false); }
+  }
+
+  function showManual(item, info) {
+    var block = info.appBlockUrl ? '<div class="option"><h3>Fastest: add it in the theme editor</h3><p>This section also works as an app block, so it can go straight into any page with no code.</p><a class="btn btn--primary" target="_top" href="' + esc(info.appBlockUrl) + '">Open theme editor</a></div>' : '';
+    modal('Add ' + item.name,
+      block +
+      '<div class="option"><h3>' + (block ? 'Or add the full section' : 'Add the section file') + '</h3>' +
+        '<ol class="steps"><li>Go to <strong>Online Store &rsaquo; Themes</strong>, open the &hellip; menu on ' + esc(themeName()) + ' and choose <strong>Edit code</strong>.</li>' +
+        '<li>In the <strong>sections</strong> folder, add a new section named <code>' + esc(item.handle) + '</code>.</li>' +
+        '<li>Replace everything in it with the code below and save.</li>' +
+        '<li>Open <strong>Customize</strong>, choose <strong>Add section</strong> and pick it from the list.</li></ol>' +
+        '<div style="display:flex;gap:8px"><button class="btn btn--primary" data-copy="' + esc(item.id) + '">Copy code</button><button class="btn" data-download="' + esc(item.id) + '">Download file</button></div>' +
+      '</div>');
+  }
+
+  async function getCode(id) { return api('/api/sections/' + encodeURIComponent(id) + '/code'); }
+  async function copyCode(id) {
+    try { var code = await getCode(id); await navigator.clipboard.writeText(code); toast('Code copied'); }
+    catch (e) { e.status === 402 ? toast('Unlock this section first', true) : downloadCode(id); }
+  }
+  async function downloadCode(id) {
+    try {
+      var item = state.sections.find(function (s) { return s.id === id; });
+      var code = await getCode(id);
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([code], { type: 'text/plain' }));
+      a.download = item.handle + '.liquid'; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    } catch (e) { toast(e.message, true); }
+  }
+
+  // ---- Installed ----
+  async function loadInstalled() {
+    if (!state.themeId) { state.installed = []; return renderInstalled(); }
+    try { var r = await api('/api/themes/' + state.themeId + '/installed'); state.installed = r.installed; }
+    catch (e) { state.installed = []; }
+    renderInstalled(); renderGrid();
+  }
+
+  function renderInstalled() {
+    var updates = state.installed.filter(function (i) { return i.updateAvailable; }).length;
+    $('#instCount').textContent = state.installed.length + (updates ? ' · ' + updates + ' update' + (updates > 1 ? 's' : '') : '');
+    if (!state.installed.length) {
+      $('#installed').innerHTML = '<div class="empty"><h2>No sections in ' + esc(themeName()) + ' yet</h2>Add one from the library and it will show up here, with updates when we improve it.</div>';
+      return;
     }
+    $('#installed').innerHTML = '<div class="panel">' + state.installed.map(function (i) {
+      var item = state.sections.find(function (s) { return s.id === i.id; }) || { name: i.id };
+      return '<div class="row"><div class="row__name"><strong>' + esc(item.name) + '</strong><span>Version ' + esc(i.version || 'unknown') +
+        (i.updateAvailable ? ' &middot; version ' + esc(i.latestVersion) + ' is ready' : ' &middot; up to date') + '</span></div>' +
+        (i.updateAvailable ? '<button class="btn btn--primary" data-act="' + esc(i.id) + '">Update</button>' : '') +
+        '<button class="btn" data-preview="' + esc(i.id) + '">Preview</button>' +
+        '<button class="btn btn--danger" data-remove="' + esc(i.id) + '">Remove</button></div>';
+    }).join('') + '</div>' +
+    '<p class="note">Removing a section deletes its file from the theme. Take it out of your pages in the theme editor first.</p>';
+  }
 
-    document.getElementById('categoriesBtn').addEventListener('click', (e) => {
-      document.getElementById('categoryPanel').classList.toggle('open');
-      e.currentTarget.classList.toggle('active');
-    });
+  async function removeSection(id) {
+    var item = state.sections.find(function (s) { return s.id === id; });
+    if (!confirm('Remove ' + item.name + ' from ' + themeName() + '? Any page still using it will lose that section.')) return;
+    try { busy(true); await api('/api/sections/' + encodeURIComponent(id) + '?themeId=' + state.themeId, { method: 'DELETE' }); toast('Removed'); await loadInstalled(); }
+    catch (e) { toast(e.message, true); } finally { busy(false); }
+  }
 
-    document.getElementById('requestBtn').addEventListener('click', () => {
-      window.open('mailto:support@sectionfactory.app?subject=Section%20request', '_top');
-    });
+  // ---- Plans ----
+  function renderPlans() {
+    var p = state.plan, pro = state.ent.pro;
+    var free = state.sections.filter(function (s) { return s.tier === 'free'; }).length, prem = state.sections.length - free;
+    $('#planBadge').innerHTML = pro ? '<span class="badge badge--owned">Pro</span>' : '<span class="badge badge--muted">Free plan</span>';
+    $('#upgradeTop').hidden = pro;
+    $('#plans').innerHTML =
+      '<div class="plan"><h2>Free</h2><div class="price">$0</div><ul><li>' + free + ' free sections</li><li>Every spacing, color, font and animation setting</li><li>Buy any premium section once, keep it for good</li></ul>' +
+        (pro ? '<button class="btn" data-cancel>Switch to Free</button>' : '<button class="btn" disabled>Your plan</button>') + '</div>' +
+      '<div class="plan plan--pro"><h2>Pro</h2><div class="price">' + money(p.amount) + ' <small>a month</small></div><ul><li>All ' + state.sections.length + ' sections, including ' + prem + ' premium ones</li><li>New sections as soon as they launch</li><li>Updates to every section you use</li>' + (p.trialDays ? '<li>' + p.trialDays + '-day free trial</li>' : '') + '</ul>' +
+        (pro ? '<button class="btn" disabled>Your plan</button>' : '<button class="btn btn--primary" data-subscribe>Start Pro</button>') + '</div>';
+    $('#billingNote').textContent = state.billingTest ? 'Billing is in test mode, so no real charges are made.' : '';
+  }
 
-    function cardHtml(item) {
-      const previewMarkup = item.installable
-        ? `<div class="card-preview card-preview--live" data-preview-id="${item.id}"><iframe title="" tabindex="-1" aria-hidden="true"></iframe><span class="pill">${escapeHtml(item.category)}</span></div>`
-        : `<div class="card-preview" style="background:${gradientFor(item.category)}"><span class="pill">${escapeHtml(item.category)}</span></div>`;
-      return `
-        <div class="card">
-          ${previewMarkup}
-          <div class="card-body">
-            <div class="card-title-row">
-              <h3>${escapeHtml(item.name)}</h3>
-              <span class="price-tag ${item.price.toLowerCase() === 'free' ? 'free' : 'pro'}">${escapeHtml(item.price)}</span>
-            </div>
-            <p class="desc">${escapeHtml(item.description)}</p>
-            ${item.installable ? `
-              <div class="card-actions">
-                <button class="preview-btn" data-id="${item.id}" type="button">Preview</button>
-                <button class="install-btn" data-id="${item.id}">Add to theme</button>
-              </div>
-              <span class="install-status" data-status-for="${item.id}"></span>
-            ` : `
-              <div class="coming-soon">Not installable yet</div>
-            `}
-          </div>
-        </div>
-      `;
-    }
+  async function cancelPlan() {
+    if (!confirm('Cancel Pro? Premium sections already in your theme keep working, but you will not be able to add new ones.')) return;
+    try { busy(true); await api('/api/billing/cancel', { method: 'POST' }); toast('Pro cancelled'); await loadState(); }
+    catch (e) { toast(e.message, true); } finally { busy(false); }
+  }
 
-    function bindInstallButtons(scope) {
-      scope.querySelectorAll('.install-btn').forEach((btn) => {
-        btn.addEventListener('click', () => openThemeModal(btn.dataset.id));
-      });
-      scope.querySelectorAll('.preview-btn').forEach((btn) => {
-        btn.addEventListener('click', () => openPreviewModal(btn.dataset.id));
-      });
-    }
+  // ---- Loading ----
+  async function loadState() {
+    var s = await api('/api/state');
+    state.shop = s.shop; state.ent = s.entitlements; state.themes = s.themes; state.themeWrites = s.themeWrites; state.billingTest = s.billingTest;
+    if (!state.themeId || !state.themes.some(function (t) { return t.id === state.themeId; })) state.themeId = state.themes[0] ? state.themes[0].id : null;
+    $('#theme').innerHTML = state.themes.map(function (t) { return '<option value="' + esc(t.id) + '"' + (t.id === state.themeId ? ' selected' : '') + '>' + esc(t.name) + (t.role === 'MAIN' ? ' (live)' : '') + '</option>'; }).join('');
+    renderPlans(); renderGrid();
+    await loadInstalled();
+  }
 
-    const THUMB_DESIGN_WIDTH = 1200;
-    const thumbLoadObserver = 'IntersectionObserver' in window
-      ? new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            const iframe = entry.target.querySelector('iframe');
-            if (iframe && !iframe.src) iframe.src = `/preview/${encodeURIComponent(entry.target.dataset.previewId)}`;
-            thumbLoadObserver.unobserve(entry.target);
-          });
-        }, { rootMargin: '200px' })
-      : null;
-    const thumbSizeObserver = 'ResizeObserver' in window
-      ? new ResizeObserver((entries) => {
-          entries.forEach((entry) => {
-            const iframe = entry.target.querySelector('iframe');
-            if (iframe) iframe.style.transform = `scale(${entry.contentRect.width / THUMB_DESIGN_WIDTH})`;
-          });
-        })
-      : null;
+  async function init() {
+    try {
+      var c = await (await fetch('/api/catalog')).json();
+      state.sections = c.sections; state.plan = c.plan;
+      renderCats(); renderPlans(); renderGrid();
+    } catch (e) { $('#grid').innerHTML = '<div class="empty" style="grid-column:1/-1"><h2>Could not load the library</h2>Please refresh the page.</div>'; return; }
+    try { await loadState(); } catch (e) { toast(e.message, true); }
+  }
 
-    function bindLiveThumbnails(scope) {
-      scope.querySelectorAll('.card-preview--live').forEach((el) => {
-        if (thumbLoadObserver) thumbLoadObserver.observe(el);
-        else el.querySelector('iframe').src = `/preview/${encodeURIComponent(el.dataset.previewId)}`;
-        if (thumbSizeObserver) thumbSizeObserver.observe(el);
-        else el.querySelector('iframe').style.transform = `scale(${el.getBoundingClientRect().width / THUMB_DESIGN_WIDTH})`;
-      });
-    }
+  // ---- Events ----
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('button, [data-preview]'); if (!t) return;
+    if (t.dataset.tab) {
+      document.querySelectorAll('[data-tab]').forEach(function (b) { b.setAttribute('aria-selected', b === t); $('#tab-' + b.dataset.tab).hidden = b !== t; });
+    } else if (t.dataset.cat) { state.cat = t.dataset.cat; renderCats(); renderGrid(); }
+    else if (t.dataset.preview) openPreview(t.dataset.preview);
+    else if (t.dataset.act) addToTheme(t.dataset.act);
+    else if (t.dataset.device) setDevice(t.dataset.device);
+    else if (t.hasAttribute('data-close')) t.closest('dialog').close();
+    else if (t.hasAttribute('data-subscribe')) subscribe();
+    else if (t.dataset.buy) buy(t.dataset.buy);
+    else if (t.dataset.copy) copyCode(t.dataset.copy);
+    else if (t.dataset.download) downloadCode(t.dataset.download);
+    else if (t.dataset.remove) removeSection(t.dataset.remove);
+    else if (t.hasAttribute('data-cancel')) cancelPlan();
+    else if (t.id === 'upgradeTop') document.querySelector('[data-tab=plans]').click();
+  });
+  document.addEventListener('keydown', function (e) {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.thumb')) { e.preventDefault(); openPreview(e.target.dataset.preview); }
+  });
+  $('#preview').addEventListener('close', function () { $('#pvFrame').src = 'about:blank'; });
+  $('#search').addEventListener('input', function (e) { state.q = e.target.value; renderGrid(); });
+  $('#tier').addEventListener('change', function (e) { state.tier = e.target.value; renderGrid(); });
+  $('#theme').addEventListener('change', function (e) { state.themeId = e.target.value; loadInstalled(); });
 
-    const previewModalOverlay = document.getElementById('previewModalOverlay');
-    const previewFrame = document.getElementById('previewFrame');
-    const previewModalTitle = document.getElementById('previewModalTitle');
-    let previewSectionId = null;
-
-    function openPreviewModal(sectionId) {
-      const section = allTemplates.find((s) => s.id === sectionId);
-      previewSectionId = sectionId;
-      previewModalTitle.textContent = section ? `${section.name} — preview` : 'Preview';
-      previewFrame.src = `/preview/${encodeURIComponent(sectionId)}`;
-      previewModalOverlay.classList.add('open');
-    }
-
-    function closePreviewModal() {
-      previewModalOverlay.classList.remove('open');
-      previewFrame.src = 'about:blank';
-      previewSectionId = null;
-    }
-
-    document.getElementById('previewModalCancel').addEventListener('click', closePreviewModal);
-    document.getElementById('previewModalClose').addEventListener('click', closePreviewModal);
-    previewModalOverlay.addEventListener('click', (e) => {
-      if (e.target === previewModalOverlay) closePreviewModal();
-    });
-    document.getElementById('previewToInstallBtn').addEventListener('click', () => {
-      const id = previewSectionId;
-      closePreviewModal();
-      if (id) openThemeModal(id);
-    });
-
-    function emptyStateHtml() {
-      return `
-        <div class="empty-state">
-          <svg width="40" height="40" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="9" cy="9" r="6.5" stroke="currentColor" stroke-width="1.4"/>
-            <path d="M18 18L14 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-          </svg>
-          <p>No sections match your search.</p>
-        </div>
-      `;
-    }
-
-    function scrollRow(id, dir) {
-      document.getElementById(id).scrollBy({ left: dir * 500, behavior: 'smooth' });
-    }
-    window.scrollRow = scrollRow;
-
-    function renderContent() {
-      const content = document.getElementById('content');
-      const isFiltering = activeCategory !== 'All' || activeTag || searchTerm;
-
-      const matchesSearch = (item) =>
-        !searchTerm ||
-        item.name.toLowerCase().includes(searchTerm) ||
-        item.description.toLowerCase().includes(searchTerm);
-
-      if (isFiltering) {
-        const filtered = allTemplates.filter((item) =>
-          (activeCategory === 'All' || item.category === activeCategory) &&
-          (!activeTag || (item.tags || []).includes(activeTag)) &&
-          matchesSearch(item)
-        );
-
-        content.innerHTML = `
-          <div class="row-section">
-            <div class="row-head"><h2>Results</h2></div>
-            <div class="grid">${filtered.length ? filtered.map(cardHtml).join('') : emptyStateHtml()}</div>
-          </div>
-        `;
-        bindInstallButtons(content);
-        bindLiveThumbnails(content);
-        return;
-      }
-
-      const rows = [
-        { id: 'rowTrending', title: 'Trending Sections', items: allTemplates.filter((t) => (t.tags || []).includes('trending')) },
-        { id: 'rowNewest', title: 'Newest Releases', items: allTemplates.filter((t) => (t.tags || []).includes('newest')) },
-        { id: 'rowFree', title: 'Free Sections', items: allTemplates.filter((t) => t.price === 'Free') }
-      ].filter((row) => row.items.length);
-
-      content.innerHTML = rows.map((row) => `
-        <div class="row-section">
-          <div class="row-head">
-            <h2>${escapeHtml(row.title)}</h2>
-            <button type="button" onclick="scrollRow('${row.id}', 1)" aria-label="Scroll right">
-              <svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M7.5 4.5l5.5 5.5-5.5 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          </div>
-          <div class="card-row" id="${row.id}">${row.items.map(cardHtml).join('')}</div>
-        </div>
-      `).join('');
-      bindInstallButtons(content);
-      bindLiveThumbnails(content);
-    }
-
-    async function loadTemplates() {
-      const res = await fetch('/api/sections');
-      allTemplates = await res.json();
-      renderIconStrip();
-      renderCategoryPanel();
-      renderContent();
-    }
-
-    let themesCache = null;
-    let modalSectionId = null;
-    let modalSelectedThemeId = null;
-
-    const themeModalOverlay = document.getElementById('themeModalOverlay');
-    const themeModalBody = document.getElementById('themeModalBody');
-    const themeModalTitle = document.getElementById('themeModalTitle');
-
-    async function openThemeModal(sectionId) {
-      modalSectionId = sectionId;
-      modalSelectedThemeId = null;
-
-      const section = allTemplates.find((t) => t.id === sectionId);
-      themeModalTitle.textContent = section ? `"${section.name}" is yours 🎉` : "It's yours 🎉";
-
-      themeModalOverlay.classList.add('open');
-      themeModalBody.innerHTML = '<div class="modal-msg">Loading your themes…</div>';
-
-      const token = await getSessionToken();
-      if (!token) {
-        themeModalBody.innerHTML = '<div class="modal-msg error">Open this app from inside Shopify admin to install sections.</div>';
-        return;
-      }
-
-      try {
-        if (!themesCache) {
-          const res = await fetch('/api/themes', { headers: { Authorization: `Bearer ${token}` } });
-          const result = await res.json();
-          if (!res.ok) throw new Error(result.error || 'Could not load themes');
-          themesCache = result.themes;
-        }
-
-        if (!themesCache.length) {
-          themeModalBody.innerHTML = '<div class="modal-msg">No themes found on this store.</div>';
-          return;
-        }
-
-        const liveTheme = themesCache.find((t) => t.role === 'MAIN');
-        modalSelectedThemeId = (liveTheme || themesCache[0]).id;
-        renderThemePicker();
-      } catch (err) {
-        themeModalBody.innerHTML = `<div class="modal-msg error">${escapeHtml(err.message)}</div>`;
-      }
-    }
-
-    function selectedTheme() {
-      return themesCache.find((t) => t.id === modalSelectedThemeId);
-    }
-
-    function renderThemePicker() {
-      const theme = selectedTheme();
-      const section = allTemplates.find((t) => t.id === modalSectionId);
-      const designLabel = section && section.block && section.block.designLabel;
-
-      themeModalBody.innerHTML = `
-        <div class="theme-picker" id="themePicker">
-          <div class="split-btn">
-            <button class="install-btn split-main" id="themeInstallBtn" type="button">Add to theme</button>
-            <button class="split-toggle" id="themeToggleBtn" type="button" aria-haspopup="listbox" aria-label="Choose theme">
-              <svg width="12" height="12" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          </div>
-          <div class="theme-dropdown" id="themeDropdown" role="listbox">
-            ${themesCache.map((t) => `
-              <div class="theme-row ${t.id === modalSelectedThemeId ? 'selected' : ''}" data-theme-id="${t.id}" role="option">
-                <svg class="check" viewBox="0 0 20 20" fill="none"><path d="M4 10l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <span class="theme-name">${escapeHtml(t.name)}</span>
-                ${t.role === 'MAIN' ? '<span class="live-badge">Live</span>' : ''}
-              </div>
-            `).join('')}
-          </div>
-        </div>
-        ${designLabel ? `
-          <p class="modal-guidance">
-            This block supports several designs. Once the settings panel opens in the theme editor, set <strong>Design → ${escapeHtml(designLabel)}</strong> to get the exact look shown in the catalog.
-          </p>
-        ` : ''}
-        <p class="modal-caption">Adds section with default settings to <strong id="selectedThemeName">${escapeHtml(theme.name)}</strong>.</p>
-      `;
-
-      const picker = document.getElementById('themePicker');
-
-      document.getElementById('themeToggleBtn').addEventListener('click', (e) => {
-        e.stopPropagation();
-        picker.classList.toggle('open');
-      });
-
-      picker.querySelectorAll('.theme-row').forEach((row) => {
-        row.addEventListener('click', () => {
-          modalSelectedThemeId = row.dataset.themeId;
-          picker.classList.remove('open');
-          renderThemePicker();
-        });
-      });
-
-      document.getElementById('themeInstallBtn').addEventListener('click', () => {
-        if (modalSectionId && modalSelectedThemeId) {
-          installSection(modalSectionId, modalSelectedThemeId);
-        }
-      });
-    }
-
-    document.addEventListener('click', (e) => {
-      const picker = document.getElementById('themePicker');
-      if (picker && !picker.contains(e.target)) picker.classList.remove('open');
-    });
-
-    function closeThemeModal() {
-      themeModalOverlay.classList.remove('open');
-      modalSectionId = null;
-    }
-
-    document.getElementById('themeModalCancel').addEventListener('click', closeThemeModal);
-    document.getElementById('themeModalClose').addEventListener('click', closeThemeModal);
-    themeModalOverlay.addEventListener('click', (e) => {
-      if (e.target === themeModalOverlay) closeThemeModal();
-    });
-
-    async function installSection(id, themeId) {
-      const status = document.querySelector(`[data-status-for="${id}"]`);
-      if (status) {
-        status.className = 'install-status';
-        status.textContent = '';
-      }
-
-      const token = await getSessionToken();
-      if (!token) {
-        closeThemeModal();
-        if (status) {
-          status.className = 'install-status error';
-          status.textContent = 'Open this app from inside Shopify admin to install sections.';
-        }
-        return;
-      }
-
-      const installBtn = document.getElementById('themeInstallBtn');
-      if (installBtn) {
-        installBtn.disabled = true;
-        installBtn.innerHTML = '<span class="spinner"></span> Opening theme editor…';
-      }
-
-      try {
-        const res = await fetch(`/api/sections/${id}/install-link?themeId=${encodeURIComponent(themeId)}`, {
-          headers: { Authorization: `Bearer ${token}` }
-        });
-        const result = await res.json();
-
-        if (!res.ok) {
-          throw new Error(result.error || 'Could not create install link');
-        }
-
-        if (status) {
-          status.className = 'install-status ok';
-          status.textContent = `Opening theme editor for "${result.theme}"…`;
-        }
-        closeThemeModal();
-        window.open(result.editorUrl, '_blank');
-      } catch (err) {
-        themeModalBody.innerHTML = `<div class="modal-msg error">${escapeHtml(err.message)}</div>`;
-      } finally {
-        if (installBtn) {
-          installBtn.disabled = false;
-          installBtn.textContent = 'Add to theme';
-        }
-      }
-    }
-
-    async function loadShopInfo() {
-      const token = await getSessionToken();
-      if (!token) return;
-
-      try {
-        const res = await fetch('/api/shop', {
-          headers: { Authorization: `Bearer ${token}` }
-        });
-        if (!res.ok) return;
-        const shop = await res.json();
-
-        const box = document.getElementById('shopInfo');
-        box.style.display = 'inline-flex';
-        document.getElementById('shopInfoText').innerHTML =
-          `<strong>${escapeHtml(shop.name)}</strong> <span class="muted">${escapeHtml(shop.plan?.displayName ?? '')}</span>`;
-      } catch (err) {
-        console.error('Failed to load shop info', err);
-      }
-    }
-
-    document.getElementById('searchInput').addEventListener('input', (e) => {
-      searchTerm = e.target.value.trim().toLowerCase();
-      renderContent();
-    });
-
-    loadTemplates();
-    loadShopInfo();
-  </script>
+  init();
+})();
+</script>
 </body>
 </html>
