@@ -1,0 +1,3 @@
+.wb-split{display:grid;gap:clamp(28px,5vw,72px);align-items:center}
+.wb-split .wb-ratio--square{aspect-ratio:1}.wb-split .wb-ratio--portrait{aspect-ratio:4/5}.wb-split .wb-ratio--landscape{aspect-ratio:4/3}.wb-split .wb-ratio--fill{aspect-ratio:4/5;height:100%}
+@media screen and (min-width:750px){.wb-split{grid-template-columns:1fr 1fr}.wb-split--img-left .wb-split__media{order:-1}.wb-split--img-right .wb-split__media{order:2}.wb-split .wb-ratio--fill{aspect-ratio:auto;min-height:520px}}

@@ -1,0 +1,7 @@
+.wb-video-embed{--wb-align:center;--wb-justify:center;--wb-m-l:auto;--wb-m-r:auto}
+wb-video.wb-video{display:block;cursor:pointer;aspect-ratio:16/9;box-shadow:0 24px 60px rgba(0,0,0,.12)}
+.wb-video--4-3{aspect-ratio:4/3!important}.wb-video--1-1{aspect-ratio:1!important}.wb-video--9-16{aspect-ratio:9/16!important;max-width:420px;margin:0 auto}
+.wb-video__play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:0;cursor:pointer;background:var(--wb-accent,#fff);color:var(--wb-btn-text,#111);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .25s ease}
+.wb-video__play svg{width:34px;height:34px;margin-left:4px}
+wb-video:hover .wb-video__play{transform:scale(1.08)}
+wb-video.is-playing .wb-video__play{display:none}

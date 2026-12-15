@@ -1,0 +1,13 @@
+{%- capture run -%}
+  {%- for block in section.blocks -%}
+    <span class="wb-mq__item" {{ block.shopify_attributes }}>{%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}">{{ block.settings.text }}</a>{%- else -%}{{ block.settings.text }}{%- endif -%}</span>
+    {%- if s.separator != blank -%}<span class="wb-mq__sep" aria-hidden="true">{{ s.separator }}</span>{%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+<div class="wb-mq wb-mq--{{ s.direction }}{% if s.pause_hover %} wb-mq--pause{% endif %}{% if s.tilt %} wb-mq--tilt{% endif %}" style="--speed: {{ s.speed }}s; --size: {{ s.text_size }}px">
+  <div class="wb-mq__track">
+    <div class="wb-mq__run">{{ run }}</div>
+    <div class="wb-mq__run" aria-hidden="true">{{ run }}</div>
+    <div class="wb-mq__run" aria-hidden="true">{{ run }}</div>
+  </div>
+</div>

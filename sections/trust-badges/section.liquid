@@ -1,0 +1,9 @@
+<ul class="wb-tb wb-tb--{{ s.layout }}{% if s.dividers %} wb-tb--div{% endif %}" role="list" style="--wb-icon: {{ s.icon_size }}px; --n: {{ section.blocks.size }}">
+  {%- for block in section.blocks -%}
+    {%- assign b = block.settings -%}
+    <li class="wb-tb__item wb-anim" style="--i:{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+      {%- if b.icon != 'none' -%}{%- assign icon_name = b.icon -%}<span class="wb-tb__icon">@@ICON@@</span>{%- endif -%}
+      <span class="wb-tb__copy"><strong>{{ b.title }}</strong>{%- if b.text != blank -%}<small>{{ b.text }}</small>{%- endif -%}</span>
+    </li>
+  {%- endfor -%}
+</ul>

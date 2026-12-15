@@ -1,0 +1,20 @@
+{
+  "name": "Rich Text Banner",
+  "category": "Content",
+  "tier": "free",
+  "version": "1.0.0",
+  "description": "A clean statement section with a label, big heading, text and buttons. Perfect between other sections.",
+  "tags": ["text", "content", "banner"],
+  "appBlock": true,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Why us" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Quality you can feel, prices that make sense" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Use this section to share your promise, a seasonal message or a short announcement.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop now" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "text", "id": "button2_label", "label": "Second button label", "full": true },
+    { "type": "url", "id": "button2_link", "label": "Second button link", "full": true },
+    { "type": "checkbox", "id": "show_divider", "label": "Show a line above the heading", "default": false, "full": true }
+  ],
+  "defaults": { "content_align": "center", "max_width": 900, "heading_size": 48, "heading_size_mobile": 32, "body_size": 18 }
+}

@@ -1,0 +1,332 @@
+{%- comment -%} Sections app · wb-featured-product v1.0.0 (app block) · generated from sections/featured-product/, edit the source and run npm run build {%- endcomment -%}
+{{ 'wb-base.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'wb-base.js' | asset_url }}" defer></script>
+{%- liquid
+  assign s = block.settings
+  assign uid = block.id
+-%}
+{% style %}
+  #wb-{{ uid }} { --wb-max: {{ s.max_width }}px; --wb-btn-radius: {{ s.button_radius }}px; {%- if s.bg_color != blank -%}--wb-bg: {{ s.bg_color }};{%- endif -%} {%- if s.text_color != blank -%}--wb-text: {{ s.text_color }};{%- endif -%} {%- if s.accent_color != blank -%}--wb-accent: {{ s.accent_color }};{%- endif -%} --wb-pt: {{ s.padding_top_mobile }}px; --wb-pb: {{ s.padding_bottom_mobile }}px; --wb-mt: {{ s.margin_top | times: 0.7 | round }}px; --wb-mb: {{ s.margin_bottom | times: 0.7 | round }}px; --wb-h: {{ s.heading_size_mobile }}px; }
+  @media screen and (min-width: 750px) { #wb-{{ uid }} { --wb-pt: {{ s.padding_top }}px; --wb-pb: {{ s.padding_bottom }}px; --wb-mt: {{ s.margin_top }}px; --wb-mb: {{ s.margin_bottom }}px; --wb-h: {{ s.heading_size }}px; } }
+{% endstyle %}
+<wb-section id="wb-{{ uid }}" class="wb-s wb-featured-product wb-s--{{ s.section_width }} wb-btns--{{ s.button_style }}" data-anim="{{ s.animation }}" {{ block.shopify_attributes }}>
+<div class="wb-s__inner">
+{%- assign product = s.product -%}
+<div class="wb-fp wb-fp--{{ s.image_position }}">
+  <div class="wb-fp__media wb-anim">
+    {%- if product.featured_media != blank -%}
+      {{ product.featured_media | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 50vw, 100vw', class: 'wb-fp__img', data-wb-fp-img: '' }}
+    {%- else -%}
+      <div class="wb-placeholder">{{ 'product-1' | placeholder_svg_tag }}</div>
+    {%- endif -%}
+  </div>
+  <div class="wb-fp__info">
+    {%- if s.eyebrow != blank -%}<p class="wb-eyebrow wb-anim">{{ s.eyebrow }}</p>{%- endif -%}
+    <h2 class="wb-heading wb-anim" style="--i:1">{{ product.title | default: 'Your product name' }}</h2>
+    <div class="wb-price wb-fp__price wb-anim" style="--i:2" data-wb-fp-price>
+      {%- if product != blank -%}
+        {%- assign v = product.selected_or_first_available_variant -%}
+        <span>{{ v.price | money }}</span>
+        {%- if v.compare_at_price > v.price -%}<s>{{ v.compare_at_price | money }}</s>{%- endif -%}
+      {%- else -%}
+        <span>$49.00</span>
+      {%- endif -%}
+    </div>
+    {%- if s.show_description -%}
+      <div class="wb-text wb-fp__desc wb-anim" style="--i:3">{{ product.description | default: '<p>Pick a product in the section settings to show its description, price and options here.</p>' }}</div>
+    {%- endif -%}
+    {%- if product != blank -%}
+      {%- form 'product', product, class: 'wb-fp__form wb-anim', data-wb-fp-form: '' -%}
+        {%- unless product.has_only_default_variant -%}
+          <label class="wb-fp__label" for="wb-fp-{{ uid }}">{{ product.options | join: ' / ' }}</label>
+          <select id="wb-fp-{{ uid }}" name="id" class="wb-fp__select">
+            {%- for variant in product.variants -%}
+              <option value="{{ variant.id }}"{% if variant == product.selected_or_first_available_variant %} selected{% endif %}{% unless variant.available %} disabled{% endunless %} data-price="{{ variant.price | money | escape }}" data-compare="{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money | escape }}{% endif %}"{% if variant.featured_media %} data-img="{{ variant.featured_media | image_url: width: 1200 }}"{% endif %}>{{ variant.title }}{% unless variant.available %} (sold out){% endunless %}</option>
+            {%- endfor -%}
+          </select>
+        {%- else -%}
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        {%- endunless -%}
+        <div class="wb-fp__row">
+          {%- if s.show_quantity -%}<input class="wb-fp__qty" type="number" name="quantity" value="1" min="1" aria-label="Quantity">{%- endif -%}
+          <button type="submit" class="wb-btn wb-fp__add"{% unless product.available %} disabled{% endunless %}>{% if product.available %}{{ s.button_label }}{% else %}Sold out{% endif %}</button>
+        </div>
+        {%- if s.show_dynamic_checkout -%}{{ form | payment_button }}{%- endif -%}
+      {%- endform -%}
+    {%- else -%}
+      <div class="wb-fp__row wb-anim" style="--i:4"><input class="wb-fp__qty" type="number" value="1" aria-label="Quantity" disabled><span class="wb-btn wb-fp__add">{{ s.button_label }}</span></div>
+    {%- endif -%}
+  </div>
+</div>
+</div>
+</wb-section>
+{% schema %}
+{
+  "name": "Featured product",
+  "target": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small label",
+      "default": "Best seller"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image position",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "Show description",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quantity",
+      "label": "Show quantity selector",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dynamic_checkout",
+      "label": "Show Buy it now button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Add to cart label",
+      "default": "Add to cart"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top — mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom — mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Margin top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Margin bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "Section width",
+      "default": "full",
+      "options": [
+        {
+          "value": "full",
+          "label": "Full width background"
+        },
+        {
+          "value": "boxed",
+          "label": "Boxed"
+        },
+        {
+          "value": "edge",
+          "label": "Edge to edge content"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Content max width",
+      "min": 600,
+      "max": 1800,
+      "step": 20,
+      "unit": "px",
+      "default": 1200
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "info": "Used for buttons, labels and highlights.",
+      "default": "#111111"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size",
+      "min": 16,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Heading size — mobile",
+      "min": 14,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "header",
+      "content": "Buttons"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "Button style",
+      "default": "fill",
+      "options": [
+        {
+          "value": "fill",
+          "label": "Filled"
+        },
+        {
+          "value": "outline",
+          "label": "Outline"
+        },
+        {
+          "value": "link",
+          "label": "Text link"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "button_radius",
+      "label": "Button roundness",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 6
+    },
+    {
+      "type": "header",
+      "content": "Animation & visibility"
+    },
+    {
+      "type": "select",
+      "id": "animation",
+      "label": "Entrance animation",
+      "default": "fade-up",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "fade-up",
+          "label": "Fade up"
+        },
+        {
+          "value": "fade",
+          "label": "Fade in"
+        },
+        {
+          "value": "zoom",
+          "label": "Zoom in"
+        }
+      ]
+    }
+  ],
+  "stylesheet": "wb-featured-product.css",
+  "javascript": "wb-featured-product.js"
+}
+{% endschema %}

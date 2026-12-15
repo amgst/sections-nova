@@ -1,0 +1,13 @@
+.wb-ba{position:relative;display:block;overflow:hidden;border-radius:var(--wb-radius,0);aspect-ratio:4/3;user-select:none;touch-action:pan-y;background:rgba(127,127,127,.1)}
+.wb-ba--square{aspect-ratio:1}.wb-ba--portrait{aspect-ratio:4/5}.wb-ba--wide{aspect-ratio:16/7}
+.wb-ba__img{position:absolute;inset:0}
+.wb-ba__img img,.wb-ba__img svg{width:100%;height:100%;object-fit:cover;display:block}
+.wb-ba__before{clip-path:inset(0 calc(100% - var(--pos,50%)) 0 0)}
+.wb-ba__before svg{filter:grayscale(1) brightness(.85)}
+.wb-ba__tag{position:absolute;top:16px;left:16px;background:rgba(0,0,0,.55);color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;backdrop-filter:blur(4px)}
+.wb-ba__tag--r{left:auto;right:16px}
+.wb-ba__line{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:3px;margin-left:-1.5px;background:var(--handle,#fff);pointer-events:none;box-shadow:0 0 12px rgba(0,0,0,.3)}
+.wb-ba__knob{position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:var(--handle,#fff);color:#111;display:grid;place-items:center;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.wb-ba__knob svg{width:22px;height:22px}
+.wb-ba__range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;-webkit-appearance:none;appearance:none}
+.wb-ba__range:focus-visible+*,.wb-ba:focus-within .wb-ba__knob{outline:3px solid var(--wb-accent,#2b6cb0);outline-offset:2px}

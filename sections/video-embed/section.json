@@ -1,0 +1,22 @@
+{
+  "name": "Video — YouTube & Vimeo",
+  "schemaName": "Video embed",
+  "category": "Media",
+  "tier": "free",
+  "version": "1.0.0",
+  "description": "A fast YouTube or Vimeo video with your own cover image. The player loads only when someone presses play, so your page stays quick.",
+  "tags": ["video", "media"],
+  "appBlock": true,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "See it in action" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "How it's made" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "video_url", "id": "video_url", "label": "YouTube or Vimeo link", "accept": ["youtube", "vimeo"], "default": "https://www.youtube.com/watch?v=_9VUPq3SxOc" },
+    { "type": "image_picker", "id": "cover", "label": "Cover image", "info": "Optional. YouTube's own thumbnail is used when empty." },
+    {
+      "type": "select", "id": "ratio", "label": "Shape", "default": "16-9",
+      "options": [{ "value": "16-9", "label": "Widescreen 16:9" }, { "value": "4-3", "label": "Classic 4:3" }, { "value": "1-1", "label": "Square" }, { "value": "9-16", "label": "Vertical 9:16" }]
+    }
+  ],
+  "defaults": { "content_align": "center", "max_width": 1100, "heading_size": 40, "heading_size_mobile": 28, "radius": 12 }
+}

@@ -1,0 +1,699 @@
+{%- comment -%} Sections app · wb-comparison-table v1.0.0 (theme section) · generated from sections/comparison-table/, edit the source and run npm run build {%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign uid = section.id
+-%}
+{% style %}
+  #wb-{{ uid }} { --wb-max: {{ s.max_width }}px; --wb-radius: {{ s.radius }}px; --wb-btn-radius: {{ s.button_radius }}px; {%- if s.bg_color != blank -%}--wb-bg: {{ s.bg_color }};{%- endif -%} {%- if s.text_color != blank -%}--wb-text: {{ s.text_color }};{%- endif -%} {%- if s.accent_color != blank -%}--wb-accent: {{ s.accent_color }};{%- endif -%} {%- if s.button_bg != blank -%}--wb-btn-bg: {{ s.button_bg }};{%- endif -%} {%- if s.button_text != blank -%}--wb-btn-text: {{ s.button_text }};{%- endif -%} --wb-pt: {{ s.padding_top_mobile }}px; --wb-pb: {{ s.padding_bottom_mobile }}px; --wb-px: {{ s.padding_x | at_most: 20 }}px; --wb-mt: {{ s.margin_top | times: 0.7 | round }}px; --wb-mb: {{ s.margin_bottom | times: 0.7 | round }}px; --wb-h: {{ s.heading_size_mobile }}px; --wb-body: {{ s.body_size | times: 0.94 | round: 1 }}px; }
+  @media screen and (min-width: 750px) { #wb-{{ uid }} { --wb-pt: {{ s.padding_top }}px; --wb-pb: {{ s.padding_bottom }}px; --wb-px: {{ s.padding_x }}px; --wb-mt: {{ s.margin_top }}px; --wb-mb: {{ s.margin_bottom }}px; --wb-h: {{ s.heading_size }}px; --wb-body: {{ s.body_size }}px; } }
+  {%- if s.bg_gradient != blank -%} #wb-{{ uid }} { --wb-bg: {{ s.bg_gradient }}; } {%- endif -%}
+  {%- if s.heading_font_custom -%} {{ s.heading_font | font_face: font_display: 'swap' }} #wb-{{ uid }} { --wb-h-font: {{ s.heading_font.family }}, {{ s.heading_font.fallback_families }}; --wb-h-weight: {{ s.heading_font.weight }}; --wb-h-style: {{ s.heading_font.style }}; } {%- endif -%}
+  {%- if s.custom_css != blank -%} #wb-{{ uid }} { {{ s.custom_css }} } {%- endif -%}
+{% endstyle %}
+<wb-section id="wb-{{ uid }}" class="wb-s wb-comparison-table wb-s--{{ s.section_width }} wb-btns--{{ s.button_style }} wb-align--{{ s.content_align }}{% if s.hide_mobile %} wb-hide-m{% endif %}{% if s.hide_desktop %} wb-hide-d{% endif %}" data-anim="{{ s.animation }}">
+  {%- if s.anchor_id != blank -%}<span class="wb-anchor" id="{{ s.anchor_id | handle }}"></span>{%- endif -%}
+<div class="wb-s__inner">
+{%- capture tick -%}<svg class="wb-cmp__ic wb-cmp__ic--yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- endcapture -%}
+{%- capture cross -%}<svg class="wb-cmp__ic wb-cmp__ic--no" viewBox="0 0 24 24" role="img" aria-label="No"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="m8.5 8.5 7 7m0-7-7 7" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>{%- endcapture -%}
+{%- if s.eyebrow != blank or s.heading != blank -%}
+  <div class="wb-head">
+    {%- if s.eyebrow != blank -%}<p class="wb-eyebrow wb-anim">{{ s.eyebrow }}</p>{%- endif -%}
+    {%- if s.heading != blank -%}<h2 class="wb-heading wb-anim" style="--i:1">{{ s.heading }}</h2>{%- endif -%}
+  </div>
+{%- endif -%}
+<div class="wb-cmp wb-anim" style="--i:2; --hl: {{ s.highlight }}">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col"><span class="wb-sr">Feature</span></th>
+        <th scope="col" class="wb-cmp__us">{%- if s.logo_us != blank -%}{{ s.logo_us | image_url: height: 80 | image_tag: alt: s.col_us }}{%- else -%}{{ s.col_us }}{%- endif -%}</th>
+        <th scope="col">{{ s.col_2 }}</th>
+        {%- if s.col_3 != blank -%}<th scope="col">{{ s.col_3 }}</th>{%- endif -%}
+      </tr>
+    </thead>
+    <tbody>
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        <tr {{ block.shopify_attributes }}>
+          <th scope="row">{{ b.feature }}</th>
+          <td class="wb-cmp__us">{% case b.us %}{% when 'yes' %}{{ tick }}{% when 'no' %}{{ cross }}{% else %}<strong>{{ b.us_text }}</strong>{% endcase %}</td>
+          <td>{% case b.c2 %}{% when 'yes' %}{{ tick }}{% when 'no' %}{{ cross }}{% else %}{{ b.c2_text }}{% endcase %}</td>
+          {%- if s.col_3 != blank -%}<td>{% case b.c3 %}{% when 'yes' %}{{ tick }}{% when 'no' %}{{ cross }}{% else %}{{ b.c3_text }}{% endcase %}</td>{%- endif -%}
+        </tr>
+      {%- endfor -%}
+    </tbody>
+  </table>
+</div>
+</div>
+</wb-section>
+{% stylesheet %}
+/* wb base: shared by every section. Everything is scoped under .wb-s and driven
+   by the --wb-* variables each section sets, so it behaves the same in any
+   theme and never leaks styles into the theme. */
+wb-section.wb-s{display:block;position:relative;box-sizing:border-box;margin-top:var(--wb-mt,0);margin-bottom:var(--wb-mb,0);color:var(--wb-text,inherit);background:var(--wb-bg,transparent);border-radius:var(--wb-radius,0);font-size:var(--wb-body,inherit);line-height:1.6;text-align:var(--wb-align,left);overflow:hidden;isolation:isolate}
+.wb-s *,.wb-s *::before,.wb-s *::after{box-sizing:border-box}
+.wb-s img,.wb-s video,.wb-s svg{max-width:100%;display:block}
+.wb-s a{color:inherit}
+.wb-s__inner{position:relative;max-width:var(--wb-max,1200px);margin:0 auto;padding:var(--wb-pt,0) var(--wb-px,20px) var(--wb-pb,0)}
+.wb-s--boxed{max-width:var(--wb-max,1200px);margin-left:auto;margin-right:auto}
+.wb-s--boxed>.wb-s__inner{max-width:none}
+.wb-s--edge>.wb-s__inner{max-width:none}
+.wb-anchor{position:absolute;top:-80px}
+.wb-s .wb-heading{font-family:var(--wb-h-font,inherit);font-weight:var(--wb-h-weight,700);font-style:var(--wb-h-style,normal);font-size:var(--wb-h,clamp(28px,4vw,40px));line-height:1.12;letter-spacing:-.01em;margin:0;color:inherit;text-wrap:balance}
+.wb-s .wb-heading--sm{font-size:calc(var(--wb-h,40px)*.55);line-height:1.25}
+.wb-s .wb-eyebrow{display:inline-block;font-size:.78em;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--wb-accent,currentColor);margin:0 0 .9em}
+.wb-s .wb-text{margin:.9em 0 0;opacity:.85;max-width:65ch}
+.wb-s .wb-text p{margin:0 0 .8em}.wb-s .wb-text p:last-child{margin:0}
+.wb-s.wb-align--left{--wb-align:left;--wb-justify:flex-start;--wb-m-l:0;--wb-m-r:auto}.wb-s.wb-align--center{--wb-align:center;--wb-justify:center;--wb-m-l:auto;--wb-m-r:auto}.wb-s.wb-align--right{--wb-align:right;--wb-justify:flex-end;--wb-m-l:auto;--wb-m-r:0}
+.wb-s .wb-text{margin-left:var(--wb-m-l,0);margin-right:var(--wb-m-r,auto)}
+.wb-s .wb-head{margin-bottom:clamp(24px,4vw,44px)}
+.wb-s .wb-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.6em;justify-content:var(--wb-justify,flex-start)}
+.wb-s .wb-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:46px;padding:.8em 1.7em;font:inherit;font-size:max(14px,.95em);font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer;border:2px solid var(--wb-btn-bg,var(--wb-accent,#111));border-radius:var(--wb-btn-radius,6px);background:var(--wb-btn-bg,var(--wb-accent,#111));color:var(--wb-btn-text,#fff);transition:transform .2s ease,filter .2s ease,background-color .2s ease,color .2s ease}
+.wb-s .wb-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.wb-s .wb-btn:focus-visible{outline:2px solid var(--wb-accent,currentColor);outline-offset:3px}
+.wb-s .wb-btn--secondary,.wb-btns--outline .wb-btn{background:transparent;color:var(--wb-btn-bg,var(--wb-accent,currentColor));border-color:var(--wb-btn-bg,var(--wb-accent,currentColor))}
+.wb-btns--outline .wb-btn:hover,.wb-s .wb-btn--secondary:hover{background:var(--wb-btn-bg,var(--wb-accent,#111));color:var(--wb-btn-text,#fff);filter:none}
+.wb-btns--link .wb-btn{background:none;border:0;padding:0;min-height:0;color:var(--wb-btn-bg,var(--wb-accent,currentColor));text-decoration:underline;text-underline-offset:4px}
+.wb-btns--link .wb-btn:hover{transform:none;text-decoration-thickness:2px}
+.wb-s .wb-grid{display:grid;gap:var(--wb-gap,24px);grid-template-columns:repeat(var(--wb-cols-m,1),minmax(0,1fr))}
+.wb-s .wb-card{background:var(--wb-card,rgba(127,127,127,.07));border-radius:calc(var(--wb-radius,0px) + 8px);padding:clamp(20px,3vw,32px);height:100%}
+.wb-s .wb-media{position:relative;overflow:hidden;border-radius:calc(var(--wb-radius,0px) + 4px);aspect-ratio:var(--wb-ratio,auto);background:rgba(127,127,127,.1)}
+.wb-s .wb-media>img,.wb-s .wb-media>svg,.wb-s .wb-media>video,.wb-s .wb-media>iframe{width:100%;height:100%;object-fit:cover;border:0}
+.wb-s .wb-placeholder{width:100%;height:100%;fill:currentColor;opacity:.25;background:rgba(127,127,127,.12)}
+.wb-s .wb-price{font-weight:600}.wb-s .wb-price s{opacity:.55;font-weight:400;margin-left:.4em}
+.wb-s .wb-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media screen and (min-width:750px){.wb-s .wb-grid{grid-template-columns:repeat(var(--wb-cols,3),minmax(0,1fr))}}
+@media screen and (max-width:749px){.wb-hide-m{display:none!important}}
+@media screen and (min-width:750px){.wb-hide-d{display:none!important}}
+.wb-js[data-anim] .wb-anim{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*90ms)}
+.wb-js[data-anim="fade-up"]:not(.wb-in) .wb-anim{opacity:0;transform:translateY(28px)}
+.wb-js[data-anim="fade"]:not(.wb-in) .wb-anim{opacity:0}
+.wb-js[data-anim="zoom"]:not(.wb-in) .wb-anim{opacity:0;transform:scale(.94)}
+@media (prefers-reduced-motion:reduce){.wb-js[data-anim] .wb-anim{transition:none;opacity:1;transform:none}}
+wb-carousel{display:block;position:relative}
+.wb-carousel__track{display:flex;gap:var(--wb-gap,24px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.wb-carousel__track::-webkit-scrollbar{display:none}
+.wb-carousel__slide{flex:0 0 var(--wb-slide-m,85%);scroll-snap-align:start;min-width:0}
+@media screen and (min-width:750px){.wb-carousel__slide{flex-basis:var(--wb-slide,100%)}}
+.wb-carousel__prev,.wb-carousel__next{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;background:rgba(255,255,255,.92);color:#111;box-shadow:0 4px 18px rgba(0,0,0,.12);display:grid;place-items:center;transition:transform .2s ease}
+.wb-carousel__prev:hover,.wb-carousel__next:hover{transform:translateY(-50%) scale(1.06)}
+.wb-carousel__prev{left:12px}.wb-carousel__next{right:12px}
+.wb-carousel__prev svg,.wb-carousel__next svg{width:18px;height:18px}
+.wb-carousel__dots{display:flex;gap:8px;justify-content:center;margin-top:20px}
+.wb-carousel__dots button{width:8px;height:8px;padding:0;border-radius:99px;border:0;background:currentColor;opacity:.25;cursor:pointer;transition:all .3s ease}
+.wb-carousel__dots button[aria-current="true"]{opacity:1;width:24px;background:var(--wb-accent,currentColor)}
+.wb-s .wb-icon{width:var(--wb-icon,32px);height:var(--wb-icon,32px);color:var(--wb-accent,currentColor);flex:none}
+.wb-s .wb-stars{display:inline-flex;gap:2px;color:#f5a623}.wb-s .wb-stars svg{width:16px;height:16px}
+.wb-cmp{overflow-x:auto}
+.wb-cmp table{width:100%;border-collapse:separate;border-spacing:0;font-size:1em;min-width:420px}
+.wb-cmp th,.wb-cmp td{padding:16px 14px;text-align:center;border-bottom:1px solid rgba(127,127,127,.2)}
+.wb-cmp tbody th{text-align:left;font-weight:500}
+.wb-cmp thead th{font-weight:700;font-size:1.05em;padding-top:22px}
+.wb-cmp thead th img{height:28px;width:auto;margin:0 auto;display:block}
+.wb-cmp .wb-cmp__us{background:color-mix(in srgb,var(--hl,#111) 8%,transparent);color:inherit}
+.wb-cmp thead .wb-cmp__us{border-radius:var(--wb-radius,12px) var(--wb-radius,12px) 0 0;box-shadow:inset 0 3px 0 var(--hl,#111)}
+.wb-cmp tbody tr:last-child .wb-cmp__us{border-radius:0 0 var(--wb-radius,12px) var(--wb-radius,12px)}
+.wb-cmp tbody tr:last-child th,.wb-cmp tbody tr:last-child td{border-bottom:0}
+.wb-cmp__ic{width:24px;height:24px;vertical-align:middle}
+.wb-cmp__ic--yes{color:var(--hl,#111)}
+.wb-cmp__ic--no{color:rgba(127,127,127,.45)}
+{% endstylesheet %}
+{% javascript %}
+/* wb base: the <wb-section> element that runs entrance animations. Safe to load
+   many times; it only defines itself once. */
+if (!customElements.get('wb-section')) {
+  customElements.define('wb-section', class extends HTMLElement {
+    connectedCallback() {
+      var anim = this.dataset.anim;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var editor = window.Shopify && window.Shopify.designMode;
+      if (!anim || anim === 'none' || reduce || editor || !('IntersectionObserver' in window)) {
+        this.classList.add('wb-in');
+        return;
+      }
+      this.classList.add('wb-js');
+      var self = this;
+      this._io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { self.classList.add('wb-in'); self._io.disconnect(); }
+        });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      this._io.observe(this);
+    }
+    disconnectedCallback() { if (this._io) this._io.disconnect(); }
+  });
+}
+/* <wb-carousel>: scroll-snap slider with arrows, dots and optional autoplay,
+   shared by every section that slides. */
+if (!customElements.get('wb-carousel')) {
+  customElements.define('wb-carousel', class extends HTMLElement {
+    connectedCallback() {
+      var self = this;
+      this.track = this.querySelector('.wb-carousel__track');
+      if (!this.track) return;
+      this.slides = Array.prototype.slice.call(this.track.children);
+      var prev = this.querySelector('.wb-carousel__prev');
+      var next = this.querySelector('.wb-carousel__next');
+      if (prev) prev.addEventListener('click', function () { self.go(self.index() - 1); });
+      if (next) next.addEventListener('click', function () { self.go(self.index() + 1); });
+      var dots = this.querySelector('.wb-carousel__dots');
+      if (dots && this.slides.length > 1) {
+        dots.innerHTML = '';
+        this.slides.forEach(function (_s, i) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+          b.addEventListener('click', function () { self.go(i); });
+          dots.appendChild(b);
+        });
+        this.dots = Array.prototype.slice.call(dots.children);
+      }
+      this.track.addEventListener('scroll', function () {
+        window.cancelAnimationFrame(self._raf);
+        self._raf = window.requestAnimationFrame(function () { self.mark(); });
+      }, { passive: true });
+      this.mark();
+      this.classList.add('is-ready');
+      var secs = parseFloat(this.dataset.autoplay || '0');
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (secs > 0 && !reduce && !(window.Shopify && window.Shopify.designMode) && this.slides.length > 1) {
+        var stop = function () { window.clearInterval(self._timer); };
+        var start = function () { stop(); self._timer = window.setInterval(function () { self.go(self.index() + 1, true); }, secs * 1000); };
+        this.addEventListener('mouseenter', stop);
+        this.addEventListener('mouseleave', start);
+        this.addEventListener('focusin', stop);
+        start();
+      }
+      this.addEventListener('shopify:block:select', function (e) {
+        var i = self.slides.indexOf(e.target.closest('.wb-carousel__slide'));
+        if (i > -1) self.go(i);
+      });
+    }
+    disconnectedCallback() { window.clearInterval(this._timer); }
+    step() { return this.slides.length > 1 ? this.slides[1].offsetLeft - this.slides[0].offsetLeft : this.track.clientWidth; }
+    index() { return Math.round(this.track.scrollLeft / Math.max(1, this.step())); }
+    go(i, wrap) {
+      var max = this.slides.length - 1;
+      var perView = Math.max(1, Math.round(this.track.clientWidth / Math.max(1, this.step())));
+      var last = Math.max(0, max - perView + 1);
+      if (i > last) i = wrap || this.dataset.loop === 'true' ? 0 : last;
+      if (i < 0) i = this.dataset.loop === 'true' ? last : 0;
+      this.track.scrollTo({ left: this.slides[i].offsetLeft - this.slides[0].offsetLeft, behavior: 'smooth' });
+    }
+    mark() {
+      var i = this.index();
+      if (this.dots) this.dots.forEach(function (d, n) { d.setAttribute('aria-current', n === i ? 'true' : 'false'); });
+      this.slides.forEach(function (s, n) { s.classList.toggle('is-active', n === i); });
+    }
+  });
+}
+
+{% endjavascript %}
+{% schema %}
+{
+  "name": "Comparison table",
+  "tag": "section",
+  "class": "wb-shell wb-shell--comparison-table",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small label",
+      "default": "The difference"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Why people switch to us"
+    },
+    {
+      "type": "text",
+      "id": "col_us",
+      "label": "Your column title",
+      "default": "Us"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_us",
+      "label": "Your logo"
+    },
+    {
+      "type": "text",
+      "id": "col_2",
+      "label": "Second column title",
+      "default": "Others"
+    },
+    {
+      "type": "text",
+      "id": "col_3",
+      "label": "Third column title",
+      "info": "Leave empty to show two columns."
+    },
+    {
+      "type": "color",
+      "id": "highlight",
+      "label": "Highlight color",
+      "default": "#111111"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top — mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom — mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_x",
+      "label": "Padding sides",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Margin top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Margin bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "Section width",
+      "default": "full",
+      "options": [
+        {
+          "value": "full",
+          "label": "Full width background"
+        },
+        {
+          "value": "boxed",
+          "label": "Boxed"
+        },
+        {
+          "value": "edge",
+          "label": "Edge to edge content"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Content max width",
+      "min": 600,
+      "max": 1800,
+      "step": 20,
+      "unit": "px",
+      "default": 880
+    },
+    {
+      "type": "select",
+      "id": "content_align",
+      "label": "Text alignment",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Colors",
+      "info": "Leave colors empty to use your theme colors."
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background"
+    },
+    {
+      "type": "color_background",
+      "id": "bg_gradient",
+      "label": "Background gradient",
+      "info": "Overrides the background color."
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "info": "Used for buttons, labels and highlights."
+    },
+    {
+      "type": "range",
+      "id": "radius",
+      "label": "Corner roundness",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "checkbox",
+      "id": "heading_font_custom",
+      "label": "Use a custom heading font",
+      "default": false
+    },
+    {
+      "type": "font_picker",
+      "id": "heading_font",
+      "label": "Heading font",
+      "default": "assistant_n7",
+      "visible_if": "{{ section.settings.heading_font_custom }}"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size",
+      "min": 16,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Heading size — mobile",
+      "min": 14,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 26
+    },
+    {
+      "type": "range",
+      "id": "body_size",
+      "label": "Text size",
+      "min": 12,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Buttons"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "Button style",
+      "default": "fill",
+      "options": [
+        {
+          "value": "fill",
+          "label": "Filled"
+        },
+        {
+          "value": "outline",
+          "label": "Outline"
+        },
+        {
+          "value": "link",
+          "label": "Text link"
+        }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "button_bg",
+      "label": "Button color",
+      "info": "Empty uses the accent color."
+    },
+    {
+      "type": "color",
+      "id": "button_text",
+      "label": "Button text color"
+    },
+    {
+      "type": "range",
+      "id": "button_radius",
+      "label": "Button roundness",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 6
+    },
+    {
+      "type": "header",
+      "content": "Animation & visibility"
+    },
+    {
+      "type": "select",
+      "id": "animation",
+      "label": "Entrance animation",
+      "default": "fade-up",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "fade-up",
+          "label": "Fade up"
+        },
+        {
+          "value": "fade",
+          "label": "Fade in"
+        },
+        {
+          "value": "zoom",
+          "label": "Zoom in"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_mobile",
+      "label": "Hide on mobile",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_desktop",
+      "label": "Hide on desktop",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "Anchor ID",
+      "info": "Link to this section with #your-id."
+    },
+    {
+      "type": "textarea",
+      "id": "custom_css",
+      "label": "Custom CSS",
+      "info": "Applies only to this section. Example: h2 { letter-spacing: 2px; }"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "feature",
+          "label": "Feature",
+          "default": "Feature"
+        },
+        {
+          "type": "select",
+          "id": "us",
+          "label": "You",
+          "default": "yes",
+          "options": [
+            {
+              "value": "yes",
+              "label": "Tick"
+            },
+            {
+              "value": "no",
+              "label": "Cross"
+            },
+            {
+              "value": "text",
+              "label": "Text"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "us_text",
+          "label": "Your text"
+        },
+        {
+          "type": "select",
+          "id": "c2",
+          "label": "Second column",
+          "default": "no",
+          "options": [
+            {
+              "value": "yes",
+              "label": "Tick"
+            },
+            {
+              "value": "no",
+              "label": "Cross"
+            },
+            {
+              "value": "text",
+              "label": "Text"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "c2_text",
+          "label": "Second column text"
+        },
+        {
+          "type": "select",
+          "id": "c3",
+          "label": "Third column",
+          "default": "no",
+          "options": [
+            {
+              "value": "yes",
+              "label": "Tick"
+            },
+            {
+              "value": "no",
+              "label": "Cross"
+            },
+            {
+              "value": "text",
+              "label": "Text"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "c3_text",
+          "label": "Third column text"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 20,
+  "presets": [
+    {
+      "name": "Comparison table",
+      "blocks": [
+        {
+          "type": "row",
+          "settings": {
+            "feature": "Natural, certified materials"
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "feature": "Free shipping and returns"
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "feature": "Lifetime repairs"
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "feature": "Price",
+            "us": "text",
+            "us_text": "$49",
+            "c2": "text",
+            "c2_text": "$79"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,15 @@
+{%- if s.heading != blank -%}<div class="wb-head"><h2 class="wb-heading wb-anim">{{ s.heading }}</h2></div>{%- endif -%}
+<div class="wb-bento" style="--row: {{ s.row_height }}px; --gap: {{ s.gap }}px">
+  {%- for block in section.blocks -%}
+    {%- assign b = block.settings -%}
+    {%- if b.link != blank -%}{%- assign el = 'a' -%}{%- else -%}{%- assign el = 'div' -%}{%- endif -%}
+    <{{ el }}{% if b.link != blank %} href="{{ b.link }}"{% endif %} class="wb-bento__tile wb-bento__tile--{{ b.size }} wb-bento__pos--{{ b.position }}{% if b.image != blank %} wb-bento__tile--img{% endif %} wb-anim" style="--i:{{ forloop.index0 | modulo: 6 }}; --tbg: {{ b.tile_color }}; --tfg: {% if b.image != blank %}#fff{% else %}{{ b.tile_text }}{% endif %}; --ov: {{ b.overlay | divided_by: 100.0 }}" {{ block.shopify_attributes }}>
+      {%- if b.image != blank -%}{{ b.image | image_url: width: 1600 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 50vw, 100vw', alt: '' }}{%- endif -%}
+      <span class="wb-bento__copy">
+        {%- if b.eyebrow != blank -%}<span class="wb-bento__eyebrow">{{ b.eyebrow }}</span>{%- endif -%}
+        <span class="wb-bento__title">{{ b.title }}</span>
+        {%- if b.button_label != blank -%}<span class="wb-bento__cta">{{ b.button_label }} &rarr;</span>{%- endif -%}
+      </span>
+    </{{ el }}>
+  {%- endfor -%}
+</div>

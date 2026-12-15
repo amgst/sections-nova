@@ -1,0 +1,273 @@
+{%- comment -%} Sections app · wb-rich-text-banner v1.0.0 (app block) · generated from sections/rich-text-banner/, edit the source and run npm run build {%- endcomment -%}
+{{ 'wb-base.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'wb-base.js' | asset_url }}" defer></script>
+{%- liquid
+  assign s = block.settings
+  assign uid = block.id
+-%}
+{% style %}
+  #wb-{{ uid }} { --wb-max: {{ s.max_width }}px; --wb-btn-radius: {{ s.button_radius }}px; {%- if s.bg_color != blank -%}--wb-bg: {{ s.bg_color }};{%- endif -%} {%- if s.text_color != blank -%}--wb-text: {{ s.text_color }};{%- endif -%} {%- if s.accent_color != blank -%}--wb-accent: {{ s.accent_color }};{%- endif -%} --wb-pt: {{ s.padding_top_mobile }}px; --wb-pb: {{ s.padding_bottom_mobile }}px; --wb-mt: {{ s.margin_top | times: 0.7 | round }}px; --wb-mb: {{ s.margin_bottom | times: 0.7 | round }}px; --wb-h: {{ s.heading_size_mobile }}px; }
+  @media screen and (min-width: 750px) { #wb-{{ uid }} { --wb-pt: {{ s.padding_top }}px; --wb-pb: {{ s.padding_bottom }}px; --wb-mt: {{ s.margin_top }}px; --wb-mb: {{ s.margin_bottom }}px; --wb-h: {{ s.heading_size }}px; } }
+{% endstyle %}
+<wb-section id="wb-{{ uid }}" class="wb-s wb-rich-text-banner wb-s--{{ s.section_width }} wb-btns--{{ s.button_style }}" data-anim="{{ s.animation }}" {{ block.shopify_attributes }}>
+<div class="wb-s__inner">
+<div class="wb-rtb">
+  {%- if s.show_divider -%}<span class="wb-rtb__line wb-anim" aria-hidden="true"></span>{%- endif -%}
+  {%- if s.eyebrow != blank -%}<p class="wb-eyebrow wb-anim">{{ s.eyebrow }}</p>{%- endif -%}
+  {%- if s.heading != blank -%}<h2 class="wb-heading wb-anim" style="--i:1">{{ s.heading }}</h2>{%- endif -%}
+  {%- if s.text != blank -%}<div class="wb-text wb-anim" style="--i:2">{{ s.text }}</div>{%- endif -%}
+  {%- if s.button_label != blank or s.button2_label != blank -%}
+    <div class="wb-actions wb-anim" style="--i:3">
+      {%- if s.button_label != blank -%}<a class="wb-btn" href="{{ s.button_link | default: '#' }}">{{ s.button_label }}</a>{%- endif -%}
+      {%- if s.button2_label != blank -%}<a class="wb-btn wb-btn--secondary" href="{{ s.button2_link | default: '#' }}">{{ s.button2_label }}</a>{%- endif -%}
+    </div>
+  {%- endif -%}
+</div>
+</div>
+</wb-section>
+{% schema %}
+{
+  "name": "Rich Text Banner",
+  "target": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small label",
+      "default": "Why us"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Quality you can feel, prices that make sense"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Use this section to share your promise, a seasonal message or a short announcement.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top — mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom — mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Margin top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Margin bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "Section width",
+      "default": "full",
+      "options": [
+        {
+          "value": "full",
+          "label": "Full width background"
+        },
+        {
+          "value": "boxed",
+          "label": "Boxed"
+        },
+        {
+          "value": "edge",
+          "label": "Edge to edge content"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Content max width",
+      "min": 600,
+      "max": 1800,
+      "step": 20,
+      "unit": "px",
+      "default": 900
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "info": "Used for buttons, labels and highlights."
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size",
+      "min": 16,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Heading size — mobile",
+      "min": 14,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "header",
+      "content": "Buttons"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "Button style",
+      "default": "fill",
+      "options": [
+        {
+          "value": "fill",
+          "label": "Filled"
+        },
+        {
+          "value": "outline",
+          "label": "Outline"
+        },
+        {
+          "value": "link",
+          "label": "Text link"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "button_radius",
+      "label": "Button roundness",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 6
+    },
+    {
+      "type": "header",
+      "content": "Animation & visibility"
+    },
+    {
+      "type": "select",
+      "id": "animation",
+      "label": "Entrance animation",
+      "default": "fade-up",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "fade-up",
+          "label": "Fade up"
+        },
+        {
+          "value": "fade",
+          "label": "Fade in"
+        },
+        {
+          "value": "zoom",
+          "label": "Zoom in"
+        }
+      ]
+    }
+  ],
+  "stylesheet": "wb-rich-text-banner.css"
+}
+{% endschema %}

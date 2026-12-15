@@ -1,0 +1,36 @@
+{
+  "name": "Testimonials — Card Grid",
+  "schemaName": "Testimonials grid",
+  "category": "Social proof",
+  "tier": "free",
+  "version": "1.0.0",
+  "description": "Customer quotes with star ratings, photos and names in a clean card grid.",
+  "tags": ["popular", "reviews", "testimonials", "social proof"],
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Reviews" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Loved by thousands" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "range", "id": "columns", "label": "Columns on desktop", "min": 1, "max": 4, "step": 1, "default": 3 },
+    { "type": "checkbox", "id": "show_quote_mark", "label": "Show quote mark", "default": true },
+    { "type": "color", "id": "card_color", "label": "Card background" }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial", "name": "Testimonial",
+      "settings": [
+        { "type": "range", "id": "rating", "label": "Stars", "min": 0, "max": 5, "step": 1, "default": 5 },
+        { "type": "richtext", "id": "quote", "label": "Quote", "default": "<p>Honestly the best purchase I've made this year. Great quality and super fast delivery.</p>" },
+        { "type": "image_picker", "id": "avatar", "label": "Photo" },
+        { "type": "text", "id": "author", "label": "Name", "default": "Customer name" },
+        { "type": "text", "id": "role", "label": "Detail", "default": "Verified buyer" }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presetBlocks": [
+    { "type": "testimonial", "settings": { "author": "Amira K.", "quote": "<p>The fabric is so soft and it washes beautifully. I've already ordered two more.</p>" } },
+    { "type": "testimonial", "settings": { "author": "James P.", "quote": "<p>Arrived in two days, packaged with care. You can tell they really care about details.</p>" } },
+    { "type": "testimonial", "settings": { "author": "Sofia R.", "quote": "<p>Great fit, great price and the support team answered within an hour. Five stars.</p>" } }
+  ],
+  "defaults": { "content_align": "center", "heading_size": 40, "heading_size_mobile": 28, "radius": 6, "accent_color": "#111111" }
+}

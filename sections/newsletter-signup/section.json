@@ -1,0 +1,23 @@
+{
+  "name": "Newsletter Signup",
+  "category": "Marketing",
+  "tier": "free",
+  "version": "1.0.0",
+  "description": "Grow your list with a clean email signup. Subscribers are added to your Shopify customers with marketing consent.",
+  "tags": ["popular", "email", "marketing"],
+  "appBlock": true,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Join the list" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Get 10% off your first order" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>New arrivals, early access and members-only offers. No spam.</p>" },
+    { "type": "text", "id": "placeholder", "label": "Email placeholder", "default": "Your email address" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Subscribe" },
+    { "type": "text", "id": "success_message", "label": "Success message", "default": "Thanks for subscribing! Check your inbox." },
+    { "type": "text", "id": "disclaimer", "label": "Small print", "default": "You can unsubscribe at any time." },
+    {
+      "type": "select", "id": "layout", "label": "Layout", "default": "center",
+      "options": [{ "value": "center", "label": "Centered" }, { "value": "split", "label": "Text left, form right" }]
+    }
+  ],
+  "defaults": { "content_align": "center", "max_width": 1100, "heading_size": 40, "heading_size_mobile": 28, "bg_color": "#f4f1ec", "accent_color": "#111111" }
+}

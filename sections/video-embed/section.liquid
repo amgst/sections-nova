@@ -1,0 +1,28 @@
+{%- if s.eyebrow != blank or s.heading != blank or s.text != blank -%}
+  <div class="wb-head">
+    {%- if s.eyebrow != blank -%}<p class="wb-eyebrow wb-anim">{{ s.eyebrow }}</p>{%- endif -%}
+    {%- if s.heading != blank -%}<h2 class="wb-heading wb-anim" style="--i:1">{{ s.heading }}</h2>{%- endif -%}
+    {%- if s.text != blank -%}<div class="wb-text wb-anim" style="--i:2">{{ s.text }}</div>{%- endif -%}
+  </div>
+{%- endif -%}
+{%- liquid
+  assign vtype = s.video_url.type
+  assign vid = s.video_url.id
+  if vtype == 'youtube'
+    assign embed = 'https://www.youtube-nocookie.com/embed/' | append: vid | append: '?autoplay=1&rel=0&playsinline=1'
+  elsif vtype == 'vimeo'
+    assign embed = 'https://player.vimeo.com/video/' | append: vid | append: '?autoplay=1'
+  endif
+-%}
+<wb-video class="wb-video wb-media wb-video--{{ s.ratio | default: '16-9' }} wb-anim" style="--i:3" data-src="{{ embed }}">
+  {%- if s.cover != blank -%}
+    {{ s.cover | image_url: width: 1600 | image_tag: loading: 'lazy', sizes: '100vw', widths: '600, 1000, 1600' }}
+  {%- elsif vtype == 'youtube' -%}
+    <img src="https://i.ytimg.com/vi/{{ vid }}/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720">
+  {%- else -%}
+    {{ 'lifestyle-1' | placeholder_svg_tag: 'wb-placeholder' }}
+  {%- endif -%}
+  <button type="button" class="wb-video__play" aria-label="Play video"{% if embed == blank %} disabled{% endif %}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+  </button>
+</wb-video>

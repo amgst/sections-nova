@@ -1,0 +1,42 @@
+{
+  "name": "Image Gallery — Lightbox",
+  "schemaName": "Image gallery",
+  "category": "Image",
+  "tier": "pro",
+  "price": 9,
+  "version": "1.0.0",
+  "description": "A masonry or even grid of photos that open full screen in a swipeable lightbox.",
+  "tags": ["gallery", "images", "lightbox", "lookbook", "premium"],
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "From our lookbook" },
+    {
+      "type": "select", "id": "layout", "label": "Layout", "default": "masonry",
+      "options": [{ "value": "masonry", "label": "Masonry" }, { "value": "grid", "label": "Even grid" }]
+    },
+    { "type": "range", "id": "columns", "label": "Columns on desktop", "min": 2, "max": 6, "step": 1, "default": 3 },
+    { "type": "range", "id": "columns_mobile", "label": "Columns on mobile", "min": 1, "max": 3, "step": 1, "default": 2 },
+    { "type": "range", "id": "gap", "label": "Gap", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 12 },
+    { "type": "checkbox", "id": "lightbox", "label": "Open images full screen", "default": true },
+    { "type": "checkbox", "id": "captions", "label": "Show captions", "default": false }
+  ],
+  "blocks": [
+    {
+      "type": "image", "name": "Image",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "caption", "label": "Caption" },
+        { "type": "url", "id": "link", "label": "Link", "info": "Used instead of the lightbox when set." }
+      ]
+    }
+  ],
+  "max_blocks": 30,
+  "presetBlocks": [
+    { "type": "image", "settings": { "caption": "Morning light" } },
+    { "type": "image", "settings": { "caption": "Linen in sage" } },
+    { "type": "image", "settings": { "caption": "Weekend layers" } },
+    { "type": "image", "settings": { "caption": "Studio detail" } },
+    { "type": "image", "settings": { "caption": "On location" } },
+    { "type": "image", "settings": { "caption": "Close up" } }
+  ],
+  "defaults": { "radius": 6, "heading_size": 36, "heading_size_mobile": 26, "content_align": "center" }
+}

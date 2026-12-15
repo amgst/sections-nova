@@ -1,0 +1,29 @@
+{
+  "name": "Hero — Video Background",
+  "schemaName": "Hero — Video",
+  "category": "Hero",
+  "tier": "pro",
+  "price": 9,
+  "version": "1.0.0",
+  "description": "A looping, muted background video with your message on top. Falls back to its cover image on slow connections.",
+  "tags": ["hero", "video", "premium"],
+  "settings": [
+    { "type": "video", "id": "video", "label": "Background video", "info": "Upload a short MP4 (under 20 MB looks best)." },
+    { "type": "image_picker", "id": "poster", "label": "Cover image", "info": "Shown while the video loads and when visitors prefer less motion." },
+    { "type": "range", "id": "overlay_opacity", "label": "Video overlay", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 40 },
+    {
+      "type": "select", "id": "min_height", "label": "Height", "default": "large",
+      "options": [{ "value": "medium", "label": "Medium" }, { "value": "large", "label": "Large" }, { "value": "screen", "label": "Full screen" }]
+    },
+    {
+      "type": "select", "id": "content_position", "label": "Content position", "default": "center",
+      "options": [{ "value": "center", "label": "Center" }, { "value": "bottom", "label": "Bottom" }, { "value": "top", "label": "Top" }]
+    },
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Watch the film" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Designed for motion" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Set the mood the moment visitors land.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Explore" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "defaults": { "padding_top": 96, "padding_bottom": 96, "content_align": "center", "heading_size": 72, "heading_size_mobile": 40, "body_size": 18, "bg_color": "#111111", "text_color": "#ffffff", "accent_color": "#ffffff", "button_text": "#111111", "button_radius": 999 }
+}

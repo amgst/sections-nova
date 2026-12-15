@@ -1,0 +1,40 @@
+{
+  "name": "FAQ Accordion",
+  "category": "Content",
+  "tier": "free",
+  "version": "1.0.0",
+  "description": "Answer common questions in a tidy accordion. Adds FAQ structured data so search engines can show your answers.",
+  "tags": ["popular", "faq", "accordion", "seo"],
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Help" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Frequently asked questions" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Can't find what you're looking for? Reach out to our team.</p>" },
+    {
+      "type": "select", "id": "layout", "label": "Layout", "default": "split",
+      "options": [{ "value": "stacked", "label": "Heading above questions" }, { "value": "split", "label": "Heading beside questions" }]
+    },
+    {
+      "type": "select", "id": "icon", "label": "Open/close icon", "default": "plus",
+      "options": [{ "value": "plus", "label": "Plus" }, { "value": "chevron", "label": "Arrow" }]
+    },
+    { "type": "checkbox", "id": "open_first", "label": "Open the first question", "default": true },
+    { "type": "checkbox", "id": "schema", "label": "Add FAQ structured data for search engines", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "question", "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "Your question here?" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Write a short, helpful answer.</p>" }
+      ]
+    }
+  ],
+  "max_blocks": 30,
+  "presetBlocks": [
+    { "type": "question", "settings": { "question": "How long does shipping take?", "answer": "<p>Most orders arrive within 2 to 5 business days. You'll get a tracking link as soon as your order ships.</p>" } },
+    { "type": "question", "settings": { "question": "What is your return policy?", "answer": "<p>You can return unused items within 30 days for a full refund.</p>" } },
+    { "type": "question", "settings": { "question": "Do you ship internationally?", "answer": "<p>Yes, we ship to over 40 countries. Duties are calculated at checkout.</p>" } },
+    { "type": "question", "settings": { "question": "How do I choose my size?", "answer": "<p>Every product page has a size guide. Still unsure? Message us and we'll help.</p>" } }
+  ],
+  "defaults": { "heading_size": 40, "heading_size_mobile": 28, "max_width": 1100 }
+}

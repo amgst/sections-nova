@@ -1,0 +1,23 @@
+{%- if s.eyebrow != blank or s.heading != blank or s.text != blank -%}
+  <div class="wb-head">
+    {%- if s.eyebrow != blank -%}<p class="wb-eyebrow wb-anim">{{ s.eyebrow }}</p>{%- endif -%}
+    {%- if s.heading != blank -%}<h2 class="wb-heading wb-anim" style="--i:1">{{ s.heading }}</h2>{%- endif -%}
+    {%- if s.text != blank -%}<div class="wb-text wb-anim" style="--i:2">{{ s.text }}</div>{%- endif -%}
+  </div>
+{%- endif -%}
+<div class="wb-grid wb-feat wb-feat--{{ s.tile_style }} wb-feat--{{ s.tile_align }}" style="--wb-cols: {{ s.columns }}; --wb-cols-m: {{ s.columns_mobile }}; --wb-icon: {{ s.icon_size }}px;">
+  {%- for block in section.blocks -%}
+    {%- assign b = block.settings -%}
+    <div class="wb-feat__item wb-anim" style="--i:{{ forloop.index0 | modulo: 6 }}" {{ block.shopify_attributes }}>
+      {%- if b.image != blank -%}
+        <div class="wb-feat__img">{{ b.image | image_url: width: 200 | image_tag: loading: 'lazy' }}</div>
+      {%- elsif b.icon != 'none' -%}
+        {%- assign icon_name = b.icon -%}
+        <div class="wb-feat__icon">@@ICON@@</div>
+      {%- endif -%}
+      {%- if b.title != blank -%}<h3 class="wb-heading wb-heading--sm">{{ b.title }}</h3>{%- endif -%}
+      {%- if b.text != blank -%}<div class="wb-text">{{ b.text }}</div>{%- endif -%}
+      {%- if b.link != blank -%}<a class="wb-feat__link" href="{{ b.link }}"><span class="wb-sr">{{ b.title }}</span></a>{%- endif -%}
+    </div>
+  {%- endfor -%}
+</div>

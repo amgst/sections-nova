@@ -1,0 +1,35 @@
+<wb-carousel class="wb-slideshow wb-slideshow--{{ s.slide_height }}" data-autoplay="{% if s.autoplay %}{{ s.speed }}{% else %}0{% endif %}" data-loop="true" style="--wb-slide:100%;--wb-slide-m:100%;--wb-gap:0px;--wb-overlay: {{ s.overlay_opacity | divided_by: 100.0 }}">
+  <div class="wb-carousel__track" aria-roledescription="carousel">
+    {%- for block in section.blocks -%}
+      {%- assign b = block.settings -%}
+      <div class="wb-carousel__slide wb-slide wb-slide--{{ b.position }}" {{ block.shopify_attributes }} aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ forloop.length }}">
+        <div class="wb-slide__media">
+          {%- if b.image != blank -%}
+            {%- if b.image_mobile != blank -%}
+              <picture>
+                <source media="(max-width: 749px)" srcset="{{ b.image_mobile | image_url: width: 900 }}">
+                {{ b.image | image_url: width: 2400 | image_tag: loading: 'lazy', sizes: '100vw', widths: '750, 1200, 1800, 2400' }}
+              </picture>
+            {%- else -%}
+              {{ b.image | image_url: width: 2400 | image_tag: loading: 'lazy', sizes: '100vw', widths: '750, 1200, 1800, 2400' }}
+            {%- endif -%}
+          {%- else -%}
+            {%- capture ph -%}hero-apparel-{{ forloop.index | modulo: 3 | plus: 1 }}{%- endcapture -%}
+            {{ ph | placeholder_svg_tag: 'wb-placeholder' }}
+          {%- endif -%}
+        </div>
+        <div class="wb-slide__content">
+          {%- if b.eyebrow != blank -%}<p class="wb-eyebrow">{{ b.eyebrow }}</p>{%- endif -%}
+          {%- if b.heading != blank -%}<h2 class="wb-heading">{{ b.heading }}</h2>{%- endif -%}
+          {%- if b.text != blank -%}<div class="wb-text">{{ b.text }}</div>{%- endif -%}
+          {%- if b.button_label != blank -%}<div class="wb-actions"><a class="wb-btn" href="{{ b.button_link | default: '#' }}">{{ b.button_label }}</a></div>{%- endif -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+  {%- if s.show_arrows and section.blocks.size > 1 -%}
+    <button type="button" class="wb-carousel__prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button type="button" class="wb-carousel__next" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
+  {%- endif -%}
+  {%- if s.show_dots -%}<div class="wb-carousel__dots wb-slideshow__dots"></div>{%- endif -%}
+</wb-carousel>

@@ -1,0 +1,10 @@
+{%- if s.heading != blank -%}<div class="wb-head"><h2 class="wb-heading wb-anim">{{ s.heading }}</h2></div>{%- endif -%}
+<div class="wb-stats{% if s.dividers %} wb-stats--div{% endif %}" style="--num: {{ s.number_size }}px; --n: {{ section.blocks.size }}">
+  {%- for block in section.blocks -%}
+    {%- assign b = block.settings -%}
+    <div class="wb-stats__item wb-anim" style="--i:{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+      <p class="wb-stats__num">{{ b.prefix }}<span{% if s.count_up %} data-wb-count="{{ b.value }}"{% endif %}>{{ b.value }}</span>{{ b.suffix }}</p>
+      <p class="wb-stats__label">{{ b.label }}</p>
+    </div>
+  {%- endfor -%}
+</div>

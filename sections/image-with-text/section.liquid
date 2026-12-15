@@ -1,0 +1,15 @@
+<div class="wb-iwt wb-iwt--img-{{ s.image_position | default: 'left' }}{% if s.overlap %} wb-iwt--overlap{% endif %}">
+  <div class="wb-iwt__media wb-media wb-anim">
+    {%- if s.image != blank -%}
+      {{ s.image | image_url: width: 1600 | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 60vw, 100vw', widths: '600, 900, 1200, 1600' }}
+    {%- else -%}
+      {{ 'lifestyle-2' | placeholder_svg_tag: 'wb-placeholder' }}
+    {%- endif -%}
+  </div>
+  <div class="wb-iwt__card wb-anim" style="--i:1;{% if s.card_color != blank %}--wb-card-bg: {{ s.card_color }};{% endif %}">
+    {%- if s.eyebrow != blank -%}<p class="wb-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+    {%- if s.heading != blank -%}<h2 class="wb-heading">{{ s.heading }}</h2>{%- endif -%}
+    {%- if s.text != blank -%}<div class="wb-text">{{ s.text }}</div>{%- endif -%}
+    {%- if s.button_label != blank -%}<div class="wb-actions"><a class="wb-btn" href="{{ s.button_link | default: '#' }}">{{ s.button_label }}</a></div>{%- endif -%}
+  </div>
+</div>

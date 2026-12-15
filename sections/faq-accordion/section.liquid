@@ -1,0 +1,30 @@
+<div class="wb-faq wb-faq--{{ s.layout }} wb-faq--{{ s.icon }}">
+  {%- if s.eyebrow != blank or s.heading != blank or s.text != blank -%}
+    <div class="wb-head wb-faq__head">
+      {%- if s.eyebrow != blank -%}<p class="wb-eyebrow wb-anim">{{ s.eyebrow }}</p>{%- endif -%}
+      {%- if s.heading != blank -%}<h2 class="wb-heading wb-anim" style="--i:1">{{ s.heading }}</h2>{%- endif -%}
+      {%- if s.text != blank -%}<div class="wb-text wb-anim" style="--i:2">{{ s.text }}</div>{%- endif -%}
+    </div>
+  {%- endif -%}
+  <div class="wb-faq__list">
+    {%- for block in section.blocks -%}
+      <details class="wb-faq__item wb-anim" style="--i:{{ forloop.index0 | modulo: 6 }}" {{ block.shopify_attributes }}{% if s.open_first and forloop.first %} open{% endif %}>
+        <summary class="wb-faq__q"><span>{{ block.settings.question }}</span><span class="wb-faq__icon" aria-hidden="true"></span></summary>
+        <div class="wb-faq__a wb-text">{{ block.settings.answer }}</div>
+      </details>
+    {%- endfor -%}
+  </div>
+</div>
+{%- if s.schema and section.blocks.size > 0 -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {%- for block in section.blocks -%}
+      {"@type": "Question", "name": {{ block.settings.question | strip_html | json }}, "acceptedAnswer": {"@type": "Answer", "text": {{ block.settings.answer | strip_html | json }}}}{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+}
+</script>
+{%- endif -%}

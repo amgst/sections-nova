@@ -4,210 +4,203 @@ const path = require('path');
 const fs = require('fs');
 const { getShopify } = require('./lib/shopify');
 const { requireShopifySession } = require('./lib/requireShopifySession');
-const { renderBlockPreview } = require('./lib/previewRenderer');
+const { renderSectionPreview } = require('./lib/previewRenderer');
+const { pageHtml } = require('./lib/previewPage');
+const { catalog, getItem, sectionSource, compareVersions } = require('./lib/catalog');
+const themes = require('./lib/themes');
+const billing = require('./lib/billing');
+const { webhookRouter } = require('./lib/webhooks');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const SHOP_DOMAIN_RE = /^[a-z0-9][a-z0-9-]*\.myshopify\.com$/i;
+
+// Webhooks need the raw body, so they mount before any JSON parsing.
+app.use('/webhooks', webhookRouter);
 
 app.use(express.static(path.join(__dirname, 'public')));
-app.use('/theme-assets', express.static(path.join(__dirname, 'extensions', 'section-blocks', 'assets')));
+app.use('/api', express.json({ limit: '100kb' }));
 
-app.get('/healthz', (_req, res) => {
-  res.json({ ok: true, service: 'shopify-section-app' });
-});
+const gql = (req) => new (getShopify().clients.Graphql)({ session: req.shopifySession });
 
-const SECTION_CATALOG = require('./data/section-catalog');
-
-// Block types actually shipped as .liquid files in extensions/section-blocks/blocks/
-// (capped at 30 total by Shopify's Theme App Extension limit — see data/section-catalog.js
-// for how many catalog "designs" a single handle can represent). Direct theme-file writes
-// are not a workaround: themeFilesUpsert needs write_themes plus a Shopify-granted exemption
-// regular apps don't have.
-const REGISTERED_BLOCK_HANDLES = new Set(['wb-hero-banner', 'wb-product-grid', 'wb-testimonials', 'wb-slider']);
-
-app.get('/api/sections', (_req, res) => {
-  res.json(
-    SECTION_CATALOG.map((section) => ({
-      ...section,
-      installable: Boolean(section.block && REGISTERED_BLOCK_HANDLES.has(section.block.handle))
-    }))
-  );
-});
-
-app.get('/api/themes', requireShopifySession, async (req, res) => {
+// Wraps async route handlers and turns thrown errors into JSON.
+const route = (fn) => async (req, res) => {
   try {
-    const shopify = getShopify();
-    const client = new shopify.clients.Graphql({ session: req.shopifySession });
-
-    const themeResult = await client.request(`
-      query {
-        themes(first: 20, roles: [MAIN, UNPUBLISHED]) {
-          nodes { id name role }
-        }
-      }
-    `);
-
-    const themes = themeResult.data.themes.nodes
-      .map((theme) => ({
-        id: theme.id.split('/').pop(),
-        name: theme.name,
-        role: theme.role
-      }))
-      .sort((a, b) => (a.role === 'MAIN' ? -1 : b.role === 'MAIN' ? 1 : 0));
-
-    res.json({ themes });
+    await fn(req, res);
   } catch (err) {
-    console.error('Themes list error:', err.message);
-    res.status(502).json({ error: 'Failed to reach Shopify Admin API' });
+    const status = err.status || 502;
+    console.error(`${req.method} ${req.path} failed:`, err.message);
+    res.status(status).json({ error: status === 502 ? 'Could not reach Shopify. Please try again.' : err.message });
   }
+};
+
+function findItem(req, res) {
+  const item = getItem(req.params.id);
+  if (!item) res.status(404).json({ error: 'Section not found' });
+  return item;
+}
+
+function themeIdFrom(value, res) {
+  const id = String(value || '');
+  if (!themes.THEME_ID_RE.test(id)) {
+    res.status(400).json({ error: 'Choose a theme first' });
+    return null;
+  }
+  return id;
+}
+
+app.get('/healthz', (_req, res) => res.json({ ok: true, sections: catalog().length }));
+
+// ---- Public: catalog and previews ----------------------------------------
+
+app.get('/api/catalog', (_req, res) => {
+  res.json({
+    sections: catalog(),
+    plan: { name: billing.PLAN.name, amount: billing.PLAN.amount, currencyCode: billing.PLAN.currencyCode, trialDays: billing.PLAN.trialDays },
+  });
 });
 
-app.get('/api/sections/:id/install-link', requireShopifySession, async (req, res) => {
-  const section = SECTION_CATALOG.find((s) => s.id === req.params.id);
-  if (!section || !section.block || !REGISTERED_BLOCK_HANDLES.has(section.block.handle)) {
-    return res.status(404).json({ error: 'This section is not available to install yet' });
-  }
-  const handle = section.block.handle;
-
-  const requestedThemeId = typeof req.query.themeId === 'string' ? req.query.themeId : '';
-  if (requestedThemeId && !/^\d+$/.test(requestedThemeId)) {
-    return res.status(400).json({ error: 'Invalid theme id' });
-  }
-
-  try {
-    const shopify = getShopify();
-    const client = new shopify.clients.Graphql({ session: req.shopifySession });
-
-    let themeIdNumeric = requestedThemeId;
-    let themeName;
-
-    if (themeIdNumeric) {
-      const themeResult = await client.request(
-        `
-          query GetTheme($id: ID!) {
-            theme(id: $id) { id name }
-          }
-        `,
-        { variables: { id: `gid://shopify/OnlineStoreTheme/${themeIdNumeric}` } }
-      );
-      if (!themeResult.data.theme) {
-        return res.status(404).json({ error: 'Theme not found' });
-      }
-      themeName = themeResult.data.theme.name;
-    } else {
-      const themeResult = await client.request(`
-        query {
-          themes(first: 1, roles: [MAIN]) {
-            nodes { id name }
-          }
-        }
-      `);
-      const theme = themeResult.data.themes.nodes[0];
-      if (!theme) {
-        return res.status(404).json({ error: 'No published theme found on this store' });
-      }
-      themeIdNumeric = theme.id.split('/').pop();
-      themeName = theme.name;
-    }
-
-    const editorUrl =
-      `https://${req.shopifySession.shop}/admin/themes/${themeIdNumeric}/editor` +
-      `?template=index&addAppBlockId=${process.env.SHOPIFY_API_KEY}/${handle}&target=newAppsSection`;
-
-    res.json({
-      ok: true,
-      theme: themeName,
-      editorUrl,
-      design: section.block.design,
-      designLabel: section.block.designLabel
-    });
-  } catch (err) {
-    console.error('Section install-link error:', err.message);
-    res.status(502).json({ error: 'Failed to reach Shopify Admin API' });
-  }
-});
-
+const previewCache = new Map();
 app.get('/preview/:id', async (req, res) => {
-  const section = SECTION_CATALOG.find((s) => s.id === req.params.id);
-  if (!section || !section.block || !REGISTERED_BLOCK_HANDLES.has(section.block.handle)) {
-    return res.status(404).send('Preview not available for this section yet.');
-  }
-
+  const item = getItem(req.params.id);
+  if (!item) return res.status(404).send('Section not found');
   try {
-    const overrides = section.block.design ? { design: section.block.design } : {};
-    const { bodyHtml, extraStylesheet, extraScript } = await renderBlockPreview(section.block.handle, overrides);
-
-    res.set('Content-Type', 'text/html').send(`<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${section.name} preview</title>
-  ${extraStylesheet}
-  ${extraScript}
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; background: #ffffff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    .wb-btn { text-decoration: none; display: inline-block; }
-  </style>
-</head>
-<body>
-  ${bodyHtml}
-</body>
-</html>`);
+    if (!previewCache.has(item.id)) {
+      const rendered = await renderSectionPreview(item.handle);
+      previewCache.set(item.id, pageHtml(item, rendered));
+    }
+    res
+      .set('Content-Type', 'text/html; charset=utf-8')
+      .set('Cache-Control', 'public, max-age=300')
+      .set('Content-Security-Policy', "frame-ancestors 'self' https://admin.shopify.com https://*.myshopify.com")
+      .send(previewCache.get(item.id));
   } catch (err) {
     console.error('Preview render error:', err);
-    res.status(500).send('Could not render preview.');
+    res.status(500).send('Could not render this preview.');
   }
 });
 
-app.get('/api/shop', requireShopifySession, async (req, res) => {
-  try {
-    const shopify = getShopify();
-    const client = new shopify.clients.Graphql({ session: req.shopifySession });
-    const { data } = await client.request(`
-      query {
-        shop {
-          name
-          email
-          myshopifyDomain
-          plan { displayName }
-        }
-      }
-    `);
-    res.json(data.shop);
-  } catch (err) {
-    console.error('Admin API error:', err.message);
-    res.status(502).json({ error: 'Failed to reach Shopify Admin API' });
-  }
-});
+// ---- Embedded admin API (session token required) --------------------------
 
-const SHOP_DOMAIN_RE = /^[a-z0-9][a-z0-9-]*\.myshopify\.com$/i;
+app.get('/api/state', requireShopifySession, route(async (req, res) => {
+  const client = gql(req);
+  const [themeList, ent] = await Promise.all([themes.listThemes(client), billing.entitlements(client)]);
+  res.json({
+    shop: req.shopifySession.shop,
+    themes: themeList,
+    entitlements: ent,
+    themeWrites: themes.themeWritesEnabled(),
+    billingTest: billing.isTest(),
+  });
+}));
+
+app.get('/api/themes/:themeId/installed', requireShopifySession, route(async (req, res) => {
+  const themeId = themeIdFrom(req.params.themeId, res);
+  if (!themeId) return;
+  const found = await themes.installedSections(gql(req), themeId);
+  res.json({
+    installed: found.map((f) => {
+      const item = getItem(f.id);
+      return { ...f, latestVersion: item.version, updateAvailable: compareVersions(item.version, f.version) > 0 };
+    }),
+  });
+}));
+
+app.post('/api/sections/:id/install', requireShopifySession, route(async (req, res) => {
+  const item = findItem(req, res);
+  if (!item) return;
+  const themeId = themeIdFrom(req.body && req.body.themeId, res);
+  if (!themeId) return;
+  const client = gql(req);
+  const ent = await billing.entitlements(client);
+  if (!billing.canUse(item, ent)) return res.status(402).json({ error: 'Unlock this section first', code: 'needs_purchase' });
+
+  const shop = req.shopifySession.shop;
+  const fallback = {
+    appBlockUrl: item.appBlock ? themes.editorUrl(shop, themeId, { appBlockHandle: item.handle }) : null,
+    downloadable: true,
+  };
+  if (!themes.themeWritesEnabled()) {
+    return res.status(409).json({ error: 'Direct theme install is not switched on yet', code: 'theme_writes_unavailable', ...fallback });
+  }
+  await themes.writeSection(client, themeId, item, sectionSource(item));
+  res.json({ ok: true, version: item.version, editorUrl: themes.editorUrl(shop, themeId) });
+}));
+
+app.delete('/api/sections/:id', requireShopifySession, route(async (req, res) => {
+  const item = findItem(req, res);
+  if (!item) return;
+  const themeId = themeIdFrom(req.query.themeId, res);
+  if (!themeId) return;
+  if (!themes.themeWritesEnabled()) {
+    return res.status(409).json({ error: 'Remove it from Online Store, Themes, Edit code', code: 'theme_writes_unavailable' });
+  }
+  await themes.removeSection(gql(req), themeId, item);
+  res.json({ ok: true });
+}));
+
+app.get('/api/sections/:id/code', requireShopifySession, route(async (req, res) => {
+  const item = findItem(req, res);
+  if (!item) return;
+  const ent = await billing.entitlements(gql(req));
+  if (!billing.canUse(item, ent)) return res.status(402).json({ error: 'Unlock this section first', code: 'needs_purchase' });
+  res
+    .set('Content-Type', 'text/plain; charset=utf-8')
+    .set('Content-Disposition', `attachment; filename="${item.handle}.liquid"`)
+    .send(sectionSource(item));
+}));
+
+app.get('/api/sections/:id/app-block-link', requireShopifySession, route(async (req, res) => {
+  const item = findItem(req, res);
+  if (!item) return;
+  if (!item.appBlock) return res.status(400).json({ error: 'This section is not available as an app block' });
+  const client = gql(req);
+  const themeId = req.query.themeId ? themeIdFrom(req.query.themeId, res) : await themes.mainThemeId(client);
+  if (!themeId) return res.headersSent ? undefined : res.status(404).json({ error: 'No published theme found' });
+  res.json({ editorUrl: themes.editorUrl(req.shopifySession.shop, themeId, { appBlockHandle: item.handle }) });
+}));
+
+// ---- Billing --------------------------------------------------------------
+
+app.post('/api/billing/subscribe', requireShopifySession, route(async (req, res) => {
+  const confirmationUrl = await billing.startSubscription(gql(req), req.shopifySession.shop);
+  res.json({ confirmationUrl });
+}));
+
+app.post('/api/billing/cancel', requireShopifySession, route(async (req, res) => {
+  const client = gql(req);
+  const ent = await billing.entitlements(client);
+  if (!ent.subscriptionId) return res.status(400).json({ error: 'There is no active plan to cancel' });
+  res.json({ status: await billing.cancelSubscription(client, ent.subscriptionId) });
+}));
+
+app.post('/api/billing/buy/:id', requireShopifySession, route(async (req, res) => {
+  const item = findItem(req, res);
+  if (!item) return;
+  if (item.tier === 'free') return res.status(400).json({ error: 'This section is free' });
+  const ent = await billing.entitlements(gql(req));
+  if (billing.canUse(item, ent)) return res.status(409).json({ error: 'You already have this section' });
+  res.json({ confirmationUrl: await billing.buySection(gql(req), req.shopifySession.shop, item) });
+}));
+
+// ---- Pages ----------------------------------------------------------------
+
+const adminTemplate = () => fs.readFileSync(path.join(__dirname, 'views', 'admin.html'), 'utf8');
 
 app.get('/admin', (req, res) => {
   const shopParam = typeof req.query.shop === 'string' ? req.query.shop : '';
   const shop = SHOP_DOMAIN_RE.test(shopParam) ? shopParam : '';
-  const frameAncestors = shop
-    ? `https://${shop} https://admin.shopify.com`
-    : 'https://admin.shopify.com';
-
-  const template = fs.readFileSync(path.join(__dirname, 'views', 'admin.html'), 'utf8');
-  const html = template.replace('%%SHOPIFY_API_KEY%%', process.env.SHOPIFY_API_KEY || '');
-
+  const frameAncestors = shop ? `https://${shop} https://admin.shopify.com` : 'https://admin.shopify.com';
   res
-    .set('Content-Type', 'text/html')
+    .set('Content-Type', 'text/html; charset=utf-8')
     .set('Content-Security-Policy', `frame-ancestors ${frameAncestors};`)
-    .send(html);
+    .send(adminTemplate().replace('%%SHOPIFY_API_KEY%%', process.env.SHOPIFY_API_KEY || ''));
 });
 
-app.get('/', (_req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'index.html'));
-});
+app.get('/', (_req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
 
 if (require.main === module) {
-  app.listen(PORT, () => {
-    console.log(`Shopify Section App running at http://localhost:${PORT}`);
-  });
+  app.listen(PORT, () => console.log(`Sections app running at http://localhost:${PORT}`));
 }
 
 module.exports = app;

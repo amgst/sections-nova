@@ -1,0 +1,23 @@
+{
+  "name": "Featured Product — Buy Box",
+  "schemaName": "Featured product",
+  "category": "Product",
+  "tier": "free",
+  "version": "1.0.0",
+  "description": "Spotlight one product anywhere with its image, price, variant picker and add to cart button.",
+  "tags": ["popular", "product", "add to cart", "conversion"],
+  "appBlock": true,
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product" },
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Best seller" },
+    {
+      "type": "select", "id": "image_position", "label": "Image position", "default": "left",
+      "options": [{ "value": "left", "label": "Left" }, { "value": "right", "label": "Right" }]
+    },
+    { "type": "checkbox", "id": "show_description", "label": "Show description", "default": true },
+    { "type": "checkbox", "id": "show_quantity", "label": "Show quantity selector", "default": true },
+    { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show Buy it now button", "default": true },
+    { "type": "text", "id": "button_label", "label": "Add to cart label", "default": "Add to cart" }
+  ],
+  "defaults": { "padding_top": 72, "padding_bottom": 72, "heading_size": 36, "heading_size_mobile": 28, "accent_color": "#111111", "radius": 8 }
+}

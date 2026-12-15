@@ -1,0 +1,19 @@
+<div class="wb-split wb-split--img-{{ s.image_position | default: 'right' }}">
+  <div class="wb-split__media wb-anim">
+    <div class="wb-media wb-ratio--{{ s.image_ratio | default: 'portrait' }}">
+      {%- if s.image != blank -%}
+        {{ s.image | image_url: width: 1600 | image_tag: loading: 'eager', sizes: '(min-width: 750px) 50vw, 100vw', widths: '600, 900, 1200, 1600' }}
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'wb-placeholder' }}
+      {%- endif -%}
+    </div>
+  </div>
+  <div class="wb-split__content">
+    {%- if s.eyebrow != blank -%}<p class="wb-eyebrow wb-anim">{{ s.eyebrow }}</p>{%- endif -%}
+    {%- if s.heading != blank -%}<h2 class="wb-heading wb-anim" style="--i:1">{{ s.heading }}</h2>{%- endif -%}
+    {%- if s.text != blank -%}<div class="wb-text wb-anim" style="--i:2">{{ s.text }}</div>{%- endif -%}
+    {%- if s.button_label != blank -%}
+      <div class="wb-actions wb-anim" style="--i:3"><a class="wb-btn" href="{{ s.button_link | default: '#' }}">{{ s.button_label }}</a></div>
+    {%- endif -%}
+  </div>
+</div>

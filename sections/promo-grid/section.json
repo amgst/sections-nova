@@ -1,0 +1,46 @@
+{
+  "name": "Promo Bento Grid",
+  "schemaName": "Promo grid",
+  "category": "Promotion",
+  "tier": "pro",
+  "price": 12,
+  "version": "1.0.0",
+  "description": "A magazine-style mosaic of image and color tiles in different sizes, each with its own text and link.",
+  "tags": ["bento", "mosaic", "promo", "collections", "premium"],
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "range", "id": "row_height", "label": "Row height", "min": 140, "max": 400, "step": 10, "unit": "px", "default": 240 },
+    { "type": "range", "id": "gap", "label": "Gap", "min": 0, "max": 32, "step": 2, "unit": "px", "default": 14 }
+  ],
+  "blocks": [
+    {
+      "type": "tile", "name": "Tile",
+      "settings": [
+        {
+          "type": "select", "id": "size", "label": "Size", "default": "small",
+          "options": [{ "value": "small", "label": "Small" }, { "value": "wide", "label": "Wide" }, { "value": "tall", "label": "Tall" }, { "value": "large", "label": "Large" }]
+        },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "color", "id": "tile_color", "label": "Tile color", "default": "#efe9e1" },
+        { "type": "color", "id": "tile_text", "label": "Text color", "default": "#111111" },
+        { "type": "range", "id": "overlay", "label": "Image darkening", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 25 },
+        { "type": "text", "id": "eyebrow", "label": "Small label" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Tile title" },
+        { "type": "text", "id": "button_label", "label": "Link label", "default": "Shop now" },
+        { "type": "url", "id": "link", "label": "Link" },
+        {
+          "type": "select", "id": "position", "label": "Text position", "default": "bottom-left",
+          "options": [{ "value": "top-left", "label": "Top left" }, { "value": "center", "label": "Center" }, { "value": "bottom-left", "label": "Bottom left" }]
+        }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presetBlocks": [
+    { "type": "tile", "settings": { "size": "large", "eyebrow": "New season", "title": "The linen edit", "tile_color": "#d9cbb8" } },
+    { "type": "tile", "settings": { "size": "wide", "title": "Up to 40% off", "eyebrow": "Sale", "tile_color": "#1f2a24", "tile_text": "#ffffff", "position": "center" } },
+    { "type": "tile", "settings": { "size": "small", "title": "Bedding", "tile_color": "#e8e2d8" } },
+    { "type": "tile", "settings": { "size": "small", "title": "Bath", "tile_color": "#cfd8d2" } }
+  ],
+  "defaults": { "radius": 12, "heading_size": 36, "heading_size_mobile": 26 }
+}

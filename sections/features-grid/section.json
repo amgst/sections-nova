@@ -1,0 +1,44 @@
+{
+  "name": "Features — Icon Grid",
+  "schemaName": "Features grid",
+  "category": "Content",
+  "tier": "free",
+  "version": "1.0.0",
+  "description": "Show your benefits with icons or images in a responsive grid of plain, card or outlined tiles.",
+  "tags": ["popular", "features", "icons", "benefits"],
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Why customers love us" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Everything you need, nothing you don't" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "range", "id": "columns", "label": "Columns on desktop", "min": 2, "max": 6, "step": 1, "default": 3 },
+    { "type": "range", "id": "columns_mobile", "label": "Columns on mobile", "min": 1, "max": 2, "step": 1, "default": 1 },
+    {
+      "type": "select", "id": "tile_style", "label": "Tile style", "default": "card",
+      "options": [{ "value": "plain", "label": "Plain" }, { "value": "card", "label": "Card" }, { "value": "outline", "label": "Outline" }]
+    },
+    { "type": "range", "id": "icon_size", "label": "Icon size", "min": 20, "max": 64, "step": 2, "unit": "px", "default": 36 },
+    {
+      "type": "select", "id": "tile_align", "label": "Tile alignment", "default": "left",
+      "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature", "name": "Feature",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "check", "options": "icons" },
+        { "type": "image_picker", "id": "image", "label": "Image instead of icon" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Feature title" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Describe the benefit in a sentence.</p>" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presetBlocks": [
+    { "type": "feature", "settings": { "icon": "truck", "title": "Free shipping", "text": "<p>On every order over $50, delivered in 2 to 4 days.</p>" } },
+    { "type": "feature", "settings": { "icon": "return", "title": "30-day returns", "text": "<p>Changed your mind? Send it back, no questions asked.</p>" } },
+    { "type": "feature", "settings": { "icon": "leaf", "title": "Responsibly made", "text": "<p>Natural materials and fair, transparent production.</p>" } }
+  ],
+  "defaults": { "content_align": "center", "heading_size": 40, "heading_size_mobile": 28, "radius": 4 }
+}

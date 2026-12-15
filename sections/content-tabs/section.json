@@ -1,0 +1,41 @@
+{
+  "name": "Content Tabs",
+  "schemaName": "Content tabs",
+  "category": "Content",
+  "tier": "pro",
+  "price": 7,
+  "version": "1.0.0",
+  "description": "Organise details, care guides or specs into tabs with an optional image for each one.",
+  "tags": ["tabs", "content", "details", "premium"],
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Made with care" },
+    {
+      "type": "select", "id": "tab_style", "label": "Tab style", "default": "pills",
+      "options": [{ "value": "pills", "label": "Pills" }, { "value": "underline", "label": "Underline" }]
+    },
+    {
+      "type": "select", "id": "image_position", "label": "Image position", "default": "right",
+      "options": [{ "value": "left", "label": "Left" }, { "value": "right", "label": "Right" }]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tab", "name": "Tab",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Tab title", "default": "Tab" },
+        { "type": "text", "id": "heading", "label": "Heading" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Add the details for this tab.</p>" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "button_label", "label": "Button label" },
+        { "type": "url", "id": "button_link", "label": "Button link" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presetBlocks": [
+    { "type": "tab", "settings": { "title": "Materials", "heading": "Pure, natural fibres", "text": "<p>Woven from long-staple cotton and linen for a soft hand that gets better with every wash.</p>" } },
+    { "type": "tab", "settings": { "title": "Care", "heading": "Easy to look after", "text": "<p>Machine wash cold, tumble dry low. No ironing needed if you hang it straight away.</p>" } },
+    { "type": "tab", "settings": { "title": "Shipping", "heading": "Fast and free", "text": "<p>Free delivery over $50, dispatched within one business day.</p>" } }
+  ],
+  "defaults": { "heading_size": 36, "heading_size_mobile": 26, "radius": 10, "accent_color": "#111111" }
+}

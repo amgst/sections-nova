@@ -2,10 +2,13 @@
   "version": 2,
   "functions": {
     "api/index.js": {
-      "includeFiles": "{public,views}/**"
+      "includeFiles": "{public,views,build}/**"
     }
   },
   "rewrites": [
-    { "source": "/(.*)", "destination": "/api/index" }
+    {
+      "source": "/(.*)",
+      "destination": "/api/index"
+    }
   ]
 }

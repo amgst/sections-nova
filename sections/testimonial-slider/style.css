@@ -1,0 +1,7 @@
+.wb-testimonial-slider{--wb-align:center;--wb-justify:center;--wb-m-l:auto;--wb-m-r:auto}
+.wb-qs__slide{margin:0;padding:0 clamp(8px,6vw,72px);display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
+.wb-qs__quote{margin:0;font-family:var(--wb-h-font,inherit);font-size:clamp(20px,3.4vw,var(--qs,30px));line-height:1.35;font-weight:500;letter-spacing:-.01em;text-wrap:balance}
+.wb-qs__who{display:flex;align-items:center;gap:12px;font-size:.95em;opacity:.85}
+.wb-qs__who img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+.wb-qs .wb-carousel__prev{left:-8px}.wb-qs .wb-carousel__next{right:-8px}
+@media screen and (max-width:749px){.wb-qs .wb-carousel__prev,.wb-qs .wb-carousel__next{display:none}}

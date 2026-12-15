@@ -7,12 +7,20 @@ embedded = true
 
 [access_scopes]
 # Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
-scopes = "write_products,read_products,write_themes,read_themes"
+scopes = "read_themes,write_themes"
 optional_scopes = [ ]
 use_legacy_install_flow = false
 
 [webhooks]
 api_version = "2025-01"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/uninstalled" ]
+  uri = "https://sections-two-pi.vercel.app/webhooks"
+
+  [[webhooks.subscriptions]]
+  compliance_topics = [ "customers/data_request", "customers/redact", "shop/redact" ]
+  uri = "https://sections-two-pi.vercel.app/webhooks"
 
 [auth]
 redirect_urls = [

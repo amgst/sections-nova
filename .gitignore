@@ -14,3 +14,6 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Generated preview pages (npm run previews)
+build/previews/

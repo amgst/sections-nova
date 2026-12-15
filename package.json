@@ -1,11 +1,15 @@
 {
-  "name": "shopify-section-app",
+  "name": "sections-app",
   "version": "1.0.0",
-  "description": "Public Shopify app starter inspired by a section factory-style app.",
+  "description": "Shopify app: a library of customizable theme sections that work on any theme.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "node server.js"
+    "dev": "node server.js",
+    "build": "node scripts/build.js",
+    "check": "node scripts/build.js --check && node scripts/render-all.js",
+    "previews": "node scripts/render-all.js --write",
+    "vercel-build": "node scripts/build.js"
   },
   "keywords": [
     "shopify",
@@ -19,5 +23,8 @@
     "express": "^4.21.2",
     "liquidjs": "^10.28.0",
     "pg": "^8.22.0"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }

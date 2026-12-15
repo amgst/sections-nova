@@ -1,0 +1,25 @@
+{%- if s.eyebrow != blank or s.heading != blank or s.text != blank -%}
+  <div class="wb-head">
+    {%- if s.eyebrow != blank -%}<p class="wb-eyebrow wb-anim">{{ s.eyebrow }}</p>{%- endif -%}
+    {%- if s.heading != blank -%}<h2 class="wb-heading wb-anim" style="--i:1">{{ s.heading }}</h2>{%- endif -%}
+    {%- if s.text != blank -%}<div class="wb-text wb-anim" style="--i:2">{{ s.text }}</div>{%- endif -%}
+  </div>
+{%- endif -%}
+<div class="wb-grid wb-tgrid" style="--wb-cols: {{ s.columns }};{% if s.card_color != blank %} --wb-card: {{ s.card_color }};{% endif %}">
+  {%- for block in section.blocks -%}
+    {%- assign b = block.settings -%}
+    <figure class="wb-card wb-tcard wb-anim" style="--i:{{ forloop.index0 | modulo: 6 }}" {{ block.shopify_attributes }}>
+      {%- if s.show_quote_mark -%}<svg class="wb-tcard__mark" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M13 8C7 10 4 14 4 20v4h9v-9H8c0-3 2-5 6-6zm15 0c-6 2-9 6-9 12v4h9v-9h-5c0-3 2-5 6-6z"/></svg>{%- endif -%}
+      {%- if b.rating > 0 -%}
+        <div class="wb-stars" role="img" aria-label="{{ b.rating }} out of 5 stars">
+          {%- for i in (1..b.rating) -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2.5 2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>{%- endfor -%}
+        </div>
+      {%- endif -%}
+      <blockquote class="wb-tcard__quote">{{ b.quote }}</blockquote>
+      <figcaption class="wb-tcard__who">
+        {%- if b.avatar != blank -%}{{ b.avatar | image_url: width: 120, height: 120, crop: 'center' | image_tag: loading: 'lazy', class: 'wb-tcard__avatar' }}{%- else -%}<span class="wb-tcard__avatar wb-tcard__initial">{{ b.author | slice: 0 }}</span>{%- endif -%}
+        <span><strong>{{ b.author }}</strong>{%- if b.role != blank -%}<small>{{ b.role }}</small>{%- endif -%}</span>
+      </figcaption>
+    </figure>
+  {%- endfor -%}
+</div>

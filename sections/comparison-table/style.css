@@ -1,0 +1,13 @@
+.wb-cmp{overflow-x:auto}
+.wb-cmp table{width:100%;border-collapse:separate;border-spacing:0;font-size:1em;min-width:420px}
+.wb-cmp th,.wb-cmp td{padding:16px 14px;text-align:center;border-bottom:1px solid rgba(127,127,127,.2)}
+.wb-cmp tbody th{text-align:left;font-weight:500}
+.wb-cmp thead th{font-weight:700;font-size:1.05em;padding-top:22px}
+.wb-cmp thead th img{height:28px;width:auto;margin:0 auto;display:block}
+.wb-cmp .wb-cmp__us{background:color-mix(in srgb,var(--hl,#111) 8%,transparent);color:inherit}
+.wb-cmp thead .wb-cmp__us{border-radius:var(--wb-radius,12px) var(--wb-radius,12px) 0 0;box-shadow:inset 0 3px 0 var(--hl,#111)}
+.wb-cmp tbody tr:last-child .wb-cmp__us{border-radius:0 0 var(--wb-radius,12px) var(--wb-radius,12px)}
+.wb-cmp tbody tr:last-child th,.wb-cmp tbody tr:last-child td{border-bottom:0}
+.wb-cmp__ic{width:24px;height:24px;vertical-align:middle}
+.wb-cmp__ic--yes{color:var(--hl,#111)}
+.wb-cmp__ic--no{color:rgba(127,127,127,.45)}

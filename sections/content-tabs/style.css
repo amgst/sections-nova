@@ -1,0 +1,15 @@
+.wb-tabs__list{display:flex;flex-wrap:wrap;gap:8px;justify-content:var(--wb-justify,flex-start);margin-bottom:28px;overflow-x:auto}
+.wb-tabs__list button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:10px 18px;white-space:nowrap;font-weight:600;opacity:.65;transition:all .2s ease}
+.wb-tabs__list button:hover{opacity:1}
+.wb-tabs--pills .wb-tabs__list button{border-radius:999px;border:1px solid rgba(127,127,127,.35)}
+.wb-tabs--pills .wb-tabs__list button[aria-selected=true]{background:var(--wb-accent,#111);border-color:var(--wb-accent,#111);color:#fff;opacity:1}
+.wb-tabs--underline .wb-tabs__list{gap:0;border-bottom:1px solid rgba(127,127,127,.25)}
+.wb-tabs--underline .wb-tabs__list button{border-bottom:2px solid transparent;margin-bottom:-1px;border-radius:0}
+.wb-tabs--underline .wb-tabs__list button[aria-selected=true]{border-color:var(--wb-accent,currentColor);opacity:1}
+.wb-tabs__panel{animation:wb-tab-in .35s ease}
+.wb-tabs__panel[hidden]{display:none}
+.wb-tabs__panel--img{display:grid;gap:clamp(20px,4vw,56px);align-items:center}
+@media screen and (min-width:750px){.wb-tabs__panel--img{grid-template-columns:1fr 1fr}.wb-tabs--img-left .wb-tabs__img{order:-1}}
+.wb-tabs__img{border-radius:var(--wb-radius,0);overflow:hidden}.wb-tabs__img img{width:100%;height:auto;display:block}
+.wb-tabs .wb-heading--sm{font-size:clamp(20px,2.2vw,28px);margin-bottom:.4em}
+@keyframes wb-tab-in{from{opacity:0;transform:translateY(6px)}}

@@ -1,0 +1,20 @@
+.wb-pg__head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:clamp(20px,3vw,36px)}
+.wb-pg__head .wb-head{margin:0;text-align:left;--wb-m-l:0}
+.wb-pg__all{white-space:nowrap;font-weight:600;text-decoration:none;color:inherit;border-bottom:1px solid currentColor}
+.wb-pg__card{display:flex;flex-direction:column;gap:6px;text-align:left}
+.wb-pg__media{position:relative;display:block;overflow:hidden;border-radius:var(--wb-radius,0);background:rgba(127,127,127,.08);aspect-ratio:3/4;margin-bottom:8px}
+.wb-pg__media--square{aspect-ratio:1}.wb-pg__media--landscape{aspect-ratio:4/3}
+.wb-pg__media img,.wb-pg__media svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease,opacity .4s ease}
+.wb-pg__alt{opacity:0}
+.wb-pg__card:hover .wb-pg__alt{opacity:1}
+.wb-pg__card:hover .wb-pg__media img{transform:scale(1.04)}
+.wb-pg__badge{position:absolute;top:10px;left:10px;z-index:1;background:var(--wb-accent,#c0392b);color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px}
+.wb-pg__badge--out{background:#333;left:auto;right:10px}
+.wb-pg__vendor{margin:0;font-size:.8em;opacity:.6;text-transform:uppercase;letter-spacing:.08em}
+.wb-pg__title{color:inherit;text-decoration:none;font-weight:500}
+.wb-pg__title:hover{text-decoration:underline}
+.wb-pg .wb-price{margin:0}
+.wb-pg .wb-price s{opacity:.5;margin-left:6px}
+.wb-pg__form{margin:0}
+.wb-pg__add{width:100%;justify-content:center;margin-top:6px;padding:10px 14px;font-size:.9em}
+@media (hover:hover) and (min-width:990px){.wb-pg__add{opacity:0;transform:translateY(6px);transition:all .25s ease}.wb-pg__card:hover .wb-pg__add,.wb-pg__add:focus{opacity:1;transform:none}}

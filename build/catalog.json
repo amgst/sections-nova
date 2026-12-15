@@ -1,0 +1,486 @@
+[
+  {
+    "id": "announcement-marquee",
+    "handle": "wb-announcement-marquee",
+    "name": "Scrolling Text Marquee",
+    "category": "Promotion",
+    "tier": "free",
+    "price": 0,
+    "version": "1.0.0",
+    "description": "An endless ribbon of moving text for offers, shipping news or brand values.",
+    "tags": [
+      "popular",
+      "marquee",
+      "announcement",
+      "ticker"
+    ],
+    "appBlock": false,
+    "settingCount": 35
+  },
+  {
+    "id": "before-after",
+    "handle": "wb-before-after",
+    "name": "Before & After Slider",
+    "category": "Image",
+    "tier": "pro",
+    "price": 9,
+    "version": "1.0.0",
+    "description": "Drag a handle across two images to reveal the difference. Perfect for results, restorations and transformations.",
+    "tags": [
+      "before after",
+      "comparison",
+      "slider",
+      "image",
+      "premium"
+    ],
+    "appBlock": false,
+    "settingCount": 39
+  },
+  {
+    "id": "collection-tiles",
+    "handle": "wb-collection-tiles",
+    "name": "Collection Tiles",
+    "category": "Collection",
+    "tier": "free",
+    "price": 0,
+    "version": "1.0.0",
+    "description": "Big, clickable image tiles that send shoppers straight into your collections.",
+    "tags": [
+      "popular",
+      "collections",
+      "categories",
+      "navigation"
+    ],
+    "appBlock": false,
+    "settingCount": 36
+  },
+  {
+    "id": "comparison-table",
+    "handle": "wb-comparison-table",
+    "name": "Comparison Table — Us vs Them",
+    "category": "Conversion",
+    "tier": "pro",
+    "price": 9,
+    "version": "1.0.0",
+    "description": "Show why you win with a clear ticks and crosses table comparing your product with the alternatives.",
+    "tags": [
+      "comparison",
+      "table",
+      "conversion",
+      "premium"
+    ],
+    "appBlock": false,
+    "settingCount": 36
+  },
+  {
+    "id": "content-tabs",
+    "handle": "wb-content-tabs",
+    "name": "Content Tabs",
+    "category": "Content",
+    "tier": "pro",
+    "price": 7,
+    "version": "1.0.0",
+    "description": "Organise details, care guides or specs into tabs with an optional image for each one.",
+    "tags": [
+      "tabs",
+      "content",
+      "details",
+      "premium"
+    ],
+    "appBlock": false,
+    "settingCount": 32
+  },
+  {
+    "id": "countdown-banner",
+    "handle": "wb-countdown-banner",
+    "name": "Countdown Banner",
+    "category": "Promotion",
+    "tier": "free",
+    "price": 0,
+    "version": "1.0.0",
+    "description": "Create urgency with a live countdown to the end of your sale. Shows your own message when time runs out.",
+    "tags": [
+      "popular",
+      "sale",
+      "countdown",
+      "promotion"
+    ],
+    "appBlock": true,
+    "settingCount": 38
+  },
+  {
+    "id": "faq-accordion",
+    "handle": "wb-faq-accordion",
+    "name": "FAQ Accordion",
+    "category": "Content",
+    "tier": "free",
+    "price": 0,
+    "version": "1.0.0",
+    "description": "Answer common questions in a tidy accordion. Adds FAQ structured data so search engines can show your answers.",
+    "tags": [
+      "popular",
+      "faq",
+      "accordion",
+      "seo"
+    ],
+    "appBlock": false,
+    "settingCount": 36
+  },
+  {
+    "id": "featured-product",
+    "handle": "wb-featured-product",
+    "name": "Featured Product — Buy Box",
+    "category": "Product",
+    "tier": "free",
+    "price": 0,
+    "version": "1.0.0",
+    "description": "Spotlight one product anywhere with its image, price, variant picker and add to cart button.",
+    "tags": [
+      "popular",
+      "product",
+      "add to cart",
+      "conversion"
+    ],
+    "appBlock": true,
+    "settingCount": 36
+  },
+  {
+    "id": "features-grid",
+    "handle": "wb-features-grid",
+    "name": "Features — Icon Grid",
+    "category": "Content",
+    "tier": "free",
+    "price": 0,
+    "version": "1.0.0",
+    "description": "Show your benefits with icons or images in a responsive grid of plain, card or outlined tiles.",
+    "tags": [
+      "popular",
+      "features",
+      "icons",
+      "benefits"
+    ],
+    "appBlock": false,
+    "settingCount": 37
+  },
+  {
+    "id": "hero-centered",
+    "handle": "wb-hero-centered",
+    "name": "Hero — Centered",
+    "category": "Hero",
+    "tier": "free",
+    "price": 0,
+    "version": "1.0.0",
+    "description": "A bold centered headline with up to two buttons over a color, gradient or image.",
+    "tags": [
+      "popular",
+      "hero",
+      "landing"
+    ],
+    "appBlock": true,
+    "settingCount": 39
+  },
+  {
+    "id": "hero-slideshow",
+    "handle": "wb-hero-slideshow",
+    "name": "Hero — Slideshow",
+    "category": "Hero",
+    "tier": "pro",
+    "price": 12,
+    "version": "1.0.0",
+    "description": "Full-width image slides, each with its own heading, text and button. Swipe, arrows, dots and autoplay.",
+    "tags": [
+      "popular",
+      "hero",
+      "slider",
+      "premium"
+    ],
+    "appBlock": false,
+    "settingCount": 34
+  },
+  {
+    "id": "hero-split",
+    "handle": "wb-hero-split",
+    "name": "Hero — Split Image",
+    "category": "Hero",
+    "tier": "free",
+    "price": 0,
+    "version": "1.0.0",
+    "description": "Headline and buttons on one side, a big image on the other. Swap sides in one click.",
+    "tags": [
+      "popular",
+      "hero",
+      "image"
+    ],
+    "appBlock": true,
+    "settingCount": 37
+  },
+  {
+    "id": "hero-video",
+    "handle": "wb-hero-video",
+    "name": "Hero — Video Background",
+    "category": "Hero",
+    "tier": "pro",
+    "price": 9,
+    "version": "1.0.0",
+    "description": "A looping, muted background video with your message on top. Falls back to its cover image on slow connections.",
+    "tags": [
+      "hero",
+      "video",
+      "premium"
+    ],
+    "appBlock": false,
+    "settingCount": 39
+  },
+  {
+    "id": "image-gallery",
+    "handle": "wb-image-gallery",
+    "name": "Image Gallery — Lightbox",
+    "category": "Image",
+    "tier": "pro",
+    "price": 9,
+    "version": "1.0.0",
+    "description": "A masonry or even grid of photos that open full screen in a swipeable lightbox.",
+    "tags": [
+      "gallery",
+      "images",
+      "lightbox",
+      "lookbook",
+      "premium"
+    ],
+    "appBlock": false,
+    "settingCount": 36
+  },
+  {
+    "id": "image-hotspots",
+    "handle": "wb-image-hotspots",
+    "name": "Shoppable Image — Hotspots",
+    "category": "Image",
+    "tier": "pro",
+    "price": 12,
+    "version": "1.0.0",
+    "description": "Pin products or notes onto a lifestyle photo. Shoppers tap a pulsing dot to see the product and shop it.",
+    "tags": [
+      "shop the look",
+      "hotspots",
+      "lookbook",
+      "shoppable",
+      "premium"
+    ],
+    "appBlock": false,
+    "settingCount": 35
+  },
+  {
+    "id": "image-with-text",
+    "handle": "wb-image-with-text",
+    "name": "Image With Text — Overlap",
+    "category": "Content",
+    "tier": "free",
+    "price": 0,
+    "version": "1.0.0",
+    "description": "A large image with a text card that overlaps it. Great for brand stories and product highlights.",
+    "tags": [
+      "image",
+      "story",
+      "content"
+    ],
+    "appBlock": true,
+    "settingCount": 38
+  },
+  {
+    "id": "logo-cloud",
+    "handle": "wb-logo-cloud",
+    "name": "Logo Cloud — As Seen In",
+    "category": "Social proof",
+    "tier": "free",
+    "price": 0,
+    "version": "1.0.0",
+    "description": "Press mentions, retailers or partner logos in a tidy row or a smooth endless scroll.",
+    "tags": [
+      "logos",
+      "press",
+      "trust",
+      "social proof"
+    ],
+    "appBlock": false,
+    "settingCount": 34
+  },
+  {
+    "id": "newsletter-signup",
+    "handle": "wb-newsletter-signup",
+    "name": "Newsletter Signup",
+    "category": "Marketing",
+    "tier": "free",
+    "price": 0,
+    "version": "1.0.0",
+    "description": "Grow your list with a clean email signup. Subscribers are added to your Shopify customers with marketing consent.",
+    "tags": [
+      "popular",
+      "email",
+      "marketing"
+    ],
+    "appBlock": true,
+    "settingCount": 37
+  },
+  {
+    "id": "product-grid",
+    "handle": "wb-product-grid",
+    "name": "Product Grid — Shop the Collection",
+    "category": "Product",
+    "tier": "pro",
+    "price": 9,
+    "version": "1.0.0",
+    "description": "A polished grid or swipeable row of products from any collection, with hover image swap, sale badges and quick add.",
+    "tags": [
+      "products",
+      "collection",
+      "grid",
+      "carousel",
+      "premium"
+    ],
+    "appBlock": false,
+    "settingCount": 40
+  },
+  {
+    "id": "promo-grid",
+    "handle": "wb-promo-grid",
+    "name": "Promo Bento Grid",
+    "category": "Promotion",
+    "tier": "pro",
+    "price": 12,
+    "version": "1.0.0",
+    "description": "A magazine-style mosaic of image and color tiles in different sizes, each with its own text and link.",
+    "tags": [
+      "bento",
+      "mosaic",
+      "promo",
+      "collections",
+      "premium"
+    ],
+    "appBlock": false,
+    "settingCount": 32
+  },
+  {
+    "id": "rich-text-banner",
+    "handle": "wb-rich-text-banner",
+    "name": "Rich Text Banner",
+    "category": "Content",
+    "tier": "free",
+    "price": 0,
+    "version": "1.0.0",
+    "description": "A clean statement section with a label, big heading, text and buttons. Perfect between other sections.",
+    "tags": [
+      "text",
+      "content",
+      "banner"
+    ],
+    "appBlock": true,
+    "settingCount": 37
+  },
+  {
+    "id": "stats-counter",
+    "handle": "wb-stats-counter",
+    "name": "Stats — Animated Numbers",
+    "category": "Social proof",
+    "tier": "free",
+    "price": 0,
+    "version": "1.0.0",
+    "description": "Big numbers that count up as they scroll into view. Great for customers served, reviews or years in business.",
+    "tags": [
+      "numbers",
+      "stats",
+      "counter",
+      "animation"
+    ],
+    "appBlock": false,
+    "settingCount": 33
+  },
+  {
+    "id": "steps-timeline",
+    "handle": "wb-steps-timeline",
+    "name": "Steps — How It Works",
+    "category": "Content",
+    "tier": "free",
+    "price": 0,
+    "version": "1.0.0",
+    "description": "Explain a process in numbered steps, laid out as a row or a vertical timeline.",
+    "tags": [
+      "steps",
+      "process",
+      "how it works",
+      "timeline"
+    ],
+    "appBlock": false,
+    "settingCount": 34
+  },
+  {
+    "id": "testimonial-slider",
+    "handle": "wb-testimonial-slider",
+    "name": "Testimonial — Big Quote Slider",
+    "category": "Social proof",
+    "tier": "pro",
+    "price": 9,
+    "version": "1.0.0",
+    "description": "One large, beautifully set customer quote at a time, sliding automatically with dots and arrows.",
+    "tags": [
+      "reviews",
+      "testimonials",
+      "slider",
+      "premium"
+    ],
+    "appBlock": false,
+    "settingCount": 34
+  },
+  {
+    "id": "testimonials-grid",
+    "handle": "wb-testimonials-grid",
+    "name": "Testimonials — Card Grid",
+    "category": "Social proof",
+    "tier": "free",
+    "price": 0,
+    "version": "1.0.0",
+    "description": "Customer quotes with star ratings, photos and names in a clean card grid.",
+    "tags": [
+      "popular",
+      "reviews",
+      "testimonials",
+      "social proof"
+    ],
+    "appBlock": false,
+    "settingCount": 35
+  },
+  {
+    "id": "trust-badges",
+    "handle": "wb-trust-badges",
+    "name": "Trust Badges Strip",
+    "category": "Social proof",
+    "tier": "free",
+    "price": 0,
+    "version": "1.0.0",
+    "description": "A compact row of reassurance badges like free shipping, secure checkout and easy returns.",
+    "tags": [
+      "popular",
+      "trust",
+      "icons",
+      "shipping",
+      "conversion"
+    ],
+    "appBlock": false,
+    "settingCount": 32
+  },
+  {
+    "id": "video-embed",
+    "handle": "wb-video-embed",
+    "name": "Video — YouTube & Vimeo",
+    "category": "Media",
+    "tier": "free",
+    "price": 0,
+    "version": "1.0.0",
+    "description": "A fast YouTube or Vimeo video with your own cover image. The player loads only when someone presses play, so your page stays quick.",
+    "tags": [
+      "video",
+      "media"
+    ],
+    "appBlock": true,
+    "settingCount": 35
+  }
+]

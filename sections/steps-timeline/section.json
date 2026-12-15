@@ -1,0 +1,40 @@
+{
+  "name": "Steps — How It Works",
+  "schemaName": "Steps timeline",
+  "category": "Content",
+  "tier": "free",
+  "version": "1.0.0",
+  "description": "Explain a process in numbered steps, laid out as a row or a vertical timeline.",
+  "tags": ["steps", "process", "how it works", "timeline"],
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "How it works" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Three simple steps" },
+    {
+      "type": "select", "id": "layout", "label": "Layout", "default": "row",
+      "options": [{ "value": "row", "label": "Row" }, { "value": "timeline", "label": "Vertical timeline" }]
+    },
+    {
+      "type": "select", "id": "marker", "label": "Step marker", "default": "number",
+      "options": [{ "value": "number", "label": "Number" }, { "value": "icon", "label": "Icon" }]
+    },
+    { "type": "checkbox", "id": "connector", "label": "Show connecting line", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "step", "name": "Step",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "check", "options": "icons" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Step title" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Describe what happens in this step.</p>" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presetBlocks": [
+    { "type": "step", "settings": { "icon": "sparkle", "title": "Pick your style", "text": "<p>Browse the collection and choose what you love.</p>" } },
+    { "type": "step", "settings": { "icon": "box", "title": "We make and pack it", "text": "<p>Every order is checked by hand before it ships.</p>" } },
+    { "type": "step", "settings": { "icon": "heart", "title": "Enjoy it for years", "text": "<p>Built to last, with free repairs in year one.</p>" } }
+  ],
+  "defaults": { "content_align": "center", "heading_size": 36, "heading_size_mobile": 26, "accent_color": "#111111" }
+}

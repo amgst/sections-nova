@@ -1,0 +1,19 @@
+{%- if s.eyebrow != blank or s.heading != blank or s.text != blank -%}
+  <div class="wb-head">
+    {%- if s.eyebrow != blank -%}<p class="wb-eyebrow wb-anim">{{ s.eyebrow }}</p>{%- endif -%}
+    {%- if s.heading != blank -%}<h2 class="wb-heading wb-anim" style="--i:1">{{ s.heading }}</h2>{%- endif -%}
+    {%- if s.text != blank -%}<div class="wb-text wb-anim" style="--i:2">{{ s.text }}</div>{%- endif -%}
+  </div>
+{%- endif -%}
+<wb-compare class="wb-ba wb-ba--{{ s.ratio }} wb-anim" style="--i:2; --pos: {{ s.start }}%; --handle: {{ s.handle_color }}">
+  <div class="wb-ba__img wb-ba__after">
+    {%- if s.after != blank -%}{{ s.after | image_url: width: 2000 | image_tag: loading: 'lazy', sizes: '100vw', alt: s.after_label }}{%- else -%}{{ 'lifestyle-2' | placeholder_svg_tag }}{%- endif -%}
+    {%- if s.after_label != blank -%}<span class="wb-ba__tag wb-ba__tag--r">{{ s.after_label }}</span>{%- endif -%}
+  </div>
+  <div class="wb-ba__img wb-ba__before">
+    {%- if s.before != blank -%}{{ s.before | image_url: width: 2000 | image_tag: loading: 'lazy', sizes: '100vw', alt: s.before_label }}{%- else -%}{{ 'lifestyle-1' | placeholder_svg_tag }}{%- endif -%}
+    {%- if s.before_label != blank -%}<span class="wb-ba__tag">{{ s.before_label }}</span>{%- endif -%}
+  </div>
+  <span class="wb-ba__line" aria-hidden="true"><span class="wb-ba__knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18-6-6 6-6M15 6l6 6-6 6"/></svg></span></span>
+  <input class="wb-ba__range" type="range" min="0" max="100" value="{{ s.start }}" aria-label="Move to compare {{ s.before_label | escape }} and {{ s.after_label | escape }}">
+</wb-compare>

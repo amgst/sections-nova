@@ -1,0 +1,35 @@
+{
+  "name": "Trust Badges Strip",
+  "schemaName": "Trust badges",
+  "category": "Social proof",
+  "tier": "free",
+  "version": "1.0.0",
+  "description": "A compact row of reassurance badges like free shipping, secure checkout and easy returns.",
+  "tags": ["popular", "trust", "icons", "shipping", "conversion"],
+  "settings": [
+    {
+      "type": "select", "id": "layout", "label": "Layout", "default": "row",
+      "options": [{ "value": "row", "label": "Icon beside text" }, { "value": "stack", "label": "Icon above text" }]
+    },
+    { "type": "checkbox", "id": "dividers", "label": "Show dividers", "default": true },
+    { "type": "range", "id": "icon_size", "label": "Icon size", "min": 16, "max": 48, "step": 2, "unit": "px", "default": 26 }
+  ],
+  "blocks": [
+    {
+      "type": "badge", "name": "Badge",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "check", "options": "icons" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Badge title" },
+        { "type": "text", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presetBlocks": [
+    { "type": "badge", "settings": { "icon": "truck", "title": "Free shipping", "text": "On orders over $50" } },
+    { "type": "badge", "settings": { "icon": "return", "title": "Easy returns", "text": "30 days to change your mind" } },
+    { "type": "badge", "settings": { "icon": "lock", "title": "Secure checkout", "text": "Encrypted and protected" } },
+    { "type": "badge", "settings": { "icon": "chat", "title": "Real support", "text": "Humans, 7 days a week" } }
+  ],
+  "defaults": { "padding_top": 28, "padding_bottom": 28, "padding_top_mobile": 20, "padding_bottom_mobile": 20, "body_size": 14, "bg_color": "#f5f5f4", "animation": "fade" }
+}

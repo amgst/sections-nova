@@ -1,0 +1,12 @@
+<div class="wb-rtb">
+  {%- if s.show_divider -%}<span class="wb-rtb__line wb-anim" aria-hidden="true"></span>{%- endif -%}
+  {%- if s.eyebrow != blank -%}<p class="wb-eyebrow wb-anim">{{ s.eyebrow }}</p>{%- endif -%}
+  {%- if s.heading != blank -%}<h2 class="wb-heading wb-anim" style="--i:1">{{ s.heading }}</h2>{%- endif -%}
+  {%- if s.text != blank -%}<div class="wb-text wb-anim" style="--i:2">{{ s.text }}</div>{%- endif -%}
+  {%- if s.button_label != blank or s.button2_label != blank -%}
+    <div class="wb-actions wb-anim" style="--i:3">
+      {%- if s.button_label != blank -%}<a class="wb-btn" href="{{ s.button_link | default: '#' }}">{{ s.button_label }}</a>{%- endif -%}
+      {%- if s.button2_label != blank -%}<a class="wb-btn wb-btn--secondary" href="{{ s.button2_link | default: '#' }}">{{ s.button2_label }}</a>{%- endif -%}
+    </div>
+  {%- endif -%}
+</div>

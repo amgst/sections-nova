@@ -1,0 +1,25 @@
+{%- if s.eyebrow != blank -%}<p class="wb-eyebrow wb-anim">{{ s.eyebrow }}</p>{%- endif -%}
+<wb-carousel class="wb-qs wb-anim" style="--i:1;--wb-slide:100%;--wb-slide-m:100%;--wb-gap:0px;--qs: {{ s.quote_size }}px" data-autoplay="{% if s.autoplay %}{{ s.speed }}{% else %}0{% endif %}" data-loop="true">
+  <div class="wb-carousel__track">
+    {%- for block in section.blocks -%}
+      {%- assign b = block.settings -%}
+      <figure class="wb-carousel__slide wb-qs__slide" {{ block.shopify_attributes }}>
+        {%- if b.rating > 0 -%}
+          <div class="wb-stars" role="img" aria-label="{{ b.rating }} out of 5 stars">
+            {%- for i in (1..b.rating) -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2.5 2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>{%- endfor -%}
+          </div>
+        {%- endif -%}
+        <blockquote class="wb-qs__quote">&ldquo;{{ b.quote | escape | newline_to_br }}&rdquo;</blockquote>
+        <figcaption class="wb-qs__who">
+          {%- if b.avatar != blank -%}{{ b.avatar | image_url: width: 120, height: 120, crop: 'center' | image_tag: loading: 'lazy' }}{%- endif -%}
+          <span><strong>{{ b.author }}</strong>{%- if b.role != blank -%} &middot; {{ b.role }}{%- endif -%}</span>
+        </figcaption>
+      </figure>
+    {%- endfor -%}
+  </div>
+  {%- if s.show_arrows and section.blocks.size > 1 -%}
+    <button type="button" class="wb-carousel__prev" aria-label="Previous quote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button type="button" class="wb-carousel__next" aria-label="Next quote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
+  {%- endif -%}
+  <div class="wb-carousel__dots"></div>
+</wb-carousel>

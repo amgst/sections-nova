@@ -1,0 +1,31 @@
+{%- capture tick -%}<svg class="wb-cmp__ic wb-cmp__ic--yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- endcapture -%}
+{%- capture cross -%}<svg class="wb-cmp__ic wb-cmp__ic--no" viewBox="0 0 24 24" role="img" aria-label="No"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="m8.5 8.5 7 7m0-7-7 7" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>{%- endcapture -%}
+{%- if s.eyebrow != blank or s.heading != blank -%}
+  <div class="wb-head">
+    {%- if s.eyebrow != blank -%}<p class="wb-eyebrow wb-anim">{{ s.eyebrow }}</p>{%- endif -%}
+    {%- if s.heading != blank -%}<h2 class="wb-heading wb-anim" style="--i:1">{{ s.heading }}</h2>{%- endif -%}
+  </div>
+{%- endif -%}
+<div class="wb-cmp wb-anim" style="--i:2; --hl: {{ s.highlight }}">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col"><span class="wb-sr">Feature</span></th>
+        <th scope="col" class="wb-cmp__us">{%- if s.logo_us != blank -%}{{ s.logo_us | image_url: height: 80 | image_tag: alt: s.col_us }}{%- else -%}{{ s.col_us }}{%- endif -%}</th>
+        <th scope="col">{{ s.col_2 }}</th>
+        {%- if s.col_3 != blank -%}<th scope="col">{{ s.col_3 }}</th>{%- endif -%}
+      </tr>
+    </thead>
+    <tbody>
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        <tr {{ block.shopify_attributes }}>
+          <th scope="row">{{ b.feature }}</th>
+          <td class="wb-cmp__us">{% case b.us %}{% when 'yes' %}{{ tick }}{% when 'no' %}{{ cross }}{% else %}<strong>{{ b.us_text }}</strong>{% endcase %}</td>
+          <td>{% case b.c2 %}{% when 'yes' %}{{ tick }}{% when 'no' %}{{ cross }}{% else %}{{ b.c2_text }}{% endcase %}</td>
+          {%- if s.col_3 != blank -%}<td>{% case b.c3 %}{% when 'yes' %}{{ tick }}{% when 'no' %}{{ cross }}{% else %}{{ b.c3_text }}{% endcase %}</td>{%- endif -%}
+        </tr>
+      {%- endfor -%}
+    </tbody>
+  </table>
+</div>

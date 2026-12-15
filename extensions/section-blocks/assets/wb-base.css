@@ -1,0 +1,57 @@
+/* wb base: shared by every section. Everything is scoped under .wb-s and driven
+   by the --wb-* variables each section sets, so it behaves the same in any
+   theme and never leaks styles into the theme. */
+wb-section.wb-s{display:block;position:relative;box-sizing:border-box;margin-top:var(--wb-mt,0);margin-bottom:var(--wb-mb,0);color:var(--wb-text,inherit);background:var(--wb-bg,transparent);border-radius:var(--wb-radius,0);font-size:var(--wb-body,inherit);line-height:1.6;text-align:var(--wb-align,left);overflow:hidden;isolation:isolate}
+.wb-s *,.wb-s *::before,.wb-s *::after{box-sizing:border-box}
+.wb-s img,.wb-s video,.wb-s svg{max-width:100%;display:block}
+.wb-s a{color:inherit}
+.wb-s__inner{position:relative;max-width:var(--wb-max,1200px);margin:0 auto;padding:var(--wb-pt,0) var(--wb-px,20px) var(--wb-pb,0)}
+.wb-s--boxed{max-width:var(--wb-max,1200px);margin-left:auto;margin-right:auto}
+.wb-s--boxed>.wb-s__inner{max-width:none}
+.wb-s--edge>.wb-s__inner{max-width:none}
+.wb-anchor{position:absolute;top:-80px}
+.wb-s .wb-heading{font-family:var(--wb-h-font,inherit);font-weight:var(--wb-h-weight,700);font-style:var(--wb-h-style,normal);font-size:var(--wb-h,clamp(28px,4vw,40px));line-height:1.12;letter-spacing:-.01em;margin:0;color:inherit;text-wrap:balance}
+.wb-s .wb-heading--sm{font-size:calc(var(--wb-h,40px)*.55);line-height:1.25}
+.wb-s .wb-eyebrow{display:inline-block;font-size:.78em;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--wb-accent,currentColor);margin:0 0 .9em}
+.wb-s .wb-text{margin:.9em 0 0;opacity:.85;max-width:65ch}
+.wb-s .wb-text p{margin:0 0 .8em}.wb-s .wb-text p:last-child{margin:0}
+.wb-s.wb-align--left{--wb-align:left;--wb-justify:flex-start;--wb-m-l:0;--wb-m-r:auto}.wb-s.wb-align--center{--wb-align:center;--wb-justify:center;--wb-m-l:auto;--wb-m-r:auto}.wb-s.wb-align--right{--wb-align:right;--wb-justify:flex-end;--wb-m-l:auto;--wb-m-r:0}
+.wb-s .wb-text{margin-left:var(--wb-m-l,0);margin-right:var(--wb-m-r,auto)}
+.wb-s .wb-head{margin-bottom:clamp(24px,4vw,44px)}
+.wb-s .wb-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.6em;justify-content:var(--wb-justify,flex-start)}
+.wb-s .wb-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:46px;padding:.8em 1.7em;font:inherit;font-size:max(14px,.95em);font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer;border:2px solid var(--wb-btn-bg,var(--wb-accent,#111));border-radius:var(--wb-btn-radius,6px);background:var(--wb-btn-bg,var(--wb-accent,#111));color:var(--wb-btn-text,#fff);transition:transform .2s ease,filter .2s ease,background-color .2s ease,color .2s ease}
+.wb-s .wb-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.wb-s .wb-btn:focus-visible{outline:2px solid var(--wb-accent,currentColor);outline-offset:3px}
+.wb-s .wb-btn--secondary,.wb-btns--outline .wb-btn{background:transparent;color:var(--wb-btn-bg,var(--wb-accent,currentColor));border-color:var(--wb-btn-bg,var(--wb-accent,currentColor))}
+.wb-btns--outline .wb-btn:hover,.wb-s .wb-btn--secondary:hover{background:var(--wb-btn-bg,var(--wb-accent,#111));color:var(--wb-btn-text,#fff);filter:none}
+.wb-btns--link .wb-btn{background:none;border:0;padding:0;min-height:0;color:var(--wb-btn-bg,var(--wb-accent,currentColor));text-decoration:underline;text-underline-offset:4px}
+.wb-btns--link .wb-btn:hover{transform:none;text-decoration-thickness:2px}
+.wb-s .wb-grid{display:grid;gap:var(--wb-gap,24px);grid-template-columns:repeat(var(--wb-cols-m,1),minmax(0,1fr))}
+.wb-s .wb-card{background:var(--wb-card,rgba(127,127,127,.07));border-radius:calc(var(--wb-radius,0px) + 8px);padding:clamp(20px,3vw,32px);height:100%}
+.wb-s .wb-media{position:relative;overflow:hidden;border-radius:calc(var(--wb-radius,0px) + 4px);aspect-ratio:var(--wb-ratio,auto);background:rgba(127,127,127,.1)}
+.wb-s .wb-media>img,.wb-s .wb-media>svg,.wb-s .wb-media>video,.wb-s .wb-media>iframe{width:100%;height:100%;object-fit:cover;border:0}
+.wb-s .wb-placeholder{width:100%;height:100%;fill:currentColor;opacity:.25;background:rgba(127,127,127,.12)}
+.wb-s .wb-price{font-weight:600}.wb-s .wb-price s{opacity:.55;font-weight:400;margin-left:.4em}
+.wb-s .wb-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media screen and (min-width:750px){.wb-s .wb-grid{grid-template-columns:repeat(var(--wb-cols,3),minmax(0,1fr))}}
+@media screen and (max-width:749px){.wb-hide-m{display:none!important}}
+@media screen and (min-width:750px){.wb-hide-d{display:none!important}}
+.wb-js[data-anim] .wb-anim{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*90ms)}
+.wb-js[data-anim="fade-up"]:not(.wb-in) .wb-anim{opacity:0;transform:translateY(28px)}
+.wb-js[data-anim="fade"]:not(.wb-in) .wb-anim{opacity:0}
+.wb-js[data-anim="zoom"]:not(.wb-in) .wb-anim{opacity:0;transform:scale(.94)}
+@media (prefers-reduced-motion:reduce){.wb-js[data-anim] .wb-anim{transition:none;opacity:1;transform:none}}
+wb-carousel{display:block;position:relative}
+.wb-carousel__track{display:flex;gap:var(--wb-gap,24px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.wb-carousel__track::-webkit-scrollbar{display:none}
+.wb-carousel__slide{flex:0 0 var(--wb-slide-m,85%);scroll-snap-align:start;min-width:0}
+@media screen and (min-width:750px){.wb-carousel__slide{flex-basis:var(--wb-slide,100%)}}
+.wb-carousel__prev,.wb-carousel__next{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;background:rgba(255,255,255,.92);color:#111;box-shadow:0 4px 18px rgba(0,0,0,.12);display:grid;place-items:center;transition:transform .2s ease}
+.wb-carousel__prev:hover,.wb-carousel__next:hover{transform:translateY(-50%) scale(1.06)}
+.wb-carousel__prev{left:12px}.wb-carousel__next{right:12px}
+.wb-carousel__prev svg,.wb-carousel__next svg{width:18px;height:18px}
+.wb-carousel__dots{display:flex;gap:8px;justify-content:center;margin-top:20px}
+.wb-carousel__dots button{width:8px;height:8px;padding:0;border-radius:99px;border:0;background:currentColor;opacity:.25;cursor:pointer;transition:all .3s ease}
+.wb-carousel__dots button[aria-current="true"]{opacity:1;width:24px;background:var(--wb-accent,currentColor)}
+.wb-s .wb-icon{width:var(--wb-icon,32px);height:var(--wb-icon,32px);color:var(--wb-accent,currentColor);flex:none}
+.wb-s .wb-stars{display:inline-flex;gap:2px;color:#f5a623}.wb-s .wb-stars svg{width:16px;height:16px}

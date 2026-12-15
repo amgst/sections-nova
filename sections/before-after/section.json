@@ -1,0 +1,26 @@
+{
+  "name": "Before & After Slider",
+  "schemaName": "Before and after",
+  "category": "Image",
+  "tier": "pro",
+  "price": 9,
+  "version": "1.0.0",
+  "description": "Drag a handle across two images to reveal the difference. Perfect for results, restorations and transformations.",
+  "tags": ["before after", "comparison", "slider", "image", "premium"],
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Real results" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "See the difference" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "image_picker", "id": "before", "label": "Before image" },
+    { "type": "image_picker", "id": "after", "label": "After image" },
+    { "type": "text", "id": "before_label", "label": "Before label", "default": "Before" },
+    { "type": "text", "id": "after_label", "label": "After label", "default": "After" },
+    { "type": "range", "id": "start", "label": "Starting position", "min": 5, "max": 95, "step": 5, "unit": "%", "default": 50 },
+    {
+      "type": "select", "id": "ratio", "label": "Shape", "default": "landscape",
+      "options": [{ "value": "landscape", "label": "Landscape" }, { "value": "square", "label": "Square" }, { "value": "portrait", "label": "Portrait" }, { "value": "wide", "label": "Wide" }]
+    },
+    { "type": "color", "id": "handle_color", "label": "Handle color", "default": "#ffffff" }
+  ],
+  "defaults": { "content_align": "center", "max_width": 1000, "heading_size": 36, "heading_size_mobile": 26, "radius": 12 }
+}

@@ -1,0 +1,17 @@
+{%- if s.heading != blank -%}<div class="wb-head"><h2 class="wb-heading wb-anim">{{ s.heading }}</h2></div>{%- endif -%}
+<div class="wb-grid wb-ct wb-ct--{{ s.label_style }} wb-ct--{{ s.image_ratio }}" style="--wb-cols: {{ s.columns }}; --wb-cols-m: {{ s.columns_mobile }}; --ov: {{ s.overlay | divided_by: 100.0 }};">
+  {%- for block in section.blocks -%}
+    {%- assign b = block.settings -%}
+    {%- assign c = b.collection -%}
+    {%- assign img = b.image | default: c.featured_image -%}
+    <a class="wb-ct__tile wb-anim" style="--i:{{ forloop.index0 | modulo: 6 }}" href="{{ c.url | default: '#' }}" {{ block.shopify_attributes }}>
+      <span class="wb-ct__media">
+        {%- if img != blank -%}{{ img | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 33vw, 50vw', alt: '' }}{%- else -%}{%- capture ph -%}collection-{{ forloop.index | modulo: 6 | plus: 1 }}{%- endcapture -%}{{ ph | placeholder_svg_tag }}{%- endif -%}
+      </span>
+      <span class="wb-ct__label">
+        <span class="wb-ct__title">{{ b.title | default: c.title | default: 'Collection' }}</span>
+        {%- if s.show_count and c != blank -%}<span class="wb-ct__count">{{ c.products_count }} products</span>{%- endif -%}
+      </span>
+    </a>
+  {%- endfor -%}
+</div>

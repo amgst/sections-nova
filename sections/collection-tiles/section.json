@@ -1,0 +1,41 @@
+{
+  "name": "Collection Tiles",
+  "schemaName": "Collection tiles",
+  "category": "Collection",
+  "tier": "free",
+  "version": "1.0.0",
+  "description": "Big, clickable image tiles that send shoppers straight into your collections.",
+  "tags": ["popular", "collections", "categories", "navigation"],
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop by category" },
+    { "type": "range", "id": "columns", "label": "Columns on desktop", "min": 2, "max": 6, "step": 1, "default": 3 },
+    { "type": "range", "id": "columns_mobile", "label": "Columns on mobile", "min": 1, "max": 2, "step": 1, "default": 2 },
+    {
+      "type": "select", "id": "image_ratio", "label": "Tile shape", "default": "portrait",
+      "options": [{ "value": "square", "label": "Square" }, { "value": "portrait", "label": "Portrait" }, { "value": "landscape", "label": "Landscape" }, { "value": "circle", "label": "Circle" }]
+    },
+    {
+      "type": "select", "id": "label_style", "label": "Label style", "default": "overlay",
+      "options": [{ "value": "overlay", "label": "On the image" }, { "value": "below", "label": "Below the image" }]
+    },
+    { "type": "range", "id": "overlay", "label": "Image darkening", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 25 },
+    { "type": "checkbox", "id": "show_count", "label": "Show product count", "default": false }
+  ],
+  "blocks": [
+    {
+      "type": "tile", "name": "Collection",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Uses the collection image when empty." },
+        { "type": "text", "id": "title", "label": "Label", "info": "Uses the collection name when empty." }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presetBlocks": [
+    { "type": "tile", "settings": { "title": "Women" } },
+    { "type": "tile", "settings": { "title": "Men" } },
+    { "type": "tile", "settings": { "title": "Home" } }
+  ],
+  "defaults": { "radius": 8, "heading_size": 36, "heading_size_mobile": 26 }
+}

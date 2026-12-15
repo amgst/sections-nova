@@ -1,0 +1,52 @@
+{%- assign coll = s.collection -%}
+<div class="wb-pg__head">
+  <div class="wb-head">
+    {%- if s.eyebrow != blank -%}<p class="wb-eyebrow wb-anim">{{ s.eyebrow }}</p>{%- endif -%}
+    {%- if s.heading != blank -%}<h2 class="wb-heading wb-anim" style="--i:1">{{ s.heading }}</h2>{%- endif -%}
+  </div>
+  {%- if s.view_all != blank and coll != blank -%}<a class="wb-pg__all wb-anim" href="{{ coll.url }}">{{ s.view_all }} &rarr;</a>{%- endif -%}
+</div>
+{%- capture cards -%}
+  {%- if coll != blank and coll.products_count > 0 -%}
+    {%- for product in coll.products limit: s.limit -%}
+      <div class="wb-pg__card{% if s.layout == 'carousel' %} wb-carousel__slide{% endif %} wb-anim" style="--i:{{ forloop.index0 | modulo: 6 }}">
+        <a class="wb-pg__media wb-pg__media--{{ s.image_ratio }}" href="{{ product.url }}">
+          {%- if product.featured_media -%}{{ product.featured_media | image_url: width: 700 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 25vw, 50vw', alt: product.title }}{%- else -%}{{ 'product-1' | placeholder_svg_tag }}{%- endif -%}
+          {%- if s.hover_swap and product.media[1] -%}{{ product.media[1] | image_url: width: 700 | image_tag: loading: 'lazy', class: 'wb-pg__alt', alt: '' }}{%- endif -%}
+          {%- if s.show_badge and product.compare_at_price > product.price -%}<span class="wb-pg__badge">Sale</span>{%- endif -%}
+          {%- unless product.available -%}<span class="wb-pg__badge wb-pg__badge--out">Sold out</span>{%- endunless -%}
+        </a>
+        {%- if s.show_vendor -%}<p class="wb-pg__vendor">{{ product.vendor }}</p>{%- endif -%}
+        <a class="wb-pg__title" href="{{ product.url }}">{{ product.title }}</a>
+        <p class="wb-price">{% if product.price_varies %}From {% endif %}{{ product.price | money }}{% if product.compare_at_price > product.price %} <s>{{ product.compare_at_price | money }}</s>{% endif %}</p>
+        {%- if s.quick_add and product.available -%}
+          {%- if product.has_only_default_variant -%}
+            {%- form 'product', product, class: 'wb-pg__form' -%}<input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}"><button class="wb-btn wb-pg__add" type="submit">Add to cart</button>{%- endform -%}
+          {%- else -%}
+            <a class="wb-btn wb-pg__add" href="{{ product.url }}">Choose options</a>
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  {%- else -%}
+    {%- for i in (1..s.limit) -%}
+      {%- capture ph -%}product-{{ forloop.index | modulo: 6 | plus: 1 }}{%- endcapture -%}
+      <div class="wb-pg__card{% if s.layout == 'carousel' %} wb-carousel__slide{% endif %} wb-anim" style="--i:{{ forloop.index0 | modulo: 6 }}">
+        <div class="wb-pg__media wb-pg__media--{{ s.image_ratio }}">{{ ph | placeholder_svg_tag }}{%- if forloop.index == 2 and s.show_badge -%}<span class="wb-pg__badge">Sale</span>{%- endif -%}</div>
+        <span class="wb-pg__title">Product name</span>
+        <p class="wb-price">$39.00</p>
+      </div>
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+{%- if s.layout == 'carousel' -%}
+  {%- assign slide_w = 100.0 | divided_by: s.columns -%}
+  {%- assign slide_m = 100.0 | divided_by: s.columns_mobile | minus: 8 -%}
+  <wb-carousel class="wb-pg" style="--wb-slide: calc({{ slide_w }}% - 16px); --wb-slide-m: {{ slide_m }}%; --wb-gap: 20px">
+    <div class="wb-carousel__track">{{ cards }}</div>
+    <button type="button" class="wb-carousel__prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button type="button" class="wb-carousel__next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
+  </wb-carousel>
+{%- else -%}
+  <div class="wb-grid wb-pg" style="--wb-cols: {{ s.columns }}; --wb-cols-m: {{ s.columns_mobile }};">{{ cards }}</div>
+{%- endif -%}

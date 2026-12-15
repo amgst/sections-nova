@@ -1,0 +1,19 @@
+{%- if s.heading != blank -%}<p class="wb-logos__title wb-anim">{{ s.heading }}</p>{%- endif -%}
+{%- capture logos -%}
+  {%- for block in section.blocks -%}
+    {%- assign b = block.settings -%}
+    <li class="wb-logos__item" {{ block.shopify_attributes }}>
+      {%- if b.link != blank -%}<a href="{{ b.link }}" aria-label="{{ b.name | escape }}">{%- endif -%}
+      {%- if b.image != blank -%}
+        {{ b.image | image_url: height: 180 | image_tag: loading: 'lazy', alt: b.name }}
+      {%- else -%}
+        <span class="wb-logos__name">{{ b.name }}</span>
+      {%- endif -%}
+      {%- if b.link != blank -%}</a>{%- endif -%}
+    </li>
+  {%- endfor -%}
+{%- endcapture -%}
+<div class="wb-logos{% if s.grayscale %} wb-logos--gray{% endif %}{% if s.marquee %} wb-logos--marquee{% endif %} wb-anim" style="--i:1;--logo-h: {{ s.logo_height }}px; --speed: {{ s.marquee_speed | default: 35 }}s;">
+  <ul class="wb-logos__list" role="list">{{ logos }}</ul>
+  {%- if s.marquee -%}<ul class="wb-logos__list" role="list" aria-hidden="true">{{ logos }}</ul>{%- endif -%}
+</div>

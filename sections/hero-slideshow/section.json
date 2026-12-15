@@ -1,0 +1,46 @@
+{
+  "name": "Hero — Slideshow",
+  "category": "Hero",
+  "tier": "pro",
+  "price": 12,
+  "version": "1.0.0",
+  "description": "Full-width image slides, each with its own heading, text and button. Swipe, arrows, dots and autoplay.",
+  "tags": ["popular", "hero", "slider", "premium"],
+  "settings": [
+    { "type": "checkbox", "id": "autoplay", "label": "Autoplay", "default": true },
+    { "type": "range", "id": "speed", "label": "Seconds per slide", "min": 3, "max": 12, "step": 1, "unit": "s", "default": 6 },
+    {
+      "type": "select", "id": "slide_height", "label": "Slide height", "default": "large",
+      "options": [{ "value": "small", "label": "Small" }, { "value": "medium", "label": "Medium" }, { "value": "large", "label": "Large" }, { "value": "screen", "label": "Full screen" }]
+    },
+    { "type": "range", "id": "overlay_opacity", "label": "Image overlay", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 35 },
+    { "type": "checkbox", "id": "show_arrows", "label": "Show arrows", "default": true },
+    { "type": "checkbox", "id": "show_dots", "label": "Show dots", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "slide", "name": "Slide",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "image_picker", "id": "image_mobile", "label": "Mobile image", "info": "Optional. Use a taller crop for phones." },
+        { "type": "text", "id": "eyebrow", "label": "Small label", "default": "New in" },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Slide heading" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Say one thing well on every slide.</p>" },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop now" },
+        { "type": "url", "id": "button_link", "label": "Button link" },
+        {
+          "type": "select", "id": "position", "label": "Text position", "default": "center",
+          "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" }]
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presetBlocks": [
+    { "type": "slide", "settings": { "heading": "The summer edit", "eyebrow": "Just landed", "position": "left" } },
+    { "type": "slide", "settings": { "heading": "Comfort, redefined", "eyebrow": "Bestsellers" } },
+    { "type": "slide", "settings": { "heading": "Gifts they'll keep", "eyebrow": "Gift guide", "position": "right" } }
+  ],
+  "defaults": { "padding_top": 0, "padding_bottom": 0, "padding_top_mobile": 0, "padding_bottom_mobile": 0, "padding_x": 0, "section_width": "edge", "heading_size": 60, "heading_size_mobile": 34, "body_size": 18, "text_color": "#ffffff", "accent_color": "#ffffff", "button_text": "#111111", "button_radius": 999 },
+  "exclude": ["content_align"]
+}

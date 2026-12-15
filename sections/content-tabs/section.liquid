@@ -1,0 +1,19 @@
+{%- if s.heading != blank -%}<div class="wb-head"><h2 class="wb-heading wb-anim">{{ s.heading }}</h2></div>{%- endif -%}
+<wb-tabs class="wb-tabs wb-tabs--{{ s.tab_style }} wb-tabs--img-{{ s.image_position }} wb-anim" style="--i:1">
+  <div class="wb-tabs__list" role="tablist">
+    {%- for block in section.blocks -%}
+      <button type="button" role="tab" id="wb-tab-{{ block.id }}" aria-controls="wb-panel-{{ block.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"{% unless forloop.first %} tabindex="-1"{% endunless %} {{ block.shopify_attributes }}>{{ block.settings.title }}</button>
+    {%- endfor -%}
+  </div>
+  {%- for block in section.blocks -%}
+    {%- assign b = block.settings -%}
+    <div class="wb-tabs__panel{% if b.image != blank %} wb-tabs__panel--img{% endif %}" role="tabpanel" id="wb-panel-{{ block.id }}" aria-labelledby="wb-tab-{{ block.id }}"{% unless forloop.first %} hidden{% endunless %}>
+      <div class="wb-tabs__copy">
+        {%- if b.heading != blank -%}<h3 class="wb-heading wb-heading--sm">{{ b.heading }}</h3>{%- endif -%}
+        <div class="wb-text">{{ b.text }}</div>
+        {%- if b.button_label != blank -%}<div class="wb-actions"><a class="wb-btn" href="{{ b.button_link | default: '#' }}">{{ b.button_label }}</a></div>{%- endif -%}
+      </div>
+      {%- if b.image != blank -%}<div class="wb-tabs__img">{{ b.image | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 50vw, 100vw' }}</div>{%- endif -%}
+    </div>
+  {%- endfor -%}
+</wb-tabs>

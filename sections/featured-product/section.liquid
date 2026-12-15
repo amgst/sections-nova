@@ -1,0 +1,47 @@
+{%- assign product = s.product -%}
+<div class="wb-fp wb-fp--{{ s.image_position }}">
+  <div class="wb-fp__media wb-anim">
+    {%- if product.featured_media != blank -%}
+      {{ product.featured_media | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 50vw, 100vw', class: 'wb-fp__img', data-wb-fp-img: '' }}
+    {%- else -%}
+      <div class="wb-placeholder">{{ 'product-1' | placeholder_svg_tag }}</div>
+    {%- endif -%}
+  </div>
+  <div class="wb-fp__info">
+    {%- if s.eyebrow != blank -%}<p class="wb-eyebrow wb-anim">{{ s.eyebrow }}</p>{%- endif -%}
+    <h2 class="wb-heading wb-anim" style="--i:1">{{ product.title | default: 'Your product name' }}</h2>
+    <div class="wb-price wb-fp__price wb-anim" style="--i:2" data-wb-fp-price>
+      {%- if product != blank -%}
+        {%- assign v = product.selected_or_first_available_variant -%}
+        <span>{{ v.price | money }}</span>
+        {%- if v.compare_at_price > v.price -%}<s>{{ v.compare_at_price | money }}</s>{%- endif -%}
+      {%- else -%}
+        <span>$49.00</span>
+      {%- endif -%}
+    </div>
+    {%- if s.show_description -%}
+      <div class="wb-text wb-fp__desc wb-anim" style="--i:3">{{ product.description | default: '<p>Pick a product in the section settings to show its description, price and options here.</p>' }}</div>
+    {%- endif -%}
+    {%- if product != blank -%}
+      {%- form 'product', product, class: 'wb-fp__form wb-anim', data-wb-fp-form: '' -%}
+        {%- unless product.has_only_default_variant -%}
+          <label class="wb-fp__label" for="wb-fp-{{ uid }}">{{ product.options | join: ' / ' }}</label>
+          <select id="wb-fp-{{ uid }}" name="id" class="wb-fp__select">
+            {%- for variant in product.variants -%}
+              <option value="{{ variant.id }}"{% if variant == product.selected_or_first_available_variant %} selected{% endif %}{% unless variant.available %} disabled{% endunless %} data-price="{{ variant.price | money | escape }}" data-compare="{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money | escape }}{% endif %}"{% if variant.featured_media %} data-img="{{ variant.featured_media | image_url: width: 1200 }}"{% endif %}>{{ variant.title }}{% unless variant.available %} (sold out){% endunless %}</option>
+            {%- endfor -%}
+          </select>
+        {%- else -%}
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        {%- endunless -%}
+        <div class="wb-fp__row">
+          {%- if s.show_quantity -%}<input class="wb-fp__qty" type="number" name="quantity" value="1" min="1" aria-label="Quantity">{%- endif -%}
+          <button type="submit" class="wb-btn wb-fp__add"{% unless product.available %} disabled{% endunless %}>{% if product.available %}{{ s.button_label }}{% else %}Sold out{% endif %}</button>
+        </div>
+        {%- if s.show_dynamic_checkout -%}{{ form | payment_button }}{%- endif -%}
+      {%- endform -%}
+    {%- else -%}
+      <div class="wb-fp__row wb-anim" style="--i:4"><input class="wb-fp__qty" type="number" value="1" aria-label="Quantity" disabled><span class="wb-btn wb-fp__add">{{ s.button_label }}</span></div>
+    {%- endif -%}
+  </div>
+</div>

@@ -1,0 +1,26 @@
+{
+  "name": "Hero — Split Image",
+  "category": "Hero",
+  "tier": "free",
+  "version": "1.0.0",
+  "description": "Headline and buttons on one side, a big image on the other. Swap sides in one click.",
+  "tags": ["popular", "hero", "image"],
+  "appBlock": true,
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    {
+      "type": "select", "id": "image_position", "label": "Image position", "default": "right",
+      "options": [{ "value": "left", "label": "Left" }, { "value": "right", "label": "Right" }]
+    },
+    {
+      "type": "select", "id": "image_ratio", "label": "Image shape", "default": "portrait",
+      "options": [{ "value": "square", "label": "Square" }, { "value": "portrait", "label": "Portrait" }, { "value": "landscape", "label": "Landscape" }, { "value": "fill", "label": "Fill height" }]
+    },
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Spring drop" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Everyday pieces, beautifully made" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Pair a strong image with a clear message and a single call to action.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop the collection" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "defaults": { "padding_top": 80, "padding_bottom": 80, "heading_size": 56, "heading_size_mobile": 36, "body_size": 18, "accent_color": "#111111" }
+}

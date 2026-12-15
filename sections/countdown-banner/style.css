@@ -1,0 +1,9 @@
+wb-countdown.wb-cd{display:grid;gap:20px;align-items:center;justify-items:center;text-align:center}
+.wb-cd .wb-eyebrow{margin-bottom:.4em}
+.wb-cd__timer{display:flex;gap:10px}
+.wb-cd__unit{min-width:68px;padding:12px 8px;border-radius:calc(var(--wb-radius,0px) + 10px);background:rgba(127,127,127,.16);text-align:center}
+.wb-cd__unit span{display:block;font-size:clamp(24px,3.4vw,36px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.wb-cd__unit small{display:block;margin-top:6px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.wb-cd__done{margin:0;font-weight:600}
+wb-countdown.is-done .wb-cd__timer{display:none}
+@media screen and (min-width:990px){wb-countdown.wb-cd--inline{grid-template-columns:1fr auto auto;justify-items:start;text-align:left}}

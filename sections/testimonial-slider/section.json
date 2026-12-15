@@ -1,0 +1,36 @@
+{
+  "name": "Testimonial — Big Quote Slider",
+  "schemaName": "Testimonial slider",
+  "category": "Social proof",
+  "tier": "pro",
+  "price": 9,
+  "version": "1.0.0",
+  "description": "One large, beautifully set customer quote at a time, sliding automatically with dots and arrows.",
+  "tags": ["reviews", "testimonials", "slider", "premium"],
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "What people say" },
+    { "type": "checkbox", "id": "autoplay", "label": "Autoplay", "default": true },
+    { "type": "range", "id": "speed", "label": "Seconds per quote", "min": 3, "max": 12, "step": 1, "unit": "s", "default": 7 },
+    { "type": "range", "id": "quote_size", "label": "Quote size", "min": 18, "max": 48, "step": 1, "unit": "px", "default": 30 },
+    { "type": "checkbox", "id": "show_arrows", "label": "Show arrows", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "quote", "name": "Quote",
+      "settings": [
+        { "type": "range", "id": "rating", "label": "Stars", "min": 0, "max": 5, "step": 1, "default": 5 },
+        { "type": "textarea", "id": "quote", "label": "Quote", "default": "This is the kind of quality you just don't find anymore." },
+        { "type": "image_picker", "id": "avatar", "label": "Photo" },
+        { "type": "text", "id": "author", "label": "Name", "default": "Customer name" },
+        { "type": "text", "id": "role", "label": "Detail", "default": "Verified buyer" }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presetBlocks": [
+    { "type": "quote", "settings": { "author": "Lena M.", "quote": "I bought one as a gift and ended up keeping it. Then I ordered three more." } },
+    { "type": "quote", "settings": { "author": "Omar S.", "quote": "Every detail feels considered, from the packaging to the stitching." } },
+    { "type": "quote", "settings": { "author": "Hannah T.", "quote": "Fast shipping, easy returns and a product that's even better in person." } }
+  ],
+  "defaults": { "content_align": "center", "max_width": 960, "padding_top": 96, "padding_bottom": 96, "bg_color": "#f6f3ee", "accent_color": "#111111" }
+}

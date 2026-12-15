@@ -1,0 +1,18 @@
+{%- if s.heading != blank -%}<div class="wb-head"><h2 class="wb-heading wb-anim">{{ s.heading }}</h2></div>{%- endif -%}
+<wb-gallery class="wb-gal wb-gal--{{ s.layout }}" style="--wb-cols: {{ s.columns }}; --wb-cols-m: {{ s.columns_mobile }}; --gap: {{ s.gap }}px"{% if s.lightbox %} data-lightbox{% endif %}>
+  {%- for block in section.blocks -%}
+    {%- assign b = block.settings -%}
+    {%- capture tag -%}{% if b.link != blank %}a href="{{ b.link }}"{% elsif s.lightbox and b.image != blank %}a href="{{ b.image | image_url: width: 2400 }}" data-wb-zoom{% else %}div{% endif %}{%- endcapture -%}
+    {%- capture ph -%}{% cycle 'lifestyle-1', 'product-2', 'lifestyle-2', 'product-4', 'detailed-apparel-1', 'product-5' %}{%- endcapture -%}
+    <figure class="wb-gal__item wb-anim" style="--i:{{ forloop.index0 | modulo: 6 }}" {{ block.shopify_attributes }}>
+      <{{ tag }} class="wb-gal__link"{% if b.caption != blank %} data-caption="{{ b.caption | escape }}"{% endif %}>
+        {%- if b.image != blank -%}
+          {{ b.image | image_url: width: 1000 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 33vw, 50vw', alt: b.caption }}
+        {%- else -%}
+          <span class="wb-gal__ph wb-gal__ph--{{ forloop.index | modulo: 3 }}">{{ ph | placeholder_svg_tag }}</span>
+        {%- endif -%}
+      </{% if b.link != blank or s.lightbox and b.image != blank %}a{% else %}div{% endif %}>
+      {%- if s.captions and b.caption != blank -%}<figcaption>{{ b.caption }}</figcaption>{%- endif -%}
+    </figure>
+  {%- endfor -%}
+</wb-gallery>

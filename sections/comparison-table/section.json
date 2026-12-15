@@ -1,0 +1,50 @@
+{
+  "name": "Comparison Table — Us vs Them",
+  "schemaName": "Comparison table",
+  "category": "Conversion",
+  "tier": "pro",
+  "price": 9,
+  "version": "1.0.0",
+  "description": "Show why you win with a clear ticks and crosses table comparing your product with the alternatives.",
+  "tags": ["comparison", "table", "conversion", "premium"],
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "The difference" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Why people switch to us" },
+    { "type": "text", "id": "col_us", "label": "Your column title", "default": "Us" },
+    { "type": "image_picker", "id": "logo_us", "label": "Your logo" },
+    { "type": "text", "id": "col_2", "label": "Second column title", "default": "Others" },
+    { "type": "text", "id": "col_3", "label": "Third column title", "info": "Leave empty to show two columns." },
+    { "type": "color", "id": "highlight", "label": "Highlight color", "default": "#111111" }
+  ],
+  "blocks": [
+    {
+      "type": "row", "name": "Row",
+      "settings": [
+        { "type": "text", "id": "feature", "label": "Feature", "default": "Feature" },
+        {
+          "type": "select", "id": "us", "label": "You", "default": "yes",
+          "options": [{ "value": "yes", "label": "Tick" }, { "value": "no", "label": "Cross" }, { "value": "text", "label": "Text" }]
+        },
+        { "type": "text", "id": "us_text", "label": "Your text" },
+        {
+          "type": "select", "id": "c2", "label": "Second column", "default": "no",
+          "options": [{ "value": "yes", "label": "Tick" }, { "value": "no", "label": "Cross" }, { "value": "text", "label": "Text" }]
+        },
+        { "type": "text", "id": "c2_text", "label": "Second column text" },
+        {
+          "type": "select", "id": "c3", "label": "Third column", "default": "no",
+          "options": [{ "value": "yes", "label": "Tick" }, { "value": "no", "label": "Cross" }, { "value": "text", "label": "Text" }]
+        },
+        { "type": "text", "id": "c3_text", "label": "Third column text" }
+      ]
+    }
+  ],
+  "max_blocks": 20,
+  "presetBlocks": [
+    { "type": "row", "settings": { "feature": "Natural, certified materials" } },
+    { "type": "row", "settings": { "feature": "Free shipping and returns" } },
+    { "type": "row", "settings": { "feature": "Lifetime repairs" } },
+    { "type": "row", "settings": { "feature": "Price", "us": "text", "us_text": "$49", "c2": "text", "c2_text": "$79" } }
+  ],
+  "defaults": { "content_align": "center", "max_width": 880, "heading_size": 36, "heading_size_mobile": 26, "radius": 12 }
+}

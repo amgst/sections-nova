@@ -1,0 +1,35 @@
+{
+  "name": "Hero — Centered",
+  "category": "Hero",
+  "tier": "free",
+  "version": "1.0.0",
+  "description": "A bold centered headline with up to two buttons over a color, gradient or image.",
+  "tags": ["popular", "hero", "landing"],
+  "appBlock": true,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "New collection" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Made to be noticed" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Tell visitors what makes your store special in one or two short sentences.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop now" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "text", "id": "button2_label", "label": "Second button label", "default": "Learn more", "full": true },
+    { "type": "url", "id": "button2_link", "label": "Second button link", "full": true },
+    { "type": "image_picker", "id": "bg_image", "label": "Background image" },
+    { "type": "range", "id": "overlay_opacity", "label": "Image overlay", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 45 },
+    {
+      "type": "select", "id": "min_height", "label": "Height", "default": "medium",
+      "options": [
+        { "value": "auto", "label": "Fit content" },
+        { "value": "small", "label": "Small" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "large", "label": "Large" },
+        { "value": "screen", "label": "Full screen" }
+      ]
+    }
+  ],
+  "defaults": {
+    "padding_top": 120, "padding_bottom": 120, "padding_top_mobile": 72, "padding_bottom_mobile": 72,
+    "content_align": "center", "heading_size": 64, "heading_size_mobile": 38, "body_size": 18,
+    "bg_color": "#0f172a", "text_color": "#ffffff", "accent_color": "#6366f1", "button_radius": 999
+  }
+}

@@ -1,0 +1,21 @@
+{%- if s.eyebrow != blank or s.heading != blank -%}
+  <div class="wb-head">
+    {%- if s.eyebrow != blank -%}<p class="wb-eyebrow wb-anim">{{ s.eyebrow }}</p>{%- endif -%}
+    {%- if s.heading != blank -%}<h2 class="wb-heading wb-anim" style="--i:1">{{ s.heading }}</h2>{%- endif -%}
+  </div>
+{%- endif -%}
+<ol class="wb-steps wb-steps--{{ s.layout }}{% if s.connector %} wb-steps--line{% endif %}" style="--n: {{ section.blocks.size }}">
+  {%- for block in section.blocks -%}
+    {%- assign b = block.settings -%}
+    <li class="wb-steps__item wb-anim" style="--i:{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+      <span class="wb-steps__marker">
+        {%- if s.marker == 'icon' and b.icon != 'none' -%}{%- assign icon_name = b.icon -%}@@ICON@@{%- else -%}{{ forloop.index }}{%- endif -%}
+      </span>
+      <div class="wb-steps__body">
+        {%- if b.image != blank -%}<div class="wb-steps__img">{{ b.image | image_url: width: 600 | image_tag: loading: 'lazy' }}</div>{%- endif -%}
+        <h3 class="wb-heading wb-heading--sm">{{ b.title }}</h3>
+        {%- if b.text != blank -%}<div class="wb-text">{{ b.text }}</div>{%- endif -%}
+      </div>
+    </li>
+  {%- endfor -%}
+</ol>

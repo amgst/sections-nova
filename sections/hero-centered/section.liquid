@@ -1,0 +1,18 @@
+<div class="wb-hero wb-hero--{{ s.min_height | default: 'medium' }}">
+  {%- if s.bg_image != blank -%}
+    <div class="wb-hero__bg" style="--wb-overlay: {{ s.overlay_opacity | default: 45 | divided_by: 100.0 }}">
+      {{ s.bg_image | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '750, 1100, 1600, 2000, 2400' }}
+    </div>
+  {%- endif -%}
+  <div class="wb-hero__content">
+    {%- if s.eyebrow != blank -%}<p class="wb-eyebrow wb-anim">{{ s.eyebrow }}</p>{%- endif -%}
+    {%- if s.heading != blank -%}<h2 class="wb-heading wb-anim" style="--i:1">{{ s.heading }}</h2>{%- endif -%}
+    {%- if s.text != blank -%}<div class="wb-text wb-anim" style="--i:2">{{ s.text }}</div>{%- endif -%}
+    {%- if s.button_label != blank or s.button2_label != blank -%}
+      <div class="wb-actions wb-anim" style="--i:3">
+        {%- if s.button_label != blank -%}<a class="wb-btn" href="{{ s.button_link | default: '#' }}">{{ s.button_label }}</a>{%- endif -%}
+        {%- if s.button2_label != blank -%}<a class="wb-btn wb-btn--secondary" href="{{ s.button2_link | default: '#' }}">{{ s.button2_label }}</a>{%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>

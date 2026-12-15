@@ -1,0 +1,2 @@
+.wb-rich-text-banner{--wb-align:center;--wb-justify:center;--wb-m-l:auto;--wb-m-r:auto}
+.wb-rtb__line{display:block;width:56px;height:3px;border-radius:3px;background:var(--wb-accent,currentColor);margin:0 0 24px;margin-left:var(--wb-m-l,0);margin-right:var(--wb-m-r,auto)}

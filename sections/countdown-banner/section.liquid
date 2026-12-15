@@ -1,0 +1,14 @@
+<wb-countdown class="wb-cd wb-cd--{{ s.layout | default: 'inline' }}" data-end="{{ s.end_date | strip }}T{{ s.end_time | default: '23:59' | strip }}:00" data-offset="{{ 'now' | date: '%z' }}"{% if s.hide_when_done %} data-hide="true"{% endif %}>
+  <div class="wb-cd__copy wb-anim">
+    {%- if s.eyebrow != blank -%}<p class="wb-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+    {%- if s.heading != blank -%}<h2 class="wb-heading">{{ s.heading }}</h2>{%- endif -%}
+  </div>
+  <div class="wb-cd__timer wb-anim" style="--i:1" role="timer" aria-live="off">
+    <div class="wb-cd__unit"><span data-unit="d">00</span><small>Days</small></div>
+    <div class="wb-cd__unit"><span data-unit="h">00</span><small>Hours</small></div>
+    <div class="wb-cd__unit"><span data-unit="m">00</span><small>Minutes</small></div>
+    <div class="wb-cd__unit"><span data-unit="s">00</span><small>Seconds</small></div>
+  </div>
+  <p class="wb-cd__done" hidden>{{ s.expired_text }}</p>
+  {%- if s.button_label != blank -%}<div class="wb-cd__cta wb-anim" style="--i:2"><a class="wb-btn" href="{{ s.button_link | default: '#' }}">{{ s.button_label }}</a></div>{%- endif -%}
+</wb-countdown>
