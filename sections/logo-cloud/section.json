@@ -5,31 +5,118 @@
   "tier": "free",
   "version": "1.0.0",
   "description": "Press mentions, retailers or partner logos in a tidy row or a smooth endless scroll.",
-  "tags": ["logos", "press", "trust", "social proof"],
+  "tags": [
+    "logos",
+    "press",
+    "trust",
+    "social proof"
+  ],
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "As seen in" },
-    { "type": "range", "id": "logo_height", "label": "Logo height", "min": 20, "max": 90, "step": 2, "unit": "px", "default": 36 },
-    { "type": "checkbox", "id": "grayscale", "label": "Show logos in grayscale", "default": true },
-    { "type": "checkbox", "id": "marquee", "label": "Scroll logos endlessly", "default": false },
-    { "type": "range", "id": "marquee_speed", "label": "Scroll speed", "min": 10, "max": 80, "step": 5, "unit": "s", "default": 35, "visible_if": "{{ section.settings.marquee }}" }
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "As seen in"
+    },
+    {
+      "type": "range",
+      "id": "logo_height",
+      "label": "Logo height",
+      "min": 20,
+      "max": 90,
+      "step": 2,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "checkbox",
+      "id": "grayscale",
+      "label": "Show logos in grayscale",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "marquee",
+      "label": "Scroll logos endlessly",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "marquee_speed",
+      "label": "Scroll speed",
+      "min": 10,
+      "max": 80,
+      "step": 5,
+      "unit": "s",
+      "default": 35,
+      "visible_if": "{{ section.settings.marquee }}"
+    }
   ],
   "blocks": [
     {
-      "type": "logo", "name": "Logo",
+      "type": "logo",
+      "name": "Logo",
       "settings": [
-        { "type": "image_picker", "id": "image", "label": "Logo" },
-        { "type": "text", "id": "name", "label": "Name", "default": "Brand", "info": "Used for accessibility and shown when there is no image." },
-        { "type": "url", "id": "link", "label": "Link" }
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Logo"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Brand",
+          "info": "Used for accessibility and shown when there is no image."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
       ]
     }
   ],
   "max_blocks": 16,
   "presetBlocks": [
-    { "type": "logo", "settings": { "name": "Vogue" } },
-    { "type": "logo", "settings": { "name": "The Guardian" } },
-    { "type": "logo", "settings": { "name": "Forbes" } },
-    { "type": "logo", "settings": { "name": "Elle" } },
-    { "type": "logo", "settings": { "name": "Wired" } }
+    {
+      "type": "logo",
+      "settings": {
+        "name": "Vogue"
+      }
+    },
+    {
+      "type": "logo",
+      "settings": {
+        "name": "The Guardian"
+      }
+    },
+    {
+      "type": "logo",
+      "settings": {
+        "name": "Forbes"
+      }
+    },
+    {
+      "type": "logo",
+      "settings": {
+        "name": "Elle"
+      }
+    },
+    {
+      "type": "logo",
+      "settings": {
+        "name": "Wired"
+      }
+    }
   ],
-  "defaults": { "padding_top": 40, "padding_bottom": 40, "padding_top_mobile": 28, "padding_bottom_mobile": 28, "content_align": "center", "heading_size": 14, "heading_size_mobile": 13 }
+  "defaults": {
+    "padding_top": 40,
+    "padding_bottom": 40,
+    "padding_top_mobile": 28,
+    "padding_bottom_mobile": 28,
+    "content_align": "center",
+    "heading_size": 16,
+    "heading_size_mobile": 14
+  }
 }

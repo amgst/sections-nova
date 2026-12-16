@@ -30,6 +30,6 @@
   "defaults": {
     "padding_top": 120, "padding_bottom": 120, "padding_top_mobile": 72, "padding_bottom_mobile": 72,
     "content_align": "center", "heading_size": 64, "heading_size_mobile": 38, "body_size": 18,
-    "bg_color": "#0f172a", "text_color": "#ffffff", "accent_color": "#6366f1", "button_radius": 999
+    "bg_color": "#0f172a", "text_color": "#ffffff", "accent_color": "#6366f1", "button_radius": 60
   }
 }

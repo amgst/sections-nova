@@ -41,6 +41,6 @@
     { "type": "slide", "settings": { "heading": "Comfort, redefined", "eyebrow": "Bestsellers" } },
     { "type": "slide", "settings": { "heading": "Gifts they'll keep", "eyebrow": "Gift guide", "position": "right" } }
   ],
-  "defaults": { "padding_top": 0, "padding_bottom": 0, "padding_top_mobile": 0, "padding_bottom_mobile": 0, "padding_x": 0, "section_width": "edge", "heading_size": 60, "heading_size_mobile": 34, "body_size": 18, "text_color": "#ffffff", "accent_color": "#ffffff", "button_text": "#111111", "button_radius": 999 },
+  "defaults": { "padding_top": 0, "padding_bottom": 0, "padding_top_mobile": 0, "padding_bottom_mobile": 0, "padding_x": 0, "section_width": "edge", "heading_size": 60, "heading_size_mobile": 34, "body_size": 18, "text_color": "#ffffff", "accent_color": "#ffffff", "button_text": "#111111", "button_radius": 60 },
   "exclude": ["content_align"]
 }

@@ -92,7 +92,7 @@ wb-carousel{display:block;position:relative}
 .wb-carousel__dots button[aria-current="true"]{opacity:1;width:24px;background:var(--wb-accent,currentColor)}
 .wb-s .wb-icon{width:var(--wb-icon,32px);height:var(--wb-icon,32px);color:var(--wb-accent,currentColor);flex:none}
 .wb-s .wb-stars{display:inline-flex;gap:2px;color:#f5a623}.wb-s .wb-stars svg{width:16px;height:16px}
-.wb-logos__title{margin:0 0 24px;font-size:var(--wb-h,14px);font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+.wb-logos__title{margin:0 0 24px;font-size:calc(var(--wb-h,16px) * .85);font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
 .wb-logos{display:flex;overflow:hidden}
 .wb-logos__list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(28px,5vw,64px);width:100%}
 .wb-logos__item img{height:var(--logo-h,36px);width:auto;object-fit:contain}
@@ -435,7 +435,7 @@ if (!customElements.get('wb-carousel')) {
       "max": 120,
       "step": 2,
       "unit": "px",
-      "default": 14
+      "default": 16
     },
     {
       "type": "range",
@@ -445,7 +445,7 @@ if (!customElements.get('wb-carousel')) {
       "max": 80,
       "step": 2,
       "unit": "px",
-      "default": 13
+      "default": 14
     },
     {
       "type": "range",

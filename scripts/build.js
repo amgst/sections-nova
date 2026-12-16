@@ -22,6 +22,7 @@ const EXT = path.join(ROOT, 'extensions', 'section-blocks');
 const LIMITS = {
   sectionSettings: 40, // theme-check ExcessiveSettingsCount default
   appBlockSettings: 25, // Shopify app block limit
+  appBlockStatic: 6, // headers and paragraphs per app block, enforced at deploy
   appBlocks: 30, // blocks per theme app extension
   extensionLiquidBytes: 100 * 1024, // Liquid across the whole extension
   sectionBytes: 256 * 1024 // per theme Liquid file
@@ -54,6 +55,41 @@ function readOptional(file) {
   return fs.existsSync(file) ? fs.readFileSync(file, 'utf8').trim() : '';
 }
 
+const LITE_HEADERS = {
+  Spacing: 'Spacing & layout',
+  Layout: 'Spacing & layout',
+  Colors: 'Colors, text & buttons',
+  Typography: 'Colors, text & buttons',
+  Buttons: 'Colors, text & buttons',
+};
+
+// Checks the schema rules Shopify enforces when a theme or app version is
+// saved, so a bad default fails here instead of at deploy.
+function validateSettings(where, settings, errors) {
+  const ids = new Set();
+  for (const s of settings) {
+    const at = `${where} ${s.id || s.type}`;
+    if (s.id) {
+      if (ids.has(s.id)) errors.push(`${at}: duplicate setting id`);
+      ids.add(s.id);
+    }
+    if (s.default === '') errors.push(`${at}: empty default, leave it out instead`);
+    if (s.type === 'range') {
+      const steps = (s.max - s.min) / s.step;
+      if (steps > 101) errors.push(`${at}: range has ${steps} steps, the limit is 101`);
+      if (!Number.isInteger(steps)) errors.push(`${at}: min to max must be whole steps`);
+      if (typeof s.default !== 'number') errors.push(`${at}: range needs a number default`);
+      else if (s.default < s.min || s.default > s.max) errors.push(`${at}: default ${s.default} is outside ${s.min} to ${s.max}`);
+      else if (!Number.isInteger(Math.round(((s.default - s.min) / s.step) * 1e6) / 1e6)) errors.push(`${at}: default ${s.default} is not on a step`);
+    }
+    if ((s.type === 'select' || s.type === 'radio') && s.default !== undefined && !s.options.some((o) => o.value === s.default)) {
+      errors.push(`${at}: default is not one of the options`);
+    }
+    if (s.type === 'url' && s.default !== undefined) errors.push(`${at}: url settings can't have a default here`);
+    if (s.type === 'richtext' && s.default && !/^<(p|ul|ol|h[1-6])[ >]/.test(s.default)) errors.push(`${at}: richtext default must start with a <p> or list tag`);
+  }
+}
+
 function stripLite(setting) {
   const { lite, ...rest } = setting;
   return rest;
@@ -63,6 +99,7 @@ function sharedSettings(meta, { lite }) {
   const exclude = new Set(meta.exclude || []);
   const defaults = meta.defaults || {};
   const out = [];
+  let lastHeader = null;
   for (const group of GROUPS) {
     const items = group.settings
       .filter((s) => !exclude.has(s.id) && (!lite || s.lite))
@@ -73,7 +110,13 @@ function sharedSettings(meta, { lite }) {
         return copy;
       });
     if (!items.length) continue;
-    out.push({ type: 'header', content: group.header, ...(group.info && !lite ? { info: group.info } : {}) });
+    // App blocks allow at most 6 headers and paragraphs, so their groups share
+    // fewer, broader headers.
+    const title = lite ? LITE_HEADERS[group.header] || group.header : group.header;
+    if (title !== lastHeader) {
+      out.push({ type: 'header', content: title, ...(group.info && !lite ? { info: group.info } : {}) });
+      lastHeader = title;
+    }
     out.push(...items);
   }
   return out;
@@ -174,7 +217,7 @@ function buildAppBlock(id, meta, body, hasCss, hasJs) {
     ''
   ].join('\n');
 
-  return { liquid, settingCount: countIds(settings) };
+  return { liquid, settingCount: countIds(settings), settings };
 }
 
 function main() {
@@ -211,6 +254,8 @@ function main() {
     if ((meta.schemaName || meta.name).length > 25) errors.push(`${id}: schema name over 25 characters, add a shorter "schemaName"`);
 
     const theme = buildThemeSection(id, meta, body, css, js);
+    validateSettings(`${id}:`, theme.settings, errors);
+    for (const b of meta.blocks || []) validateSettings(`${id} block ${b.type}:`, b.settings || [], errors);
     if (theme.settingCount > LIMITS.sectionSettings) {
       errors.push(`${id}: ${theme.settingCount} settings, the limit is ${LIMITS.sectionSettings}. Move repeating content into blocks or exclude shared settings.`);
     }
@@ -225,6 +270,11 @@ function main() {
         const ab = buildAppBlock(id, meta, body, Boolean(css), Boolean(js));
         if (ab.settingCount > LIMITS.appBlockSettings) {
           errors.push(`${id}: app block has ${ab.settingCount} settings, the limit is ${LIMITS.appBlockSettings}`);
+        }
+        validateSettings(`${id} app block:`, ab.settings, errors);
+        const statics = ab.settings.filter((s) => s.type === 'header' || s.type === 'paragraph').length;
+        if (statics > LIMITS.appBlockStatic) {
+          errors.push(`${id}: app block has ${statics} headers and paragraphs, the limit is ${LIMITS.appBlockStatic}`);
         }
         appBlockFiles[`wb-${id}.liquid`] = ab.liquid;
         if (css) appAssets[`wb-${id}.css`] = css + '\n';

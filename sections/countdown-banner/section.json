@@ -20,5 +20,5 @@
     },
     { "type": "checkbox", "id": "hide_when_done", "label": "Hide the section when it ends", "default": false }
   ],
-  "defaults": { "padding_top": 40, "padding_bottom": 40, "padding_top_mobile": 32, "padding_bottom_mobile": 32, "heading_size": 32, "heading_size_mobile": 24, "bg_color": "#111827", "text_color": "#ffffff", "accent_color": "#f97316", "button_radius": 999 }
+  "defaults": { "padding_top": 40, "padding_bottom": 40, "padding_top_mobile": 32, "padding_bottom_mobile": 32, "heading_size": 32, "heading_size_mobile": 24, "bg_color": "#111827", "text_color": "#ffffff", "accent_color": "#f97316", "button_radius": 60 }
 }

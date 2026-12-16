@@ -25,5 +25,5 @@
     { "type": "text", "id": "button_label", "label": "Button label", "default": "Explore" },
     { "type": "url", "id": "button_link", "label": "Button link" }
   ],
-  "defaults": { "padding_top": 96, "padding_bottom": 96, "content_align": "center", "heading_size": 72, "heading_size_mobile": 40, "body_size": 18, "bg_color": "#111111", "text_color": "#ffffff", "accent_color": "#ffffff", "button_text": "#111111", "button_radius": 999 }
+  "defaults": { "padding_top": 96, "padding_bottom": 96, "content_align": "center", "heading_size": 72, "heading_size_mobile": 40, "body_size": 18, "bg_color": "#111111", "text_color": "#ffffff", "accent_color": "#ffffff", "button_text": "#111111", "button_radius": 60 }
 }

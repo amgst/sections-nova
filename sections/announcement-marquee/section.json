@@ -5,33 +5,122 @@
   "tier": "free",
   "version": "1.0.0",
   "description": "An endless ribbon of moving text for offers, shipping news or brand values.",
-  "tags": ["popular", "marquee", "announcement", "ticker"],
+  "tags": [
+    "popular",
+    "marquee",
+    "announcement",
+    "ticker"
+  ],
   "settings": [
-    { "type": "range", "id": "speed", "label": "Seconds per loop", "min": 8, "max": 80, "step": 2, "unit": "s", "default": 30 },
     {
-      "type": "select", "id": "direction", "label": "Direction", "default": "left",
-      "options": [{ "value": "left", "label": "Left" }, { "value": "right", "label": "Right" }]
+      "type": "range",
+      "id": "speed",
+      "label": "Seconds per loop",
+      "min": 8,
+      "max": 80,
+      "step": 2,
+      "unit": "s",
+      "default": 30
     },
-    { "type": "range", "id": "text_size", "label": "Text size", "min": 12, "max": 96, "step": 2, "unit": "px", "default": 18 },
-    { "type": "text", "id": "separator", "label": "Separator", "default": "✦" },
-    { "type": "checkbox", "id": "pause_hover", "label": "Pause on hover", "default": true },
-    { "type": "checkbox", "id": "tilt", "label": "Tilt the ribbon", "default": false }
+    {
+      "type": "select",
+      "id": "direction",
+      "label": "Direction",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "label": "Text size",
+      "min": 12,
+      "max": 96,
+      "step": 2,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "text",
+      "id": "separator",
+      "label": "Separator",
+      "default": "✦"
+    },
+    {
+      "type": "checkbox",
+      "id": "pause_hover",
+      "label": "Pause on hover",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "tilt",
+      "label": "Tilt the ribbon",
+      "default": false
+    }
   ],
   "blocks": [
     {
-      "type": "item", "name": "Text",
+      "type": "item",
+      "name": "Text",
       "settings": [
-        { "type": "text", "id": "text", "label": "Text", "default": "Free shipping over $50" },
-        { "type": "url", "id": "link", "label": "Link" }
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Free shipping over $50"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
       ]
     }
   ],
   "max_blocks": 10,
   "presetBlocks": [
-    { "type": "item", "settings": { "text": "Free shipping over $50" } },
-    { "type": "item", "settings": { "text": "30-day returns" } },
-    { "type": "item", "settings": { "text": "Made to last" } },
-    { "type": "item", "settings": { "text": "New drops every Friday" } }
+    {
+      "type": "item",
+      "settings": {
+        "text": "Free shipping over $50"
+      }
+    },
+    {
+      "type": "item",
+      "settings": {
+        "text": "30-day returns"
+      }
+    },
+    {
+      "type": "item",
+      "settings": {
+        "text": "Made to last"
+      }
+    },
+    {
+      "type": "item",
+      "settings": {
+        "text": "New drops every Friday"
+      }
+    }
   ],
-  "defaults": { "padding_top": 14, "padding_bottom": 14, "padding_top_mobile": 12, "padding_bottom_mobile": 12, "padding_x": 0, "bg_color": "#111111", "text_color": "#ffffff", "animation": "none" }
+  "defaults": {
+    "padding_top": 16,
+    "padding_bottom": 16,
+    "padding_top_mobile": 12,
+    "padding_bottom_mobile": 12,
+    "padding_x": 0,
+    "bg_color": "#111111",
+    "text_color": "#ffffff",
+    "animation": "none"
+  }
 }
