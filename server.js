@@ -10,6 +10,7 @@ const { catalog, getItem, sectionSource, compareVersions } = require('./lib/cata
 const themes = require('./lib/themes');
 const billing = require('./lib/billing');
 const { webhookRouter } = require('./lib/webhooks');
+const { deleteOfflineToken } = require('./lib/sessionStore');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -28,6 +29,12 @@ const route = (fn) => async (req, res) => {
   try {
     await fn(req, res);
   } catch (err) {
+    const shopifyStatus = err.response && err.response.code;
+    if (shopifyStatus === 401 && req.shopifySession) {
+      // The saved access token was revoked (for example after a reinstall): drop it so the next request gets a new one.
+      await deleteOfflineToken(req.shopifySession.shop);
+      return res.status(401).json({ error: 'Your store access was refreshed. Please try again.', code: 'access_refreshed' });
+    }
     const status = err.status || 502;
     console.error(`${req.method} ${req.path} failed:`, err.message);
     res.status(status).json({ error: status === 502 ? 'Could not reach Shopify. Please try again.' : err.message });
