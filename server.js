@@ -200,7 +200,7 @@ app.get('/admin', (req, res) => {
 app.get('/', (_req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
 
 if (require.main === module) {
-  app.listen(PORT, () => console.log(`Sections app running at http://localhost:${PORT}`));
+  app.listen(PORT, () => console.log(`Sectionova running at http://localhost:${PORT}`));
 }
 
 module.exports = app;

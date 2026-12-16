@@ -1,6 +1,6 @@
 # Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
 
-name = "sections"
+name = "Sectionova"
 client_id = "36bd69f223ca1e6deb85537708964d45"
 application_url = "https://sections-two-pi.vercel.app/admin"
 embedded = true

@@ -1,5 +1,5 @@
 {
-  "name": "sections-app",
+  "name": "sectionova",
   "version": "1.0.0",
   "description": "Shopify app: a library of customizable theme sections that work on any theme.",
   "main": "server.js",

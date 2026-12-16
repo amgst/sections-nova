@@ -127,7 +127,7 @@ function countIds(settings) {
 }
 
 function header(meta, id, kind) {
-  return `{%- comment -%} Sections app · wb-${id} v${meta.version} (${kind}) · generated from sections/${id}/, edit the source and run npm run build {%- endcomment -%}`;
+  return `{%- comment -%} Sectionova · wb-${id} v${meta.version} (${kind}) · generated from sections/${id}/, edit the source and run npm run build {%- endcomment -%}`;
 }
 
 function ownSettings(meta, { lite }) {

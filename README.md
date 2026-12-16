@@ -1,4 +1,4 @@
-# Sections
+# Sectionova
 
 A Shopify app that gives merchants a library of polished storefront sections
 that work on any theme. Every section has the same full set of controls:
