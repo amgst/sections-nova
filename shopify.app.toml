@@ -2,7 +2,7 @@
 
 name = "Sectionova"
 client_id = "36bd69f223ca1e6deb85537708964d45"
-application_url = "https://sections-two-pi.vercel.app/admin"
+application_url = "https://sectionova.wbify.com/admin"
 embedded = true
 
 [access_scopes]
@@ -16,13 +16,13 @@ api_version = "2025-01"
 
   [[webhooks.subscriptions]]
   topics = [ "app/uninstalled" ]
-  uri = "https://sections-two-pi.vercel.app/webhooks"
+  uri = "https://sectionova.wbify.com/webhooks"
 
   [[webhooks.subscriptions]]
   compliance_topics = [ "customers/data_request", "customers/redact", "shop/redact" ]
-  uri = "https://sections-two-pi.vercel.app/webhooks"
+  uri = "https://sectionova.wbify.com/webhooks"
 
 [auth]
 redirect_urls = [
-  "https://sections-two-pi.vercel.app/api/auth/callback"
+  "https://sectionova.wbify.com/api/auth/callback"
 ]
