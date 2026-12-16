@@ -3,7 +3,7 @@ const express = require('express');
 const path = require('path');
 const fs = require('fs');
 const { getShopify } = require('./lib/shopify');
-const { requireShopifySession } = require('./lib/requireShopifySession');
+const { requireShopifySession, configReport } = require('./lib/requireShopifySession');
 const { renderSectionPreview } = require('./lib/previewRenderer');
 const { pageHtml } = require('./lib/previewPage');
 const { catalog, getItem, sectionSource, compareVersions } = require('./lib/catalog');
@@ -49,7 +49,9 @@ function themeIdFrom(value, res) {
   return id;
 }
 
-app.get('/healthz', (_req, res) => res.json({ ok: true, sections: catalog().length }));
+app.get('/healthz', async (_req, res) => {
+  res.set('Cache-Control', 'no-store').json({ ok: true, sections: catalog().length, config: await configReport() });
+});
 
 // ---- Public: catalog and previews ----------------------------------------
 
