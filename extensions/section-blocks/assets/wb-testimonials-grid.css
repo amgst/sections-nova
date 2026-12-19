@@ -1,0 +1,8 @@
+.wb-tcard{position:relative;margin:0;display:flex;flex-direction:column;gap:16px;text-align:left}
+.wb-tcard__mark{position:absolute;top:20px;right:22px;width:36px;height:36px;color:var(--wb-accent,currentColor);opacity:.12}
+.wb-tcard__quote{margin:0;font-size:1.02em;line-height:1.6;flex:1}
+.wb-tcard__quote p{margin:0}
+.wb-tcard__who{display:flex;align-items:center;gap:12px}
+.wb-tcard__who strong{display:block;font-weight:600}.wb-tcard__who small{display:block;opacity:.6;font-size:.85em}
+.wb-tcard__avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}
+.wb-tcard__initial{display:grid;place-items:center;background:var(--wb-accent,#111);color:#fff;font-weight:700}

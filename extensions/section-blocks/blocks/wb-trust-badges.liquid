@@ -1,0 +1,51 @@
+{%- comment -%} Generated, edit sections/trust-badges {%- endcomment -%}
+{{ 'wb-base.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'wb-base.js' | asset_url }}" defer></script>
+{%- liquid
+  assign s = block.settings
+  assign uid = block.id
+-%}
+{% style %}
+  #wb-{{ uid }} { {%- if s.bg_color != blank -%}--wb-bg: {{ s.bg_color }};{%- endif -%} {%- if s.text_color != blank -%}--wb-text: {{ s.text_color }};{%- endif -%} {%- if s.accent_color != blank -%}--wb-accent: {{ s.accent_color }};{%- endif -%} --wb-pt: {{ s.padding_top | times: 0.6 | round }}px; --wb-pb: {{ s.padding_bottom | times: 0.6 | round }}px; --wb-body: {{ s.body_size | times: 0.94 | round: 1 }}px; }
+  @media screen and (min-width: 750px) { #wb-{{ uid }} { --wb-pt: {{ s.padding_top }}px; --wb-pb: {{ s.padding_bottom }}px; --wb-body: {{ s.body_size }}px; } }
+{% endstyle %}
+<wb-section id="wb-{{ uid }}" class="wb-s wb-trust-badges" data-anim="{{ s.animation }}" {{ block.shopify_attributes }}>
+<div class="wb-s__inner">
+{%- liquid
+assign wb_n = 0
+for wb_i in (1..4)
+assign wb_k = 'icon_' | append: wb_i
+assign b_icon = s[wb_k]
+assign wb_k = 'title_' | append: wb_i
+assign b_title = s[wb_k]
+assign wb_k = 'text_' | append: wb_i
+assign b_text = s[wb_k]
+if b_title != blank
+assign wb_n = wb_n | plus: 1
+endif
+endfor
+-%}
+<ul class="wb-tb wb-tb--{{ s.layout }}{% if s.dividers %} wb-tb--div{% endif %}" role="list" style="--wb-icon: {{ s.icon_size }}px; --n: {{ wb_n }}">
+{%- assign wb_c = 0 -%}
+{%- for wb_i in (1..4) -%}
+{%- liquid
+assign wb_k = 'icon_' | append: wb_i
+assign b_icon = s[wb_k]
+assign wb_k = 'title_' | append: wb_i
+assign b_title = s[wb_k]
+assign wb_k = 'text_' | append: wb_i
+assign b_text = s[wb_k]
+-%}
+{%- if b_title != blank -%}
+{%- assign wb_c = wb_c | plus: 1 -%}{%- assign wb_c0 = wb_c | minus: 1 -%}
+<li class="wb-tb__item wb-anim" style="--i:{{ wb_c0 }}">
+{%- if b_icon != 'none' -%}{%- assign icon_name = b_icon -%}<span class="wb-tb__icon">{% render 'wb-icon', icon_name: icon_name %}</span>{%- endif -%}
+<span class="wb-tb__copy"><strong>{{ b_title }}</strong>{%- if b_text != blank -%}<small>{{ b_text }}</small>{%- endif -%}</span>
+</li>
+{%- endif -%}{%- endfor -%}
+</ul>
+</div>
+</wb-section>
+{% schema %}
+{"name":"Trust badges","target":"section","settings":[{"type":"header","content":"t:s.0"},{"type":"select","id":"layout","label":"t:s.20","default":"row","options":[{"value":"row","label":"t:s.5u"},{"value":"stack","label":"t:s.5v"}]},{"type":"checkbox","id":"dividers","label":"t:s.51","default":true},{"type":"range","id":"icon_size","label":"t:s.3b","min":16,"max":48,"step":2,"unit":"px","default":26},{"type":"header","content":"t:s.9"},{"type":"select","id":"icon_1","label":"t:s.3c","options":[{"value":"none","label":"t:s.x"},{"value":"truck","label":"t:s.3d"},{"value":"return","label":"t:s.3e"},{"value":"shield","label":"t:s.3f"},{"value":"leaf","label":"t:s.3g"},{"value":"star","label":"t:s.3h"},{"value":"heart","label":"t:s.3i"},{"value":"gift","label":"t:s.3j"},{"value":"chat","label":"t:s.3k"},{"value":"clock","label":"t:s.3l"},{"value":"check","label":"t:s.3m"},{"value":"sparkle","label":"t:s.3n"},{"value":"globe","label":"t:s.3o"},{"value":"lock","label":"t:s.3p"},{"value":"card","label":"t:s.3a"},{"value":"box","label":"t:s.3q"},{"value":"phone","label":"t:s.3r"}],"default":"truck"},{"type":"text","id":"title_1","label":"t:s.3s","default":"Free shipping"},{"type":"text","id":"text_1","label":"t:s.a","default":"On orders over $50"},{"type":"select","id":"icon_2","label":"t:s.3t","options":[{"value":"none","label":"t:s.x"},{"value":"truck","label":"t:s.3d"},{"value":"return","label":"t:s.3e"},{"value":"shield","label":"t:s.3f"},{"value":"leaf","label":"t:s.3g"},{"value":"star","label":"t:s.3h"},{"value":"heart","label":"t:s.3i"},{"value":"gift","label":"t:s.3j"},{"value":"chat","label":"t:s.3k"},{"value":"clock","label":"t:s.3l"},{"value":"check","label":"t:s.3m"},{"value":"sparkle","label":"t:s.3n"},{"value":"globe","label":"t:s.3o"},{"value":"lock","label":"t:s.3p"},{"value":"card","label":"t:s.3a"},{"value":"box","label":"t:s.3q"},{"value":"phone","label":"t:s.3r"}],"default":"return"},{"type":"text","id":"title_2","label":"t:s.3u","default":"Easy returns"},{"type":"text","id":"text_2","label":"t:s.c","default":"30 days to change your mind"},{"type":"select","id":"icon_3","label":"t:s.3v","options":[{"value":"none","label":"t:s.x"},{"value":"truck","label":"t:s.3d"},{"value":"return","label":"t:s.3e"},{"value":"shield","label":"t:s.3f"},{"value":"leaf","label":"t:s.3g"},{"value":"star","label":"t:s.3h"},{"value":"heart","label":"t:s.3i"},{"value":"gift","label":"t:s.3j"},{"value":"chat","label":"t:s.3k"},{"value":"clock","label":"t:s.3l"},{"value":"check","label":"t:s.3m"},{"value":"sparkle","label":"t:s.3n"},{"value":"globe","label":"t:s.3o"},{"value":"lock","label":"t:s.3p"},{"value":"card","label":"t:s.3a"},{"value":"box","label":"t:s.3q"},{"value":"phone","label":"t:s.3r"}],"default":"lock"},{"type":"text","id":"title_3","label":"t:s.3w","default":"Secure checkout"},{"type":"text","id":"text_3","label":"t:s.e","default":"Encrypted and protected"},{"type":"select","id":"icon_4","label":"t:s.3x","options":[{"value":"none","label":"t:s.x"},{"value":"truck","label":"t:s.3d"},{"value":"return","label":"t:s.3e"},{"value":"shield","label":"t:s.3f"},{"value":"leaf","label":"t:s.3g"},{"value":"star","label":"t:s.3h"},{"value":"heart","label":"t:s.3i"},{"value":"gift","label":"t:s.3j"},{"value":"chat","label":"t:s.3k"},{"value":"clock","label":"t:s.3l"},{"value":"check","label":"t:s.3m"},{"value":"sparkle","label":"t:s.3n"},{"value":"globe","label":"t:s.3o"},{"value":"lock","label":"t:s.3p"},{"value":"card","label":"t:s.3a"},{"value":"box","label":"t:s.3q"},{"value":"phone","label":"t:s.3r"}],"default":"chat"},{"type":"text","id":"title_4","label":"t:s.3y","default":"Real support"},{"type":"text","id":"text_4","label":"t:s.g","default":"Humans, 7 days a week"},{"type":"header","content":"t:s.m"},{"type":"range","id":"padding_top","label":"t:s.n","min":0,"max":200,"step":4,"unit":"px","default":28},{"type":"range","id":"padding_bottom","label":"t:s.o","min":0,"max":200,"step":4,"unit":"px","default":28},{"type":"header","content":"t:s.q"},{"type":"color","id":"bg_color","label":"t:s.r","default":"#f5f5f4"},{"type":"color","id":"text_color","label":"t:s.s"},{"type":"color","id":"accent_color","label":"t:s.t","info":"t:s.u"},{"type":"range","id":"body_size","label":"t:s.5","min":12,"max":28,"step":1,"unit":"px","default":14},{"type":"header","content":"t:s.v"},{"type":"select","id":"animation","label":"t:s.w","default":"fade","options":[{"value":"none","label":"t:s.x"},{"value":"fade-up","label":"t:s.y"},{"value":"fade","label":"t:s.z"},{"value":"zoom","label":"t:s.10"}]}],"stylesheet":"wb-trust-badges.css"}
+{% endschema %}

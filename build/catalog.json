@@ -14,7 +14,7 @@
       "announcement",
       "ticker"
     ],
-    "appBlock": false,
+    "appBlock": true,
     "settingCount": 35
   },
   {
@@ -51,7 +51,7 @@
       "categories",
       "navigation"
     ],
-    "appBlock": false,
+    "appBlock": true,
     "settingCount": 36
   },
   {
@@ -123,7 +123,7 @@
       "accordion",
       "seo"
     ],
-    "appBlock": false,
+    "appBlock": true,
     "settingCount": 36
   },
   {
@@ -159,7 +159,7 @@
       "icons",
       "benefits"
     ],
-    "appBlock": false,
+    "appBlock": true,
     "settingCount": 37
   },
   {
@@ -301,7 +301,7 @@
       "trust",
       "social proof"
     ],
-    "appBlock": false,
+    "appBlock": true,
     "settingCount": 34
   },
   {
@@ -391,7 +391,7 @@
       "counter",
       "animation"
     ],
-    "appBlock": false,
+    "appBlock": true,
     "settingCount": 33
   },
   {
@@ -409,7 +409,7 @@
       "how it works",
       "timeline"
     ],
-    "appBlock": false,
+    "appBlock": true,
     "settingCount": 34
   },
   {
@@ -445,7 +445,7 @@
       "testimonials",
       "social proof"
     ],
-    "appBlock": false,
+    "appBlock": true,
     "settingCount": 35
   },
   {
@@ -464,7 +464,7 @@
       "shipping",
       "conversion"
     ],
-    "appBlock": false,
+    "appBlock": true,
     "settingCount": 32
   },
   {

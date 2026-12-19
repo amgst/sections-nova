@@ -1,0 +1,45 @@
+{%- comment -%} Generated, edit sections/logo-cloud {%- endcomment -%}
+{{ 'wb-base.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'wb-base.js' | asset_url }}" defer></script>
+{%- liquid
+  assign s = block.settings
+  assign uid = block.id
+-%}
+{% style %}
+  #wb-{{ uid }} { {%- if s.bg_color != blank -%}--wb-bg: {{ s.bg_color }};{%- endif -%} {%- if s.text_color != blank -%}--wb-text: {{ s.text_color }};{%- endif -%} --wb-pt: {{ s.padding_top | times: 0.6 | round }}px; --wb-pb: {{ s.padding_bottom | times: 0.6 | round }}px; }
+  @media screen and (min-width: 750px) { #wb-{{ uid }} { --wb-pt: {{ s.padding_top }}px; --wb-pb: {{ s.padding_bottom }}px; --wb-h: {{ s.heading_size }}px; } }
+{% endstyle %}
+<wb-section id="wb-{{ uid }}" class="wb-s wb-logo-cloud wb-align--{{ s.content_align }}" data-anim="{{ s.animation }}" {{ block.shopify_attributes }}>
+<div class="wb-s__inner">
+{%- if s.heading != blank -%}<p class="wb-logos__title wb-anim">{{ s.heading }}</p>{%- endif -%}
+{%- capture logos -%}
+{%- assign wb_c = 0 -%}
+{%- for wb_i in (1..6) -%}
+{%- liquid
+assign wb_k = 'image_' | append: wb_i
+assign b_image = s[wb_k]
+assign wb_k = 'name_' | append: wb_i
+assign b_name = s[wb_k]
+-%}
+{%- if b_name != blank or b_image != blank -%}
+{%- assign wb_c = wb_c | plus: 1 -%}{%- assign wb_c0 = wb_c | minus: 1 -%}
+<li class="wb-logos__item">
+{%- if b_link != blank -%}<a href="{{ b_link }}" aria-label="{{ b_name | escape }}">{%- endif -%}
+{%- if b_image != blank -%}
+{{ b_image | image_url: height: 180 | image_tag: loading: 'lazy', alt: b_name }}
+{%- else -%}
+<span class="wb-logos__name">{{ b_name }}</span>
+{%- endif -%}
+{%- if b_link != blank -%}</a>{%- endif -%}
+</li>
+{%- endif -%}{%- endfor -%}
+{%- endcapture -%}
+<div class="wb-logos{% if s.grayscale %} wb-logos--gray{% endif %}{% if s.marquee %} wb-logos--marquee{% endif %} wb-anim" style="--i:1;--logo-h: {{ s.logo_height }}px; --speed: {{ s.marquee_speed | default: 35 }}s;">
+<ul class="wb-logos__list" role="list">{{ logos }}</ul>
+{%- if s.marquee -%}<ul class="wb-logos__list" role="list" aria-hidden="true">{{ logos }}</ul>{%- endif -%}
+</div>
+</div>
+</wb-section>
+{% schema %}
+{"name":"Logo cloud","target":"section","settings":[{"type":"header","content":"t:s.0"},{"type":"text","id":"heading","label":"t:s.11","default":"As seen in"},{"type":"range","id":"logo_height","label":"t:s.4e","min":20,"max":90,"step":2,"unit":"px","default":36},{"type":"checkbox","id":"grayscale","label":"t:s.4f","default":true},{"type":"checkbox","id":"marquee","label":"t:s.4g","default":false},{"type":"range","id":"marquee_speed","label":"t:s.4h","min":10,"max":80,"step":5,"unit":"s","default":35,"visible_if":"{{ block.settings.marquee }}"},{"type":"header","content":"t:s.9"},{"type":"image_picker","id":"image_1","label":"t:s.4i"},{"type":"text","id":"name_1","label":"t:s.4j","default":"Vogue"},{"type":"image_picker","id":"image_2","label":"t:s.4k"},{"type":"text","id":"name_2","label":"t:s.4l","default":"The Guardian"},{"type":"image_picker","id":"image_3","label":"t:s.4m"},{"type":"text","id":"name_3","label":"t:s.4n","default":"Forbes"},{"type":"image_picker","id":"image_4","label":"t:s.4o"},{"type":"text","id":"name_4","label":"t:s.4p","default":"Elle"},{"type":"image_picker","id":"image_5","label":"t:s.4q"},{"type":"text","id":"name_5","label":"t:s.4r","default":"Wired"},{"type":"image_picker","id":"image_6","label":"t:s.4s"},{"type":"text","id":"name_6","label":"t:s.4t"},{"type":"header","content":"t:s.m"},{"type":"range","id":"padding_top","label":"t:s.n","min":0,"max":200,"step":4,"unit":"px","default":40},{"type":"range","id":"padding_bottom","label":"t:s.o","min":0,"max":200,"step":4,"unit":"px","default":40},{"type":"select","id":"content_align","label":"t:s.3z","default":"center","options":[{"value":"left","label":"t:s.3"},{"value":"center","label":"t:s.40"},{"value":"right","label":"t:s.4"}]},{"type":"header","content":"t:s.q"},{"type":"color","id":"bg_color","label":"t:s.r"},{"type":"color","id":"text_color","label":"t:s.s"},{"type":"range","id":"heading_size","label":"t:s.1r","min":16,"max":120,"step":2,"unit":"px","default":16},{"type":"header","content":"t:s.v"},{"type":"select","id":"animation","label":"t:s.w","default":"fade-up","options":[{"value":"none","label":"t:s.x"},{"value":"fade-up","label":"t:s.y"},{"value":"fade","label":"t:s.z"},{"value":"zoom","label":"t:s.10"}]}],"stylesheet":"wb-logo-cloud.css"}
+{% endschema %}

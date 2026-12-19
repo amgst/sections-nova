@@ -5,6 +5,7 @@
   "tier": "free",
   "version": "1.0.0",
   "description": "Press mentions, retailers or partner logos in a tidy row or a smooth endless scroll.",
+  "appBlock": {"slots": 6, "keys": ["name", "image"], "fields": ["image", "name"], "shared": ["padding_top", "padding_bottom", "content_align", "bg_color", "text_color", "heading_size", "animation"]},
   "tags": [
     "logos",
     "press",

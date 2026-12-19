@@ -1,0 +1,56 @@
+{%- comment -%} Generated, edit sections/stats-counter {%- endcomment -%}
+{{ 'wb-base.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'wb-base.js' | asset_url }}" defer></script>
+{%- liquid
+  assign s = block.settings
+  assign uid = block.id
+-%}
+{% style %}
+  #wb-{{ uid }} { {%- if s.bg_color != blank -%}--wb-bg: {{ s.bg_color }};{%- endif -%} {%- if s.text_color != blank -%}--wb-text: {{ s.text_color }};{%- endif -%} --wb-pt: {{ s.padding_top | times: 0.6 | round }}px; --wb-pb: {{ s.padding_bottom | times: 0.6 | round }}px; }
+  @media screen and (min-width: 750px) { #wb-{{ uid }} { --wb-pt: {{ s.padding_top }}px; --wb-pb: {{ s.padding_bottom }}px; } }
+{% endstyle %}
+<wb-section id="wb-{{ uid }}" class="wb-s wb-stats-counter wb-align--{{ s.content_align }}" {{ block.shopify_attributes }}>
+<div class="wb-s__inner">
+{%- liquid
+assign wb_n = 0
+for wb_i in (1..4)
+assign wb_k = 'prefix_' | append: wb_i
+assign b_prefix = s[wb_k]
+assign wb_k = 'value_' | append: wb_i
+assign b_value = s[wb_k]
+assign wb_k = 'suffix_' | append: wb_i
+assign b_suffix = s[wb_k]
+assign wb_k = 'label_' | append: wb_i
+assign b_label = s[wb_k]
+if b_label != blank
+assign wb_n = wb_n | plus: 1
+endif
+endfor
+-%}
+{%- if s.heading != blank -%}<div class="wb-head"><h2 class="wb-heading wb-anim">{{ s.heading }}</h2></div>{%- endif -%}
+<div class="wb-stats{% if s.dividers %} wb-stats--div{% endif %}" style="--num: {{ s.number_size }}px; --n: {{ wb_n }}">
+{%- assign wb_c = 0 -%}
+{%- for wb_i in (1..4) -%}
+{%- liquid
+assign wb_k = 'prefix_' | append: wb_i
+assign b_prefix = s[wb_k]
+assign wb_k = 'value_' | append: wb_i
+assign b_value = s[wb_k]
+assign wb_k = 'suffix_' | append: wb_i
+assign b_suffix = s[wb_k]
+assign wb_k = 'label_' | append: wb_i
+assign b_label = s[wb_k]
+-%}
+{%- if b_label != blank -%}
+{%- assign wb_c = wb_c | plus: 1 -%}{%- assign wb_c0 = wb_c | minus: 1 -%}
+<div class="wb-stats__item wb-anim" style="--i:{{ wb_c0 }}">
+<p class="wb-stats__num">{{ b_prefix }}<span{% if s.count_up %} data-wb-count="{{ b_value }}"{% endif %}>{{ b_value }}</span>{{ b_suffix }}</p>
+<p class="wb-stats__label">{{ b_label }}</p>
+</div>
+{%- endif -%}{%- endfor -%}
+</div>
+</div>
+</wb-section>
+{% schema %}
+{"name":"Stats counter","target":"section","settings":[{"type":"header","content":"t:s.0"},{"type":"text","id":"heading","label":"t:s.11","default":"Numbers we're proud of"},{"type":"range","id":"number_size","label":"t:s.4z","min":28,"max":96,"step":2,"unit":"px","default":56},{"type":"checkbox","id":"count_up","label":"t:s.50","default":true},{"type":"checkbox","id":"dividers","label":"t:s.51","default":false},{"type":"header","content":"t:s.9"},{"type":"text","id":"prefix_1","label":"t:s.52"},{"type":"number","id":"value_1","label":"t:s.53","default":120},{"type":"text","id":"suffix_1","label":"t:s.54","default":"k+"},{"type":"text","id":"label_1","label":"t:s.1g","default":"Orders shipped"},{"type":"text","id":"prefix_2","label":"t:s.55"},{"type":"number","id":"value_2","label":"t:s.56","default":4.9},{"type":"text","id":"suffix_2","label":"t:s.57","default":"/5"},{"type":"text","id":"label_2","label":"t:s.1j","default":"Average rating"},{"type":"text","id":"prefix_3","label":"t:s.58"},{"type":"number","id":"value_3","label":"t:s.59","default":38},{"type":"text","id":"suffix_3","label":"t:s.5a"},{"type":"text","id":"label_3","label":"t:s.1m","default":"Countries"},{"type":"text","id":"prefix_4","label":"t:s.5b"},{"type":"number","id":"value_4","label":"t:s.5c","default":12},{"type":"text","id":"suffix_4","label":"t:s.5d","default":" yrs"},{"type":"text","id":"label_4","label":"t:s.1p","default":"In business"},{"type":"header","content":"t:s.m"},{"type":"range","id":"padding_top","label":"t:s.n","min":0,"max":200,"step":4,"unit":"px","default":64},{"type":"range","id":"padding_bottom","label":"t:s.o","min":0,"max":200,"step":4,"unit":"px","default":64},{"type":"select","id":"content_align","label":"t:s.3z","default":"center","options":[{"value":"left","label":"t:s.3"},{"value":"center","label":"t:s.40"},{"value":"right","label":"t:s.4"}]},{"type":"header","content":"t:s.q"},{"type":"color","id":"bg_color","label":"t:s.r","default":"#111111"},{"type":"color","id":"text_color","label":"t:s.s","default":"#ffffff"}],"stylesheet":"wb-stats-counter.css","javascript":"wb-stats-counter.js"}
+{% endschema %}

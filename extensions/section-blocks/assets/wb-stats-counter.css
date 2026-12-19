@@ -1,0 +1,6 @@
+.wb-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}
+@media screen and (min-width:750px){.wb-stats{grid-template-columns:repeat(var(--n,4),minmax(0,1fr))}}
+.wb-stats__item{text-align:var(--wb-align,center)}
+.wb-stats--div .wb-stats__item+.wb-stats__item{border-left:1px solid rgba(127,127,127,.3)}
+.wb-stats__num{margin:0;font-family:var(--wb-h-font,inherit);font-weight:700;font-size:clamp(28px,calc(var(--num,56px) * .65),var(--num,56px));line-height:1;letter-spacing:-.03em;color:var(--wb-accent,inherit);font-variant-numeric:tabular-nums}
+.wb-stats__label{margin:.6em 0 0;opacity:.8}

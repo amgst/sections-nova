@@ -5,6 +5,7 @@
   "tier": "free",
   "version": "1.0.0",
   "description": "Show your benefits with icons or images in a responsive grid of plain, card or outlined tiles.",
+  "appBlock": {"slots": 4, "keys": ["title"], "fields": ["icon", "title", "text"], "omit": ["columns_mobile", "tile_align"], "shared": ["padding_top", "padding_bottom", "content_align", "bg_color", "text_color", "accent_color", "heading_size"]},
   "tags": ["popular", "features", "icons", "benefits"],
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Why customers love us" },

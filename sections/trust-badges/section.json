@@ -5,6 +5,7 @@
   "tier": "free",
   "version": "1.0.0",
   "description": "A compact row of reassurance badges like free shipping, secure checkout and easy returns.",
+  "appBlock": {"slots": 4, "keys": ["title"], "shared": ["padding_top", "padding_bottom", "bg_color", "text_color", "accent_color", "body_size", "animation"]},
   "tags": ["popular", "trust", "icons", "shipping", "conversion"],
   "settings": [
     {

@@ -1,4 +1,4 @@
-{%- comment -%} Sectionova · wb-newsletter-signup v1.0.0 (app block) · generated from sections/newsletter-signup/, edit the source and run npm run build {%- endcomment -%}
+{%- comment -%} Generated, edit sections/newsletter-signup {%- endcomment -%}
 {{ 'wb-base.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'wb-base.js' | asset_url }}" defer></script>
 {%- liquid
@@ -12,293 +12,31 @@
 <wb-section id="wb-{{ uid }}" class="wb-s wb-newsletter-signup wb-s--{{ s.section_width }} wb-btns--{{ s.button_style }}" data-anim="{{ s.animation }}" {{ block.shopify_attributes }}>
 <div class="wb-s__inner">
 <div class="wb-nl wb-nl--{{ s.layout | default: 'center' }}">
-  <div class="wb-nl__copy">
-    {%- if s.eyebrow != blank -%}<p class="wb-eyebrow wb-anim">{{ s.eyebrow }}</p>{%- endif -%}
-    {%- if s.heading != blank -%}<h2 class="wb-heading wb-anim" style="--i:1">{{ s.heading }}</h2>{%- endif -%}
-    {%- if s.text != blank -%}<div class="wb-text wb-anim" style="--i:2">{{ s.text }}</div>{%- endif -%}
-  </div>
-  <div class="wb-nl__form wb-anim" style="--i:3">
-    {%- assign nl_form_id = 'wb-nl-' | append: uid -%}
-    {%- form 'customer', id: nl_form_id, class: 'wb-nl__f' -%}
-      <input type="hidden" name="contact[tags]" value="newsletter">
-      {%- if form.posted_successfully? -%}
-        <p class="wb-nl__msg" role="status">{{ s.success_message }}</p>
-      {%- else -%}
-        <div class="wb-nl__row">
-          <label class="wb-sr" for="wb-nl-email-{{ uid }}">{{ s.placeholder | default: 'Email' }}</label>
-          <input id="wb-nl-email-{{ uid }}" class="wb-nl__input" type="email" name="contact[email]" autocomplete="email" required placeholder="{{ s.placeholder | default: 'Email' }}">
-          <button type="submit" class="wb-btn">{{ s.button_label | default: 'Subscribe' }}</button>
-        </div>
-        {%- if form.errors -%}<p class="wb-nl__msg wb-nl__msg--error" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>{%- endif -%}
-      {%- endif -%}
-      {%- if s.disclaimer != blank -%}<p class="wb-nl__fine">{{ s.disclaimer }}</p>{%- endif -%}
-    {%- endform -%}
-  </div>
+<div class="wb-nl__copy">
+{%- if s.eyebrow != blank -%}<p class="wb-eyebrow wb-anim">{{ s.eyebrow }}</p>{%- endif -%}
+{%- if s.heading != blank -%}<h2 class="wb-heading wb-anim" style="--i:1">{{ s.heading }}</h2>{%- endif -%}
+{%- if s.text != blank -%}<div class="wb-text wb-anim" style="--i:2">{{ s.text }}</div>{%- endif -%}
+</div>
+<div class="wb-nl__form wb-anim" style="--i:3">
+{%- assign nl_form_id = 'wb-nl-' | append: uid -%}
+{%- form 'customer', id: nl_form_id, class: 'wb-nl__f' -%}
+<input type="hidden" name="contact[tags]" value="newsletter">
+{%- if form.posted_successfully? -%}
+<p class="wb-nl__msg" role="status">{{ s.success_message }}</p>
+{%- else -%}
+<div class="wb-nl__row">
+<label class="wb-sr" for="wb-nl-email-{{ uid }}">{{ s.placeholder | default: 'Email' }}</label>
+<input id="wb-nl-email-{{ uid }}" class="wb-nl__input" type="email" name="contact[email]" autocomplete="email" required placeholder="{{ s.placeholder | default: 'Email' }}">
+<button type="submit" class="wb-btn">{{ s.button_label | default: 'Subscribe' }}</button>
+</div>
+{%- if form.errors -%}<p class="wb-nl__msg wb-nl__msg--error" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>{%- endif -%}
+{%- endif -%}
+{%- if s.disclaimer != blank -%}<p class="wb-nl__fine">{{ s.disclaimer }}</p>{%- endif -%}
+{%- endform -%}
+</div>
 </div>
 </div>
 </wb-section>
 {% schema %}
-{
-  "name": "Newsletter Signup",
-  "target": "section",
-  "settings": [
-    {
-      "type": "header",
-      "content": "Content"
-    },
-    {
-      "type": "text",
-      "id": "eyebrow",
-      "label": "Small label",
-      "default": "Join the list"
-    },
-    {
-      "type": "text",
-      "id": "heading",
-      "label": "Heading",
-      "default": "Get 10% off your first order"
-    },
-    {
-      "type": "richtext",
-      "id": "text",
-      "label": "Text",
-      "default": "<p>New arrivals, early access and members-only offers. No spam.</p>"
-    },
-    {
-      "type": "text",
-      "id": "placeholder",
-      "label": "Email placeholder",
-      "default": "Your email address"
-    },
-    {
-      "type": "text",
-      "id": "button_label",
-      "label": "Button label",
-      "default": "Subscribe"
-    },
-    {
-      "type": "text",
-      "id": "success_message",
-      "label": "Success message",
-      "default": "Thanks for subscribing! Check your inbox."
-    },
-    {
-      "type": "text",
-      "id": "disclaimer",
-      "label": "Small print",
-      "default": "You can unsubscribe at any time."
-    },
-    {
-      "type": "select",
-      "id": "layout",
-      "label": "Layout",
-      "default": "center",
-      "options": [
-        {
-          "value": "center",
-          "label": "Centered"
-        },
-        {
-          "value": "split",
-          "label": "Text left, form right"
-        }
-      ]
-    },
-    {
-      "type": "header",
-      "content": "Spacing & layout"
-    },
-    {
-      "type": "range",
-      "id": "padding_top",
-      "label": "Padding top",
-      "min": 0,
-      "max": 200,
-      "step": 4,
-      "unit": "px",
-      "default": 64
-    },
-    {
-      "type": "range",
-      "id": "padding_bottom",
-      "label": "Padding bottom",
-      "min": 0,
-      "max": 200,
-      "step": 4,
-      "unit": "px",
-      "default": 64
-    },
-    {
-      "type": "range",
-      "id": "padding_top_mobile",
-      "label": "Padding top — mobile",
-      "min": 0,
-      "max": 160,
-      "step": 4,
-      "unit": "px",
-      "default": 40
-    },
-    {
-      "type": "range",
-      "id": "padding_bottom_mobile",
-      "label": "Padding bottom — mobile",
-      "min": 0,
-      "max": 160,
-      "step": 4,
-      "unit": "px",
-      "default": 40
-    },
-    {
-      "type": "range",
-      "id": "margin_top",
-      "label": "Margin top",
-      "min": 0,
-      "max": 160,
-      "step": 4,
-      "unit": "px",
-      "default": 0
-    },
-    {
-      "type": "range",
-      "id": "margin_bottom",
-      "label": "Margin bottom",
-      "min": 0,
-      "max": 160,
-      "step": 4,
-      "unit": "px",
-      "default": 0
-    },
-    {
-      "type": "select",
-      "id": "section_width",
-      "label": "Section width",
-      "default": "full",
-      "options": [
-        {
-          "value": "full",
-          "label": "Full width background"
-        },
-        {
-          "value": "boxed",
-          "label": "Boxed"
-        },
-        {
-          "value": "edge",
-          "label": "Edge to edge content"
-        }
-      ]
-    },
-    {
-      "type": "range",
-      "id": "max_width",
-      "label": "Content max width",
-      "min": 600,
-      "max": 1800,
-      "step": 20,
-      "unit": "px",
-      "default": 1100
-    },
-    {
-      "type": "header",
-      "content": "Colors, text & buttons"
-    },
-    {
-      "type": "color",
-      "id": "bg_color",
-      "label": "Background",
-      "default": "#f4f1ec"
-    },
-    {
-      "type": "color",
-      "id": "text_color",
-      "label": "Text"
-    },
-    {
-      "type": "color",
-      "id": "accent_color",
-      "label": "Accent",
-      "info": "Used for buttons, labels and highlights.",
-      "default": "#111111"
-    },
-    {
-      "type": "range",
-      "id": "heading_size",
-      "label": "Heading size",
-      "min": 16,
-      "max": 120,
-      "step": 2,
-      "unit": "px",
-      "default": 40
-    },
-    {
-      "type": "range",
-      "id": "heading_size_mobile",
-      "label": "Heading size — mobile",
-      "min": 14,
-      "max": 80,
-      "step": 2,
-      "unit": "px",
-      "default": 28
-    },
-    {
-      "type": "select",
-      "id": "button_style",
-      "label": "Button style",
-      "default": "fill",
-      "options": [
-        {
-          "value": "fill",
-          "label": "Filled"
-        },
-        {
-          "value": "outline",
-          "label": "Outline"
-        },
-        {
-          "value": "link",
-          "label": "Text link"
-        }
-      ]
-    },
-    {
-      "type": "range",
-      "id": "button_radius",
-      "label": "Button roundness",
-      "min": 0,
-      "max": 60,
-      "step": 2,
-      "unit": "px",
-      "default": 6
-    },
-    {
-      "type": "header",
-      "content": "Animation & visibility"
-    },
-    {
-      "type": "select",
-      "id": "animation",
-      "label": "Entrance animation",
-      "default": "fade-up",
-      "options": [
-        {
-          "value": "none",
-          "label": "None"
-        },
-        {
-          "value": "fade-up",
-          "label": "Fade up"
-        },
-        {
-          "value": "fade",
-          "label": "Fade in"
-        },
-        {
-          "value": "zoom",
-          "label": "Zoom in"
-        }
-      ]
-    }
-  ],
-  "stylesheet": "wb-newsletter-signup.css"
-}
+{"name":"Newsletter Signup","target":"section","settings":[{"type":"header","content":"t:s.0"},{"type":"text","id":"eyebrow","label":"t:s.1s","default":"Join the list"},{"type":"text","id":"heading","label":"t:s.11","default":"Get 10% off your first order"},{"type":"richtext","id":"text","label":"t:s.s","default":"<p>New arrivals, early access and members-only offers. No spam.</p>"},{"type":"text","id":"placeholder","label":"t:s.4u","default":"Your email address"},{"type":"text","id":"button_label","label":"t:s.1y","default":"Subscribe"},{"type":"text","id":"success_message","label":"t:s.4v","default":"Thanks for subscribing! Check your inbox."},{"type":"text","id":"disclaimer","label":"t:s.4w","default":"You can unsubscribe at any time."},{"type":"select","id":"layout","label":"t:s.20","default":"center","options":[{"value":"center","label":"t:s.4x"},{"value":"split","label":"t:s.4y"}]},{"type":"header","content":"t:s.m"},{"type":"range","id":"padding_top","label":"t:s.n","min":0,"max":200,"step":4,"unit":"px","default":64},{"type":"range","id":"padding_bottom","label":"t:s.o","min":0,"max":200,"step":4,"unit":"px","default":64},{"type":"range","id":"padding_top_mobile","label":"t:s.24","min":0,"max":160,"step":4,"unit":"px","default":40},{"type":"range","id":"padding_bottom_mobile","label":"t:s.25","min":0,"max":160,"step":4,"unit":"px","default":40},{"type":"range","id":"margin_top","label":"t:s.26","min":0,"max":160,"step":4,"unit":"px","default":0},{"type":"range","id":"margin_bottom","label":"t:s.27","min":0,"max":160,"step":4,"unit":"px","default":0},{"type":"select","id":"section_width","label":"t:s.28","default":"full","options":[{"value":"full","label":"t:s.29"},{"value":"boxed","label":"t:s.2a"},{"value":"edge","label":"t:s.2b"}]},{"type":"range","id":"max_width","label":"t:s.2c","min":600,"max":1800,"step":20,"unit":"px","default":1100},{"type":"header","content":"t:s.q"},{"type":"color","id":"bg_color","label":"t:s.r","default":"#f4f1ec"},{"type":"color","id":"text_color","label":"t:s.s"},{"type":"color","id":"accent_color","label":"t:s.t","info":"t:s.u","default":"#111111"},{"type":"range","id":"heading_size","label":"t:s.1r","min":16,"max":120,"step":2,"unit":"px","default":40},{"type":"range","id":"heading_size_mobile","label":"t:s.2d","min":14,"max":80,"step":2,"unit":"px","default":28},{"type":"select","id":"button_style","label":"t:s.2e","default":"fill","options":[{"value":"fill","label":"t:s.2f"},{"value":"outline","label":"t:s.2g"},{"value":"link","label":"t:s.2h"}]},{"type":"range","id":"button_radius","label":"t:s.2i","min":0,"max":60,"step":2,"unit":"px","default":6},{"type":"header","content":"t:s.v"},{"type":"select","id":"animation","label":"t:s.w","default":"fade-up","options":[{"value":"none","label":"t:s.x"},{"value":"fade-up","label":"t:s.y"},{"value":"fade","label":"t:s.z"},{"value":"zoom","label":"t:s.10"}]}],"stylesheet":"wb-newsletter-signup.css"}
 {% endschema %}
