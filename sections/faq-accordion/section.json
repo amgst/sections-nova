@@ -4,6 +4,7 @@
   "tier": "free",
   "version": "1.0.0",
   "description": "Answer common questions in a tidy accordion. Adds FAQ structured data so search engines can show your answers.",
+  "appBlock": {"slots": 6, "keys": ["question"], "shared": ["padding_top", "padding_bottom", "bg_color", "text_color", "accent_color", "heading_size"]},
   "tags": ["popular", "faq", "accordion", "seo"],
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Help" },

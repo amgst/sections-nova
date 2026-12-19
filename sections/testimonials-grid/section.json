@@ -5,6 +5,7 @@
   "tier": "free",
   "version": "1.0.0",
   "description": "Customer quotes with star ratings, photos and names in a clean card grid.",
+  "appBlock": {"slots": 3, "keys": ["quote"], "fields": ["rating", "quote", "author", "role"], "shared": ["padding_top", "padding_bottom", "content_align", "bg_color", "text_color", "accent_color", "radius"]},
   "tags": ["popular", "reviews", "testimonials", "social proof"],
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Reviews" },

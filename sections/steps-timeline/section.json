@@ -5,6 +5,7 @@
   "tier": "free",
   "version": "1.0.0",
   "description": "Explain a process in numbered steps, laid out as a row or a vertical timeline.",
+  "appBlock": {"slots": 4, "keys": ["title"], "fields": ["icon", "title", "text"], "shared": ["padding_top", "padding_bottom", "content_align", "bg_color", "text_color", "accent_color", "heading_size"]},
   "tags": ["steps", "process", "how it works", "timeline"],
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Small label", "default": "How it works" },

@@ -37,6 +37,30 @@ extensions/section-blocks/
    and 100 KB of Liquid in total, so they carry a lighter set of the shared
    settings (marked `lite` in `shared-settings.js`).
 
+   A section with blocks (FAQ questions, logos, badges) can be an app block
+   too, because app blocks can't hold blocks of their own: give `appBlock` a
+   setup instead of `true`, and the build turns its items into numbered
+   slots (`question_1`, `answer_1`, `question_2` ...). Empty slots are hidden.
+
+   ```json
+   "appBlock": {
+     "slots": 6,
+     "keys": ["question"],
+     "fields": ["question", "answer"],
+     "shared": ["padding_top", "padding_bottom", "bg_color", "text_color"],
+     "omit": ["layout"]
+   }
+   ```
+
+   `keys` decides when a slot shows (any of them filled in), `fields` which
+   block settings each slot gets (all by default), `shared` which shared
+   settings the block keeps, and `omit` which of the section's own settings
+   it leaves out. The first slots take their defaults from `presetBlocks`.
+
+   To fit the 100 KB cap, app block Liquid is written without indentation,
+   its schema is minified, icons come from one `snippets/wb-icon.liquid`, and
+   setting labels live in `locales/en.default.schema.json` as short `t:` keys.
+
 The build fails if a section breaks a limit (40 settings per section, 25 per
 app block, 30 app blocks, 100 KB of app block Liquid, 256 KB per file) or if
 ids clash. Change `version` in `section.json` whenever you change a section:

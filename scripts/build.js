@@ -95,14 +95,15 @@ function stripLite(setting) {
   return rest;
 }
 
-function sharedSettings(meta, { lite }) {
+function sharedSettings(meta, { lite, only }) {
   const exclude = new Set(meta.exclude || []);
+  const keep = only ? new Set(only) : null;
   const defaults = meta.defaults || {};
   const out = [];
   let lastHeader = null;
   for (const group of GROUPS) {
     const items = group.settings
-      .filter((s) => !exclude.has(s.id) && (!lite || s.lite))
+      .filter((s) => !exclude.has(s.id) && (keep ? keep.has(s.id) : !lite || s.lite))
       .map((s) => {
         const copy = stripLite(s);
         if (Object.prototype.hasOwnProperty.call(defaults, s.id)) copy.default = defaults[s.id];
@@ -124,6 +125,157 @@ function sharedSettings(meta, { lite }) {
 
 function countIds(settings) {
   return settings.filter((s) => s.id).length;
+}
+
+
+// ---- Slot app blocks -------------------------------------------------------
+// App blocks can't hold blocks, so a section whose items are blocks (FAQ
+// questions, logos, badges) gets a fixed number of numbered "slots" in its app
+// block version instead: question_1, answer_1, question_2 ... Empty slots are
+// skipped. Configured in section.json:
+//   "appBlock": { "slots": 6, "keys": ["question"], "fields": ["question", "answer"],
+//                 "shared": ["padding_top", ...], "omit": ["own_setting_id"] }
+// keys: a slot shows when any of these fields is filled in.
+// fields: which block settings each slot gets (default: all of them).
+// shared: which shared settings the app block keeps (default: MINI_SHARED).
+// omit: section settings left out of the app block.
+
+const MINI_SHARED = ['padding_top', 'padding_bottom', 'bg_color', 'text_color', 'accent_color', 'heading_size', 'animation'];
+const NO_DEFAULT_TYPES = new Set(['image_picker', 'collection', 'product', 'url', 'video', 'video_url', 'page', 'blog', 'article', 'link_list']);
+
+function slotSettings(meta, cfg, errors, id) {
+  const blockDef = (meta.blocks || [])[0];
+  if (!blockDef || meta.blocks.length !== 1) {
+    errors.push(`${id}: slot app blocks need exactly one block type`);
+    return { fields: [], settings: [] };
+  }
+  const fieldIds = cfg.fields || blockDef.settings.filter((f) => f.id).map((f) => f.id);
+  const fields = fieldIds.map((fid) => {
+    const f = blockDef.settings.find((x) => x.id === fid);
+    if (!f) errors.push(`${id}: appBlock field "${fid}" is not a ${blockDef.type} setting`);
+    return f;
+  }).filter(Boolean);
+  const keys = new Set(cfg.keys || [fields[0] && fields[0].id]);
+  for (const k of keys) if (!fieldIds.includes(k)) errors.push(`${id}: appBlock key "${k}" must be one of its fields`);
+  const presets = meta.presetBlocks || [];
+  const out = [];
+  for (let i = 1; i <= cfg.slots; i++) {
+    const preset = (presets[i - 1] && presets[i - 1].settings) || null;
+    for (const f of fields) {
+      const { default: def, info, ...rest } = f;
+      const copy = { ...rest, id: `${f.id}_${i}`, label: `${f.label} ${i}` };
+      let value;
+      if (preset && Object.prototype.hasOwnProperty.call(preset, f.id)) value = preset[f.id];
+      else if (!keys.has(f.id) || preset) value = def; // later slots start empty
+      if (NO_DEFAULT_TYPES.has(f.type)) value = undefined;
+      // Empty slots keep only the defaults Shopify needs (ranges, selects).
+      if (!preset && !['range', 'select', 'radio', 'checkbox'].includes(f.type)) value = undefined;
+      if (value !== undefined && value !== '') copy.default = value;
+      out.push(copy);
+    }
+  }
+  return { fields, keys: [...keys], settings: out };
+}
+
+// Splits Liquid into tag tokens and text so for/endfor can be matched.
+function liquidTokens(src) {
+  const re = /{%-?[\s\S]*?-?%}/g;
+  const out = [];
+  let last = 0;
+  let m;
+  while ((m = re.exec(src))) {
+    if (m.index > last) out.push({ text: src.slice(last, m.index) });
+    const name = (m[0].match(/^{%-?\s*(\w+)/) || [])[1];
+    out.push({ text: m[0], tag: name });
+    last = re.lastIndex;
+  }
+  if (last < src.length) out.push({ text: src.slice(last) });
+  return out;
+}
+
+function slotBody(body, cfg, slot) {
+  const n = cfg.slots;
+  const present = slot.keys.map((k) => `b_${k} != blank`).join(' or ');
+  const assigns = (indent) =>
+    slot.fields.map((f) => `${indent}assign wb_k = '${f.id}_' | append: wb_i\n${indent}assign b_${f.id} = s[wb_k]`).join('\n');
+  const prelude = [
+    '{%- liquid',
+    '  assign wb_n = 0',
+    `  for wb_i in (1..${n})`,
+    assigns('    '),
+    `    if ${present}`,
+    '      assign wb_n = wb_n | plus: 1',
+    '    endif',
+    '  endfor',
+    '-%}'
+  ].join('\n');
+
+  const needsCount = /section\.blocks\.size|forloop\.last/.test(body);
+  const tokens = liquidTokens(body);
+  let out = '';
+  for (let i = 0; i < tokens.length; i++) {
+    const t = tokens[i];
+    if (!(t.tag === 'for' && /for\s+block\s+in\s+section\.blocks/.test(t.text))) {
+      out += t.text;
+      continue;
+    }
+    // Find the matching endfor, rewriting only this loop's own level.
+    let depth = 1;
+    let inner = '';
+    let j = i + 1;
+    for (; j < tokens.length; j++) {
+      const u = tokens[j];
+      if (u.tag === 'for') depth++;
+      if (u.tag === 'endfor') depth--;
+      if (depth === 0) break;
+      let text = u.text;
+      if (depth === 1) {
+        text = text
+          .replace(/forloop\.index0/g, 'wb_c0')
+          .replace(/forloop\.index/g, 'wb_c')
+          .replace(/forloop\.first/g, 'wb_c == 1')
+          .replace(/forloop\.last/g, 'wb_c == wb_n');
+      }
+      inner += text;
+    }
+    if (j >= tokens.length) throw new Error('for block in section.blocks has no endfor');
+    inner = inner
+      .replace(/{%-?\s*assign\s+b\s*=\s*block\.settings\s*-?%}/g, '')
+      .replace(/\s*{{\s*block\.shopify_attributes\s*}}/g, '')
+      .replace(/block\.settings\.(\w+)/g, 'b_$1')
+      .replace(/(^|[^\w.])b\.(\w+)/g, '$1b_$2');
+    out += [
+      '{%- assign wb_c = 0 -%}',
+      `{%- for wb_i in (1..${n}) -%}`,
+      '{%- liquid',
+      assigns('  '),
+      '-%}',
+      `{%- if ${present} -%}`,
+      '{%- assign wb_c = wb_c | plus: 1 -%}{%- assign wb_c0 = wb_c | minus: 1 -%}'
+    ].join('\n') + inner + '{%- endif -%}{%- endfor -%}';
+    i = j;
+  }
+  out = out.replace(/section\.blocks\.size/g, 'wb_n');
+  if (/section\.blocks|block\.settings/.test(out)) throw new Error('block references left after slot rewrite');
+  return needsCount ? prelude + '\n' + out : out;
+}
+
+// App block labels go into the extension's schema locale file as short
+// t: keys. Locale files don't count toward the 100 KB Liquid cap; the labels
+// merchants see are unchanged.
+const schemaStrings = new Map();
+function tKey(text) {
+  if (typeof text !== 'string' || !text) return text;
+  if (!schemaStrings.has(text)) schemaStrings.set(text, schemaStrings.size.toString(36));
+  return `t:s.${schemaStrings.get(text)}`;
+}
+function translateSettings(settings) {
+  return settings.map((st) => {
+    const copy = { ...st };
+    for (const k of ['label', 'info', 'content']) if (copy[k]) copy[k] = tKey(copy[k]);
+    if (Array.isArray(copy.options)) copy.options = copy.options.map((o) => ({ ...o, label: tKey(o.label) }));
+    return copy;
+  });
 }
 
 function header(meta, id, kind) {
@@ -186,21 +338,37 @@ function buildThemeSection(id, meta, body, css, js) {
   return { liquid, settingCount: countIds(settings), settings };
 }
 
-function buildAppBlock(id, meta, body, hasCss, hasJs) {
-  const own = ownSettings(meta, { lite: true });
-  const shared = sharedSettings(meta, { lite: true });
-  const settings = [...(own.length ? [{ type: 'header', content: 'Content' }, ...own] : []), ...shared].map((s) =>
+function buildAppBlock(id, meta, body, hasCss, hasJs, errors) {
+  const cfg = typeof meta.appBlock === 'object' ? meta.appBlock : null;
+  const omit = new Set((cfg && cfg.omit) || []);
+  const own = ownSettings(meta, { lite: true }).filter((s) => !omit.has(s.id));
+  const shared = sharedSettings(meta, { lite: true, only: cfg ? cfg.shared || MINI_SHARED : null });
+  let items = [];
+  if (cfg) {
+    const slot = slotSettings(meta, cfg, errors, id);
+    items = [{ type: 'header', content: 'Items' }, ...slot.settings];
+    try {
+      body = slotBody(body, cfg, slot);
+    } catch (err) {
+      errors.push(`${id}: ${err.message}`);
+    }
+  }
+  // Icons live in one shared snippet so each block doesn't carry its own copy.
+  body = body.split(iconsLiquid).join("{% render 'wb-icon', icon_name: icon_name %}");
+  const settings = [...(own.length ? [{ type: 'header', content: 'Content' }, ...own] : []), ...items, ...shared].map((s) =>
     s.visible_if ? { ...s, visible_if: s.visible_if.replace(/section\.settings/g, 'block.settings') } : s
   );
   const ids = new Set(settings.filter((s) => s.id).map((s) => s.id));
   const has = (sid) => ids.has(sid);
 
-  const schema = { name: meta.schemaName || meta.name, target: 'section', settings };
+  const schema = { name: meta.schemaName || meta.name, target: 'section', settings: translateSettings(settings) };
   if (hasCss) schema.stylesheet = `wb-${id}.css`;
   if (hasJs) schema.javascript = `wb-${id}.js`;
 
+  // Indentation is dropped: app block Liquid counts toward a 100 KB cap.
+  body = body.split('\n').map((l) => l.trim()).filter(Boolean).join('\n');
   const liquid = [
-    header(meta, id, 'app block'),
+    `{%- comment -%} Generated, edit sections/${id} {%- endcomment -%}`,
     "{{ 'wb-base.css' | asset_url | stylesheet_tag }}",
     "<script src=\"{{ 'wb-base.js' | asset_url }}\" defer></script>",
     '{%- liquid',
@@ -212,7 +380,7 @@ function buildAppBlock(id, meta, body, hasCss, hasJs) {
     body,
     WRAPPER_CLOSE,
     '{% schema %}',
-    JSON.stringify(schema, null, 2),
+    JSON.stringify(schema),
     '{% endschema %}',
     ''
   ].join('\n');
@@ -264,10 +432,10 @@ function main() {
 
     let appBlock = false;
     if (meta.appBlock) {
-      if (meta.blocks && meta.blocks.length) {
-        errors.push(`${id}: app blocks can't contain blocks, remove "appBlock" or the blocks`);
+      if (meta.blocks && meta.blocks.length && typeof meta.appBlock !== 'object') {
+        errors.push(`${id}: app blocks can't contain blocks, give "appBlock" a slots setup or remove the blocks`);
       } else {
-        const ab = buildAppBlock(id, meta, body, Boolean(css), Boolean(js));
+        const ab = buildAppBlock(id, meta, body, Boolean(css), Boolean(js), errors);
         if (ab.settingCount > LIMITS.appBlockSettings) {
           errors.push(`${id}: app block has ${ab.settingCount} settings, the limit is ${LIMITS.appBlockSettings}`);
         }
@@ -298,13 +466,17 @@ function main() {
     });
   }
 
+  const appSnippets = Object.values(appBlockFiles).some((f) => f.includes("render 'wb-icon'"))
+    ? { 'wb-icon.liquid': iconsLiquid + '\n' }
+    : {};
   const blockCount = Object.keys(appBlockFiles).length;
   if (blockCount > LIMITS.appBlocks) errors.push(`${blockCount} app blocks, the extension limit is ${LIMITS.appBlocks}`);
-  const extLiquidBytes = Object.values(appBlockFiles).reduce((n, f) => n + Buffer.byteLength(f), 0);
+  const extLiquidBytes = [...Object.values(appBlockFiles), ...Object.values(appSnippets)].reduce((n, f) => n + Buffer.byteLength(f), 0);
   if (extLiquidBytes > LIMITS.extensionLiquidBytes) {
     errors.push(`App block Liquid is ${(extLiquidBytes / 1024).toFixed(1)} KB, the extension limit is 100 KB`);
   }
 
+  if (process.env.WB_SIZES) for (const [n, f] of Object.entries(appBlockFiles)) { const sch = f.slice(f.indexOf('{% schema %}')); console.log(n, Buffer.byteLength(f), 'schema', Buffer.byteLength(sch)); }
   if (errors.length) {
     console.error('Build failed:\n- ' + errors.join('\n- '));
     process.exit(1);
@@ -328,6 +500,9 @@ function main() {
   }
   for (const [name, content] of Object.entries(appBlockFiles)) fs.writeFileSync(path.join(EXT, 'blocks', name), content);
   for (const [name, content] of Object.entries(appAssets)) fs.writeFileSync(path.join(EXT, 'assets', name), content);
+  for (const [name, content] of Object.entries(appSnippets)) fs.writeFileSync(path.join(EXT, 'snippets', name), content);
+  const strings = Object.fromEntries([...schemaStrings].map(([text, key]) => [key, text]));
+  fs.writeFileSync(path.join(EXT, 'locales', 'en.default.schema.json'), JSON.stringify({ s: strings }, null, 2) + '\n');
 }
 
 main();

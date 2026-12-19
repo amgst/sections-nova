@@ -1,0 +1,40 @@
+{%- comment -%} Generated, edit sections/announcement-marquee {%- endcomment -%}
+{{ 'wb-base.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'wb-base.js' | asset_url }}" defer></script>
+{%- liquid
+  assign s = block.settings
+  assign uid = block.id
+-%}
+{% style %}
+  #wb-{{ uid }} { {%- if s.bg_color != blank -%}--wb-bg: {{ s.bg_color }};{%- endif -%} {%- if s.text_color != blank -%}--wb-text: {{ s.text_color }};{%- endif -%} {%- if s.accent_color != blank -%}--wb-accent: {{ s.accent_color }};{%- endif -%} --wb-pt: {{ s.padding_top | times: 0.6 | round }}px; --wb-pb: {{ s.padding_bottom | times: 0.6 | round }}px; --wb-px: {{ s.padding_x | at_most: 20 }}px; }
+  @media screen and (min-width: 750px) { #wb-{{ uid }} { --wb-pt: {{ s.padding_top }}px; --wb-pb: {{ s.padding_bottom }}px; --wb-px: {{ s.padding_x }}px; } }
+{% endstyle %}
+<wb-section id="wb-{{ uid }}" class="wb-s wb-announcement-marquee" data-anim="{{ s.animation }}" {{ block.shopify_attributes }}>
+<div class="wb-s__inner">
+{%- capture run -%}
+{%- assign wb_c = 0 -%}
+{%- for wb_i in (1..6) -%}
+{%- liquid
+assign wb_k = 'text_' | append: wb_i
+assign b_text = s[wb_k]
+assign wb_k = 'link_' | append: wb_i
+assign b_link = s[wb_k]
+-%}
+{%- if b_text != blank -%}
+{%- assign wb_c = wb_c | plus: 1 -%}{%- assign wb_c0 = wb_c | minus: 1 -%}
+<span class="wb-mq__item">{%- if b_link != blank -%}<a href="{{ b_link }}">{{ b_text }}</a>{%- else -%}{{ b_text }}{%- endif -%}</span>
+{%- if s.separator != blank -%}<span class="wb-mq__sep" aria-hidden="true">{{ s.separator }}</span>{%- endif -%}
+{%- endif -%}{%- endfor -%}
+{%- endcapture -%}
+<div class="wb-mq wb-mq--{{ s.direction }}{% if s.pause_hover %} wb-mq--pause{% endif %}{% if s.tilt %} wb-mq--tilt{% endif %}" style="--speed: {{ s.speed }}s; --size: {{ s.text_size }}px">
+<div class="wb-mq__track">
+<div class="wb-mq__run">{{ run }}</div>
+<div class="wb-mq__run" aria-hidden="true">{{ run }}</div>
+<div class="wb-mq__run" aria-hidden="true">{{ run }}</div>
+</div>
+</div>
+</div>
+</wb-section>
+{% schema %}
+{"name":"Announcement marquee","target":"section","settings":[{"type":"header","content":"t:s.0"},{"type":"range","id":"speed","label":"t:s.1","min":8,"max":80,"step":2,"unit":"s","default":30},{"type":"select","id":"direction","label":"t:s.2","default":"left","options":[{"value":"left","label":"t:s.3"},{"value":"right","label":"t:s.4"}]},{"type":"range","id":"text_size","label":"t:s.5","min":12,"max":96,"step":2,"unit":"px","default":18},{"type":"text","id":"separator","label":"t:s.6","default":"✦"},{"type":"checkbox","id":"pause_hover","label":"t:s.7","default":true},{"type":"checkbox","id":"tilt","label":"t:s.8","default":false},{"type":"header","content":"t:s.9"},{"type":"text","id":"text_1","label":"t:s.a","default":"Free shipping over $50"},{"type":"url","id":"link_1","label":"t:s.b"},{"type":"text","id":"text_2","label":"t:s.c","default":"30-day returns"},{"type":"url","id":"link_2","label":"t:s.d"},{"type":"text","id":"text_3","label":"t:s.e","default":"Made to last"},{"type":"url","id":"link_3","label":"t:s.f"},{"type":"text","id":"text_4","label":"t:s.g","default":"New drops every Friday"},{"type":"url","id":"link_4","label":"t:s.h"},{"type":"text","id":"text_5","label":"t:s.i"},{"type":"url","id":"link_5","label":"t:s.j"},{"type":"text","id":"text_6","label":"t:s.k"},{"type":"url","id":"link_6","label":"t:s.l"},{"type":"header","content":"t:s.m"},{"type":"range","id":"padding_top","label":"t:s.n","min":0,"max":200,"step":4,"unit":"px","default":16},{"type":"range","id":"padding_bottom","label":"t:s.o","min":0,"max":200,"step":4,"unit":"px","default":16},{"type":"range","id":"padding_x","label":"t:s.p","min":0,"max":120,"step":4,"unit":"px","default":0},{"type":"header","content":"t:s.q"},{"type":"color","id":"bg_color","label":"t:s.r","default":"#111111"},{"type":"color","id":"text_color","label":"t:s.s","default":"#ffffff"},{"type":"color","id":"accent_color","label":"t:s.t","info":"t:s.u"},{"type":"header","content":"t:s.v"},{"type":"select","id":"animation","label":"t:s.w","default":"none","options":[{"value":"none","label":"t:s.x"},{"value":"fade-up","label":"t:s.y"},{"value":"fade","label":"t:s.z"},{"value":"zoom","label":"t:s.10"}]}],"stylesheet":"wb-announcement-marquee.css"}
+{% endschema %}

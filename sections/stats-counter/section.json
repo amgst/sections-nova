@@ -5,6 +5,7 @@
   "tier": "free",
   "version": "1.0.0",
   "description": "Big numbers that count up as they scroll into view. Great for customers served, reviews or years in business.",
+  "appBlock": {"slots": 4, "keys": ["label"], "shared": ["padding_top", "padding_bottom", "content_align", "bg_color", "text_color"]},
   "tags": ["numbers", "stats", "counter", "animation"],
   "settings": [
     { "type": "text", "id": "heading", "label": "Heading", "default": "Numbers we're proud of" },

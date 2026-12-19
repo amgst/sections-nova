@@ -5,6 +5,7 @@
   "tier": "free",
   "version": "1.0.0",
   "description": "Big, clickable image tiles that send shoppers straight into your collections.",
+  "appBlock": {"slots": 4, "keys": ["collection", "image", "title"], "shared": ["padding_top", "padding_bottom", "bg_color", "text_color", "heading_size", "radius"]},
   "tags": ["popular", "collections", "categories", "navigation"],
   "settings": [
     { "type": "text", "id": "heading", "label": "Heading", "default": "Shop by category" },

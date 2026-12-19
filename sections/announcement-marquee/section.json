@@ -5,6 +5,7 @@
   "tier": "free",
   "version": "1.0.0",
   "description": "An endless ribbon of moving text for offers, shipping news or brand values.",
+  "appBlock": {"slots": 6, "keys": ["text"], "shared": ["padding_top", "padding_bottom", "padding_x", "bg_color", "text_color", "accent_color", "animation"]},
   "tags": [
     "popular",
     "marquee",

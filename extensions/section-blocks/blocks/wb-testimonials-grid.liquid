@@ -1,0 +1,55 @@
+{%- comment -%} Generated, edit sections/testimonials-grid {%- endcomment -%}
+{{ 'wb-base.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'wb-base.js' | asset_url }}" defer></script>
+{%- liquid
+  assign s = block.settings
+  assign uid = block.id
+-%}
+{% style %}
+  #wb-{{ uid }} { --wb-radius: {{ s.radius }}px; {%- if s.bg_color != blank -%}--wb-bg: {{ s.bg_color }};{%- endif -%} {%- if s.text_color != blank -%}--wb-text: {{ s.text_color }};{%- endif -%} {%- if s.accent_color != blank -%}--wb-accent: {{ s.accent_color }};{%- endif -%} --wb-pt: {{ s.padding_top | times: 0.6 | round }}px; --wb-pb: {{ s.padding_bottom | times: 0.6 | round }}px; }
+  @media screen and (min-width: 750px) { #wb-{{ uid }} { --wb-pt: {{ s.padding_top }}px; --wb-pb: {{ s.padding_bottom }}px; } }
+{% endstyle %}
+<wb-section id="wb-{{ uid }}" class="wb-s wb-testimonials-grid wb-align--{{ s.content_align }}" {{ block.shopify_attributes }}>
+<div class="wb-s__inner">
+{%- if s.eyebrow != blank or s.heading != blank or s.text != blank -%}
+<div class="wb-head">
+{%- if s.eyebrow != blank -%}<p class="wb-eyebrow wb-anim">{{ s.eyebrow }}</p>{%- endif -%}
+{%- if s.heading != blank -%}<h2 class="wb-heading wb-anim" style="--i:1">{{ s.heading }}</h2>{%- endif -%}
+{%- if s.text != blank -%}<div class="wb-text wb-anim" style="--i:2">{{ s.text }}</div>{%- endif -%}
+</div>
+{%- endif -%}
+<div class="wb-grid wb-tgrid" style="--wb-cols: {{ s.columns }};{% if s.card_color != blank %} --wb-card: {{ s.card_color }};{% endif %}">
+{%- assign wb_c = 0 -%}
+{%- for wb_i in (1..3) -%}
+{%- liquid
+assign wb_k = 'rating_' | append: wb_i
+assign b_rating = s[wb_k]
+assign wb_k = 'quote_' | append: wb_i
+assign b_quote = s[wb_k]
+assign wb_k = 'author_' | append: wb_i
+assign b_author = s[wb_k]
+assign wb_k = 'role_' | append: wb_i
+assign b_role = s[wb_k]
+-%}
+{%- if b_quote != blank -%}
+{%- assign wb_c = wb_c | plus: 1 -%}{%- assign wb_c0 = wb_c | minus: 1 -%}
+<figure class="wb-card wb-tcard wb-anim" style="--i:{{ wb_c0 | modulo: 6 }}">
+{%- if s.show_quote_mark -%}<svg class="wb-tcard__mark" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M13 8C7 10 4 14 4 20v4h9v-9H8c0-3 2-5 6-6zm15 0c-6 2-9 6-9 12v4h9v-9h-5c0-3 2-5 6-6z"/></svg>{%- endif -%}
+{%- if b_rating > 0 -%}
+<div class="wb-stars" role="img" aria-label="{{ b_rating }} out of 5 stars">
+{%- for i in (1..b.rating) -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2.5 2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>{%- endfor -%}
+</div>
+{%- endif -%}
+<blockquote class="wb-tcard__quote">{{ b_quote }}</blockquote>
+<figcaption class="wb-tcard__who">
+{%- if b_avatar != blank -%}{{ b_avatar | image_url: width: 120, height: 120, crop: 'center' | image_tag: loading: 'lazy', class: 'wb-tcard__avatar' }}{%- else -%}<span class="wb-tcard__avatar wb-tcard__initial">{{ b_author | slice: 0 }}</span>{%- endif -%}
+<span><strong>{{ b_author }}</strong>{%- if b_role != blank -%}<small>{{ b_role }}</small>{%- endif -%}</span>
+</figcaption>
+</figure>
+{%- endif -%}{%- endfor -%}
+</div>
+</div>
+</wb-section>
+{% schema %}
+{"name":"Testimonials grid","target":"section","settings":[{"type":"header","content":"t:s.0"},{"type":"text","id":"eyebrow","label":"t:s.1s","default":"Reviews"},{"type":"text","id":"heading","label":"t:s.11","default":"Loved by thousands"},{"type":"richtext","id":"text","label":"t:s.s"},{"type":"range","id":"columns","label":"t:s.12","min":1,"max":4,"step":1,"default":3},{"type":"checkbox","id":"show_quote_mark","label":"t:s.5k","default":true},{"type":"color","id":"card_color","label":"t:s.4d"},{"type":"header","content":"t:s.9"},{"type":"range","id":"rating_1","label":"t:s.5l","min":0,"max":5,"step":1,"default":5},{"type":"richtext","id":"quote_1","label":"t:s.5m","default":"<p>The fabric is so soft and it washes beautifully. I've already ordered two more.</p>"},{"type":"text","id":"author_1","label":"t:s.4j","default":"Amira K."},{"type":"text","id":"role_1","label":"t:s.5n","default":"Verified buyer"},{"type":"range","id":"rating_2","label":"t:s.5o","min":0,"max":5,"step":1,"default":5},{"type":"richtext","id":"quote_2","label":"t:s.5p","default":"<p>Arrived in two days, packaged with care. You can tell they really care about details.</p>"},{"type":"text","id":"author_2","label":"t:s.4l","default":"James P."},{"type":"text","id":"role_2","label":"t:s.5q","default":"Verified buyer"},{"type":"range","id":"rating_3","label":"t:s.5r","min":0,"max":5,"step":1,"default":5},{"type":"richtext","id":"quote_3","label":"t:s.5s","default":"<p>Great fit, great price and the support team answered within an hour. Five stars.</p>"},{"type":"text","id":"author_3","label":"t:s.4n","default":"Sofia R."},{"type":"text","id":"role_3","label":"t:s.5t","default":"Verified buyer"},{"type":"header","content":"t:s.m"},{"type":"range","id":"padding_top","label":"t:s.n","min":0,"max":200,"step":4,"unit":"px","default":64},{"type":"range","id":"padding_bottom","label":"t:s.o","min":0,"max":200,"step":4,"unit":"px","default":64},{"type":"select","id":"content_align","label":"t:s.3z","default":"center","options":[{"value":"left","label":"t:s.3"},{"value":"center","label":"t:s.40"},{"value":"right","label":"t:s.4"}]},{"type":"header","content":"t:s.q"},{"type":"color","id":"bg_color","label":"t:s.r"},{"type":"color","id":"text_color","label":"t:s.s"},{"type":"color","id":"accent_color","label":"t:s.t","info":"t:s.u","default":"#111111"},{"type":"range","id":"radius","label":"t:s.1q","min":0,"max":60,"step":2,"unit":"px","default":6}],"stylesheet":"wb-testimonials-grid.css"}
+{% endschema %}
